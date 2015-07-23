@@ -1,6 +1,6 @@
 # Overview
 
-Currently, there are many frameworks that significantly reduce the workload, leading mainly two benefits: **robustness** and **productivity**.<br>Among the most important we can mention Hibernate, Spring, Struts, and other more recent as Vaadin, Spring Roo, Grails ..., thanks to them the mechanical work is reduced to a minimum.<br><br>However, none of these automates a common feature present in all J2EE applications, the <b>mapping of data</b>.<br><br>The mapping is a mechanical operation almost 100%, in medium-large applications, between development, testing and bug fixing, it reaches a weight that is certainly not negligible.<br>
+The mapping is a mechanical operation almost 100%, in medium-large applications, between development, testing and bug fixing, it reaches a weight that is certainly not negligible.<br>
 As the rule may seem elementary, enclose in a single framework a potentially unlimited number of combinations, recursive mapping, addition of logic and other features, makes its implementation very complex with questionable compromises, such as poor performance, covering a limited features, etc... .<br>
 <br>
 JMapper aims not only to coverage all requirements but also to make it as easy as possible to use, that's all with performance equivalent or higher to static mapping.<br>
