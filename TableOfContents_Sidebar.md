@@ -16,8 +16,8 @@
     * Conversions
       * [Implicit conversions](ImplicitConversions.md)
       * [Explicit conversions](ExplicitConversions.md)
-        * [Static conversion](ExplicitConversions#Static_conversion.md)
-        * [Dynamic conversion](ExplicitConversions#Dynamic_conversion.md)
+        * [Static](ExplicitConversions#Static_conversion.md)
+        * [Dynamic](ExplicitConversions#Dynamic_conversion.md)
     * creation/enrichment
       * [Enumerations](Enumerations.md)
         * [NullPointerControl](Enumerations#NullPointerControl.md)
