@@ -110,7 +110,7 @@ if you wrote the xml, you have to pass the path to the constructor, as below:<br
 ```java
 new JMapper <Destination, Source>(Destination.class, Source.class, "xml/jmapper.xml");
 ```
-<b>Remember</b> <i>the xml file must be accessible from your classpath at runtime. If you want define an external path, you need to add this prefix:</i> `file:` <i>for example:</i><br><b>Windows</b> `"file:/C:/path/jmapper.xml"<br><b>Unix</b> `"file:/Users/path/jmapper.xml"`
+<b>Remember</b> <i>the xml file must be accessible from your classpath at runtime. If you want define an external path, you need to add this prefix:</i> `file:` <i>for example:</i><br><b>Windows</b> `"file:/C:/path/jmapper.xml"`<br><b>Unix</b> `"file:/Users/path/jmapper.xml"`
 
 Below the constructor complete with all parameters:<br>
 ```java
