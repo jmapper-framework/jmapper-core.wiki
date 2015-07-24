@@ -1,5 +1,5 @@
   * JMapper Framework
-    * [Introduction](Introduction.md)
+    * [Introduction](Home.md)
     * How to map
       * [Basic Mapping](basicMapping.md)
       * [Global Mapping](globalMapping.md)
