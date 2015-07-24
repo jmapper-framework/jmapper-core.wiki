@@ -1,5 +1,4 @@
 # This wiki is under construction
-# Overview
 
 The mapping is a mechanical operation almost 100%, in medium-large applications, between development, testing and bug fixing, it reaches a weight that is certainly not negligible.
 
