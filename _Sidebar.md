@@ -19,7 +19,7 @@
         * [Static](ExplicitConversions#Static_conversion.md)
         * [Dynamic](ExplicitConversions#Dynamic_conversion.md)
     * creation/enrichment
-      * [Enumerations](Enumerations.md)
+      * [Enumerations](https://github.com/jmapper-framework/jmapper-core/wiki/Enumerations)
         * [NullPointerControl](Enumerations#NullPointerControl.md)
         * [MappingType](Enumerations#MappingType.md)
       * [GetDestination](getDestination.md)
