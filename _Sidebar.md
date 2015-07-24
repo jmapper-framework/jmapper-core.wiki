@@ -1,5 +1,5 @@
   * JMapper Framework
-    * [Introduction](https://github.com/jmapper-framework/jmapper-core/wiki)
+    * [Overview](https://github.com/jmapper-framework/jmapper-core/wiki)
     * How to map
       * [Basic Mapping](basicMapping.md)
       * [Global Mapping](globalMapping.md)
