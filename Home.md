@@ -28,15 +28,16 @@ As a prerequisite classes used for mapping must comply with the <a href='http://
 <blockquote>Since <b>1.3.0</b> version it's possible define get and set custom methods.<br> For more info go to <a href='CustomAccessors.md'>wiki</a> page.</blockquote>
 
 Below shows the classes that will be used in the following examples:<br>
-<pre><code>class Destination{                      class Source{<br>
-<br>
-    private String id;                      private String id;<br>
-    private String destinationField;        private String sourceField;<br>
-    private String other;                   private String other;<br>
-<br>
-    // getters and setters...               // getters and setters...<br>
-}                                       }<br>
-</code></pre>
+```java
+class Destination{                      class Source{
+
+    private String id;                      private String id;
+    private String destinationField;        private String sourceField;
+    private String other;                   private String other;
+
+    // getters and setters...               // getters and setters...
+}                                       }
+```
 As mentioned in the introduction, JMapper allows you to configure the mapping using both annotations and XML. In the next chapter we will learn to configure classes with annotation and especially with <code>@JMap</code>.<br>
 <br>
 <b>IMPORTANT!</b> <i>the XML configuration has greater visibility of the equivalent annotation</i>
@@ -45,47 +46,50 @@ As mentioned in the introduction, JMapper allows you to configure the mapping us
 
 The annotation used to configure the single field is <code>@JMap</code>, it has several parameters, including: value.<br>
 Value is the default parameter of the annotations and therefore isn't necessary to explain it if used individually.<br>
-<pre><code>class Destination{                      <br>
-    <br>
-    /* implicit mapping when mapped field name and target field name match */<br>
-    @JMap <br>
-    private String id;                      <br>
-    /* explicit mapping when mapped field name and target field name don't match */<br>
-    @JMap("sourceField") <br>
-    private String destinationField;       <br>
-    private String other;                  <br>
-<br>
-    // getters and setters...                <br>
-}                                     <br>
-</code></pre>
+```java
+class Destination{                      
+    
+    /* implicit mapping when mapped field name and target field name match */
+    @JMap 
+    private String id;                      
+    /* explicit mapping when mapped field name and target field name don't match */
+    @JMap("sourceField") 
+    private String destinationField;       
+    private String other;                  
+
+    // getters and setters...                
+}                                     
+```
 
 <h1>XML configuration</h1>
 
 this is the xml configuration equivalent to the previous one written with annotation:<br>
-<pre><code>&lt;jmapper&gt;<br>
-  &lt;class name="it.jmapper.bean.Destination"&gt;<br>
-    &lt;attribute name="id"&gt;<br>
-      &lt;value name="id"/&gt;<br>
-    &lt;/attribute&gt;<br>
-    &lt;attribute name="destinationField"&gt;<br>
-      &lt;value name="sourceField"/&gt;<br>
-    &lt;/attribute&gt;<br>
-  &lt;/class&gt;<br>
-&lt;/jmapper&gt;<br>
-</code></pre>
+```xml
+<jmapper>
+  <class name="it.jmapper.bean.Destination">
+    <attribute name="id">
+      <value name="id"/>
+    </attribute>
+    <attribute name="destinationField">
+      <value name="sourceField">
+    </attribute>
+  </class>
+</jmapper>
+```
 For writing automated XML, read the <a href='XmlHandling.md'>XML handling</a> section.<br>
 <br>
 <h1>Example</h1>
 
 Once set up, we go immediately to a practical example:<br>
-<pre><code>Source source = new Source("id", "sourceField", "other");<br>
-<br>
-JMapper &lt;Destination, Souce&gt; jmapper = new JMapper &lt;Destination, Source&gt;(Destination.class, Source.class);<br>
-<br>
-Destination destination = jmapper.getDestination(source);<br>
-<br>
-System.out.println(destination);<br>
-</code></pre>
+```java
+Source source = new Source("id", "sourceField", "other");
+
+JMapper <Destination, Souce> jmapper = new JMapper <>(Destination.class, Source.class);
+
+Destination destination = jmapper.getDestination(source);
+
+System.out.println(destination);
+```
 The class to use is JMapper, takes as input two classes: the first from the left, belonging to the Destination and the second to Source, then just invoke the method <a href='getDestination.md'>getDestination</a> passing an instance of Source to create an instance of Destination.<br>
 The output below shows the fields of the destination bean.<br>
 <pre><code>Destination [id="id", destinationField="source field", other=null]<br>
@@ -95,17 +99,20 @@ The output below shows the fields of the destination bean.<br>
 
 <h1>JMapper constructors</h1>
 
-If both classes are configured, the framework will consider the configuration of the Destination Class. If you want to define which configuration to be analyze, simply pass to the constructor the <code>ChooseConfig</code> enumeration.<br>
-<pre><code>new JMapper &lt;Destination, Source&gt;(Destination.class, Source.class, ChooseConfig.SOURCE);<br>
-</code></pre>
-<table><thead><th><code>ChooseConfig.SOURCE</code></th><th>it evaluates the configuration of Source</th></thead><tbody>
-<tr><td><code>ChooseConfig.DESTINATION</code></td><td>it evaluates the configuration of Destination</td></tr></tbody></table>
+If both classes are configured, the framework will consider the configuration of the Destination Class. If you want to define which configuration to be analyze, simply pass to the constructor the `ChooseConfig` enumeration.<br>
+```java
+new JMapper <Destination, Source>(Destination.class, Source.class, ChooseConfig.SOURCE);
+```
+<table><tr><td>ChooseConfig.SOURCE</td><td>it evaluates the configuration of Source</td></r>
+<tr><td>ChooseConfig.DESTINATION</td><td>it evaluates the configuration of Destination</td></tr></table>
 
 if you wrote the xml, you have to pass the path to the constructor, as below:<br>
-<pre><code>new JMapper &lt;Destination, Source&gt;(Destination.class, Source.class, "xml/jmapper.xml");<br>
-</code></pre>
-<b>Remember</b> <i>the xml file must be accessible from your classpath at runtime. If you want define an external path, you need to add this prefix:</i> <code>"file:"</code> <i>for example:</i><br><b>Windows</b> <code>"file:/C:/path/jmapper.xml"</code><br><b>Unix</b> <code>"file:/Users/path/jmapper.xml"</code>
+```java
+new JMapper <Destination, Source>(Destination.class, Source.class, "xml/jmapper.xml");
+```
+<b>Remember</b> <i>the xml file must be accessible from your classpath at runtime. If you want define an external path, you need to add this prefix:</i> `file:` <i>for example:</i><br><b>Windows</b> `"file:/C:/path/jmapper.xml"<br><b>Unix</b> `"file:/Users/path/jmapper.xml"`
 
 Below the constructor complete with all parameters:<br>
-<pre><code>new JMapper &lt;Destination, Source&gt;(Destination.class, Source.class, ChooseConfig.SOURCE, "xml/jmapper.xml");<br>
-</code></pre>
+```java
+new JMapper <Destination, Source>(Destination.class, Source.class, ChooseConfig.SOURCE, "xml/jmapper.xml");
+```
