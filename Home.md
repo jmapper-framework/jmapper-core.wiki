@@ -7,11 +7,11 @@ As the rule may seem elementary, enclose in a single framework a potentially unl
 JMapper aims not only to coverage all requirements but also to make it as easy as possible to use, that's all with performance equivalent or higher to static mapping.<br>
 <br>
 JMapper allows:<br>
-<ul><li>to create and enrich target objects<br>
-</li><li>to apply a [specific logic](https://github.com/jmapper-framework/jmapper-core/wiki/Enumerations) to the mapping<br>
-</li><li>to perform complex mapping (Collection, Map, Array, inner classes, etc...)<br>
-</li><li>to perform recursive mapping (mapped objects into other objects)<br>
-</li><li>to manage <a href='ImplicitRelations.md'>implicit</a> and <a href='ExplicitRelations.md'>explicit</a> relationships of various types:<br>
+* to create and enrich target objects
+* to apply a [specific logic](https://github.com/jmapper-framework/jmapper-core/wiki/Enumerations) to the mapping
+* to perform complex mapping (Collection, Map, Array, inner classes, etc...)
+* to perform recursive mapping (mapped objects into other objects)
+* to manage <a href='ImplicitRelations.md'>implicit</a> and <a href='ExplicitRelations.md'>explicit</a>relationships of various types:<br>
 <ul><li>one to one<br>
 </li><li>one to many<br>
 </li><li>many to one<br>
