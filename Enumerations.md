@@ -1,5 +1,3 @@
-# Enumerations
-
 There are two enumerations that help the developer to simplify the work and they are: `NullPointerControl` and `MappingType`.<br>
 This enumerations allow you to control instances in input and apply a logical mapping specification.<br>They are passed as input to <a href='getDestination.md'>getDestination</a>, <a href='manyToOne.md'>manyToOne</a> and <a href='oneToMany.md'>oneToMany</a> methods.<br>
 <br>
