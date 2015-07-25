@@ -1,4 +1,4 @@
- * [Overview](https://github.com/jmapper-framework/jmapper-core/wiki)
+ * [Home](https://github.com/jmapper-framework/jmapper-core/wiki)
  * How to map
    * [Basic Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Basic-Mapping)
    * [Global Mapping](globalMapping.md)
