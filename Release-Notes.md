@@ -1,4 +1,3 @@
-# Release Notes
 ## 1.3.3.1 - 21 July 2015
 some bug fixed:
   * NPE when XML path is wrong
@@ -13,14 +12,14 @@ Now it's possible use regex to identify fields.
 ## 1.3.2 - 13 May 2015
 **added the get and set placeholder**
 
-With this relase it's possible to use, in dynamic methods, the get and set placeholder for destination: `${destination.get`}, `${destination.set`} and for source: `${source.get`}, `${source.set`}.
+With this relase it's possible to use, in dynamic methods, the get and set placeholder for destination: `${destination.get}`, `${destination.set}` and for source: `${source.get}`, `${source.set}`.
 
 This placeholder permits to implement the flatten and projection functions easily.
 ## 1.3.1 - 17 April 2015
 **class parameter in JMapAccessor**
 
 Added class parameter in JMapAccessor to avoid cases where target and mapped fields have the same name for example:
-```
+```java
 public class Destination{
 	
    @JMapAccessors({
@@ -35,11 +34,11 @@ public class Destination{
 
 Now you can avoid the use of set method for the destination instance.
 In Annotation:
-```
+```java
 @JMapConversion(avoidSet=true)
 ```
 In XML:
-```
+```xml
 <conversion name="conversion" avoidSet="true">
    conversion body
 </conversion>
@@ -56,7 +55,7 @@ The methods from and to XML are updated to work with JMapAccessor too.
 
 Added the XML Schema relative to xml configuration.
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <jmapper xmlns="https://jmapper-framework.googlecode.com"
 	xmlns:xsi="https://jmapper-framework.googlecode.com/svn"
@@ -81,7 +80,7 @@ The internal exceptions are wrapped as RuntimeException and relaunched.
 **merge optimized of two arrays**.
 
 the actual operation is:
-```
+```java
 String[] newArray = new String[firstArray.length + secondArray.length];
 int index = 0;
 for(int i = 0; i < firstArray.length: i++){
@@ -93,7 +92,7 @@ for(int i = 0; i < secondArray.length: i++){
 }
 ```
 This code is simple but slow, the best way to do this is to use system methods, as follow:
-```
+```java
 String[] newArray = Arrays.copyOf(firstArray, firstArray.length + secondArray.length);
 System.arraycopy(secondArray, 0, newArray, firstArray.length, secondArray.length);  
 ```
