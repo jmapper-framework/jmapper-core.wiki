@@ -12,7 +12,9 @@ Now it's possible use regex to identify fields.
 ## 1.3.2 - 13 May 2015
 **added the get and set placeholder**
 
-With this relase it's possible to use, in dynamic methods, the get and set placeholder for destination: `${destination.get}`, `${destination.set}` and for source: `${source.get}`, `${source.set}`.
+With this relase it's possible to use, in dynamic methods, the get and set placeholder. 
+For destination are: `${destination.get}`, `${destination.set}` 
+and for source are: `${source.get}`, `${source.set}`.
 
 This placeholder permits to implement the flatten and projection functions easily.
 ## 1.3.1 - 17 April 2015
