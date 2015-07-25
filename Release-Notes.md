@@ -12,7 +12,7 @@ Now it's possible use regex to identify fields.
 ## 1.3.2 - 13 May 2015
 **added the get and set placeholder**
 
-With this relase it's possible to use, in dynamic methods, the get and set placeholder. 
+With this relase it's possible to use, in dynamic methods, the get and set placeholder.<br>
 For destination are: `${destination.get}`, `${destination.set}` 
 and for source are: `${source.get}`, `${source.set}`.
 
