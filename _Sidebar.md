@@ -3,8 +3,6 @@
    * [Basic Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Basic-Mapping)
    * [Global Mapping](globalMapping.md)
    * [Custom accessor methods](CustomAccessors.md)
-     * [Annotation](CustomAccessors#Annotation.md)
-     * [XML](CustomAccessors#XML.md)
  * Relations
    * [Implicit relations](ImplicitRelations.md)
    * [Explicit relations](ExplicitRelations.md)
