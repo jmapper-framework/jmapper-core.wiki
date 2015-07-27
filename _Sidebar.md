@@ -11,7 +11,7 @@
    * [Explicit conversions](ExplicitConversions.md)
  * creation/enrichment
    * [Enumerations](https://github.com/jmapper-framework/jmapper-core/wiki/Enumerations)
-   * [GetDestination](getDestination.md)
+   * [GetDestination](https://github.com/jmapper-framework/jmapper-core/wiki/getDestination-method)
    * [ManyToOne](manyToOne.md)
    * [OneToMany](oneToMany.md)
  * XML
