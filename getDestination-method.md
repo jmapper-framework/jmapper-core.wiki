@@ -8,17 +8,18 @@ The methods described here, allow the creation of the destination instance.
 jmapper.getDestination(source);
 ```
 Default parameters:
+
+|Enumeration|value|
+|-------------|----------|
 |`NullPointerControl`|`SOURCE`|
-|:-------------------|:-------|
-|Destination `MappingType`|`ALL_FIELDS`|
-|Source `MappingType`|`ALL_FIELDS`|
+|`MappingType` Destination|`ALL_FIELDS`|
+|`MappingType` Source|`ALL_FIELDS`|
 
 ```
 jmapper.getDestinationWithoutControl(source);
 ```
 Default parameters:
 |`NullPointerControl`|`NOT_ANY`|
-|:-------------------|:--------|
 |Destination `MappingType`|`ALL_FIELDS`|
 |Source `MappingType`|`ALL_FIELDS`|
 
@@ -27,7 +28,6 @@ jmapper.getDestination(source, mtSource);
 ```
 Default parameters:
 |`NullPointerControl`|`SOURCE`|
-|:-------------------|:-------|
 |Destination `MappingType`|`ALL_FIELDS`|
 |Source `MappingType`|`mtSource`|
 
