@@ -27,5 +27,5 @@
  * [More informations](MoreInformations.md)
  * [Performance tests](PerformanceTests.md)
  * [Future Release](FutureRelease.md)
- * [Release Notes](ReleaseNotes.md)
+ * [Release Notes](https://github.com/jmapper-framework/jmapper-core/wiki/Release-Notes)
  * [Support](Support.md)
