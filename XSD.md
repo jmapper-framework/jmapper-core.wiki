@@ -1,12 +1,10 @@
-# Introduction
-
 Since version <b>1.3.0</b> you can validate and use content assist for the XML configuration.<br />This is the xsd declaration:
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <jmapper
    xmlns="https://jmapper-framework.googlecode.com"
-   xmlns:xsi="https://jmapper-framework.googlecode.com/svn"
-   xsi:noNamespaceSchemaLocation="https://jmapperframework.googlecode.com/svn/jmapper-1.3.1.xsd">
+   xmlns:xsi="http://jmapper-framework.googlecode.com/svn"
+   xsi:noNamespaceSchemaLocation="http://jmapper-framework.googlecode.com/svn/jmapper-1.3.1.xsd">
 </jmapper>
 ```
 
