@@ -25,7 +25,7 @@
    * [Inherited configurations](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Inheritance-Examples)
    * [Flatten and Encapsulate](https://github.com/jmapper-framework/jmapper-core/wiki/Flatten-And-Encapsulate)
  * [More informations](https://github.com/jmapper-framework/jmapper-core/wiki/More-Informations)
- * [Performance tests](PerformanceTests.md)
+ * [Performance tests](https://github.com/jmapper-framework/jmapper-core/wiki/Performance-Tests)
  * [Future Release](FutureRelease.md)
  * [Release Notes](https://github.com/jmapper-framework/jmapper-core/wiki/Release-Notes)
  * [Support](Support.md)
