@@ -1,5 +1,3 @@
-# Performance tests
-
 JMapper uses the Javassist framework for writing dynamic bytecode, so the generated mapping is equivalent to mapping written statically.
 Performance tests are the most difficult to make, because you have to consider different parameters so that the data obtained are real, such as:
   * **JVM warmup**: Running the code will initially be slow and will go worse and worse until you reach the steady state.
