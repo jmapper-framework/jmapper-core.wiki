@@ -1,5 +1,3 @@
-# Spring configuration
-
 Example of JMapper configuration:
 ```
 <bean id="jmapper" class="com.googlecode.jmapper.JMapper">
