@@ -8,7 +8,7 @@
    * [Explicit relations](https://github.com/jmapper-framework/jmapper-core/wiki/Explicit-Relations)
  * Conversions
    * [Implicit conversions](https://github.com/jmapper-framework/jmapper-core/wiki/Implicit-Conversions)
-   * [Explicit conversions](ExplicitConversions.md)
+   * [Explicit conversions](https://github.com/jmapper-framework/jmapper-core/wiki/Explicit-Conversions)
  * creation/enrichment
    * [Enumerations](https://github.com/jmapper-framework/jmapper-core/wiki/Enumerations)
    * [GetDestination](https://github.com/jmapper-framework/jmapper-core/wiki/getDestination-method)
