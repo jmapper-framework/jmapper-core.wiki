@@ -1,5 +1,3 @@
-# Implicit conversions
-
 JMapper allows to perform implicitly mapping between primitive and / or wrapper types, structures, mapped and target objects.<br>Below are represented the conventions used to handle all those <b>conversions</b> that are <b>uncommon</b>:<br>
 <table><thead><th><b>Conversion</b></th><th><b>Result</b></th></thead><tbody>
 <tr><td>Boolean -> Number</td><td>1 if Boolean is true, 0 if false</td></tr>
