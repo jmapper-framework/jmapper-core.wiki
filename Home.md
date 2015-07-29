@@ -18,8 +18,8 @@ JMapper allows:<br>
 </li>
 </ul></li><li>to implement [explicit conversions](https://github.com/jmapper-framework/jmapper-core/wiki/Explicit-Conversions)
 </li><li>to configure the mapping using the annotation and / or xml<br>
-</li><li>to apply <a href='AdvancedInheritanceExamples.md'>inherited configurations</a>
-</li><li>to write quick and simple xml configuration file, through a series of <a href='XmlHandling.md'>utility methods</a></li></ul>
+</li><li>to apply [inherited configurations](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Inheritance-Examples)
+</li><li>to write quick and simple xml configuration file, through a series of [utility methods](https://github.com/jmapper-framework/jmapper-core/wiki/Xml-Hander)</li></ul>
 
 <h1>Preface</h1>
 
