@@ -28,4 +28,4 @@
  * [Performance tests](https://github.com/jmapper-framework/jmapper-core/wiki/Performance-Tests)
  * [Future Release](https://github.com/jmapper-framework/jmapper-core/wiki/Future-Release)
  * [Release Notes](https://github.com/jmapper-framework/jmapper-core/wiki/Release-Notes)
- * [Support](Support.md)
+ * [Support](https://github.com/jmapper-framework/jmapper-core/wiki/Support)
