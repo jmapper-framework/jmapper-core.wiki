@@ -18,7 +18,7 @@
    * [Xml Schema](https://github.com/jmapper-framework/jmapper-core/wiki/XSD)
    * [Xml Handler](https://github.com/jmapper-framework/jmapper-core/wiki/Xml-Hander)
  * Examples
-   * [Enumerations usage](AdvancedEnumerationExamples.md)
+   * [Enumerations usage](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Enumeration-Examples)
    * [Global mapping](GlobalMappingExamples.md)
    * [Relational mapping](AdvancedExamples.md)
    * [Explicit conversion](AdvancedConversionExamples.md)
