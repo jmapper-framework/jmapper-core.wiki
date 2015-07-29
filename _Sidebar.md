@@ -5,7 +5,7 @@
    * [Custom accessor methods](https://github.com/jmapper-framework/jmapper-core/wiki/Custom-Accessor-methods)
  * Relations
    * [Implicit relations](https://github.com/jmapper-framework/jmapper-core/wiki/Implicit-Relations)
-   * [Explicit relations](ExplicitRelations.md)
+   * [Explicit relations](https://github.com/jmapper-framework/jmapper-core/wiki/Explicit-Relations)
  * Conversions
    * [Implicit conversions](ImplicitConversions.md)
    * [Explicit conversions](ExplicitConversions.md)
