@@ -1,5 +1,3 @@
-# Global Mapping
-
 The global mapping permits to reduce the configuration in cases that  the fields have the same name or all fields are mapped in direction to one.
 
 ## 1° Scenario
