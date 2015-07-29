@@ -12,7 +12,7 @@
  * creation/enrichment
    * [Enumerations](https://github.com/jmapper-framework/jmapper-core/wiki/Enumerations)
    * [GetDestination](https://github.com/jmapper-framework/jmapper-core/wiki/getDestination-method)
-   * [ManyToOne](manyToOne.md)
+   * [ManyToOne](https://github.com/jmapper-framework/jmapper-core/wiki/Many-To-One)
    * [OneToMany](oneToMany.md)
  * XML
    * [Xml Schema](https://github.com/jmapper-framework/jmapper-core/wiki/XSD)
