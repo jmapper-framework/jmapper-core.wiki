@@ -1,5 +1,3 @@
-# OneToMany method
-
 The method oneToMany belongs to RelationalJMapper class and it has several signatures that use the `NullPointerControl` and `MappingType` enumerations and always return the destination instance.
 These signatures allow both creation and enrichment of the destination instance.
 
