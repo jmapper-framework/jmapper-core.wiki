@@ -11,7 +11,7 @@ JMapper allows:<br>
 * to apply a [specific logic](https://github.com/jmapper-framework/jmapper-core/wiki/Enumerations) to the mapping
 * to perform complex mapping (Collection, Map, Array, inner classes, etc...)
 * to perform recursive mapping (mapped objects into other objects)
-* to manage <a href='ImplicitRelations.md'>implicit</a> and <a href='ExplicitRelations.md'>explicit</a>relationships of various types:<br>
+* to manage <a href='ImplicitRelations.md'>implicit</a> and <a href='ExplicitRelations.md'>explicit</a> relationships of various types:<br>
 <ul><li>one to one<br>
 </li><li>one to many<br>
 </li><li>many to one<br>
