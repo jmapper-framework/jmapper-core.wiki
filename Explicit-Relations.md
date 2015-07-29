@@ -1,5 +1,3 @@
-# Explicit Relations
-
 In this first part we have seen how JMapper will define relations one-to-many and many-to-one with a single configuration, this approach is useful when you are not aware of classes that may use them, but this way the developer is bound to instantiate whenever JMapper passing in input both classes.
 
 To overcome this, the framework exposes the **RelationalJMapper** class.
