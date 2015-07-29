@@ -27,7 +27,7 @@ Before describing the features of the framework is good to do a little introduct
 The configurations are associated with the instance variables and may be present in the Destination and Source, then we will call <b>target field</b> the target field of the configuration and <b>mapped field</b> the field that contains the configuration.<br>
 As a prerequisite classes used for mapping must comply with the <a href='http://en.wikipedia.org/wiki/JavaBean'>Javabean conventions</a>.
 
-> Since <b>1.3.0</b> version it's possible define get and set custom methods.<br> For more info go to <a href='CustomAccessors.md'>wiki</a> page.
+> Since <b>1.3.0</b> version it's possible define get and set custom methods.<br> For more info go to [wiki](https://github.com/jmapper-framework/jmapper-core/wiki/Custom-Accessor-methods) page.
 
 Below shows the classes that will be used in the following examples:<br>
 ```java
