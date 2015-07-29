@@ -1,47 +1,50 @@
-# Basic Mapping
+We can define the configuration both in xml and annotations.
 
-We can define the configuration both in xml and annotations, both modes have the same structure.<br>
-<b>IMPORTANT!</b> <i>With a basic mapping you can only define a 1 to 1 relation between fields.</i><br>
-the class used as an example is the following:<br>
-<pre><code>class MyClass {<br>
-<br>
-    private String field;<br>
-<br>
-    // getter and setter..<br>
-<br>
-}<br>
-</code></pre>
+**IMPORTANT!** _With a basic mapping you can only define a 1 to 1 relation between fields._
 
-The following will be exhibited various combinations allowed in both modes.<br>
-<br>
-<h2>Value</h2>
+the class used as an example is the following:
+```java
+class MyClass {
 
-the parameter value permits to define the target field name.<br>
-<br>
-<h4>in Annotation</h4>
+    private String field;
 
-Value is the default parameter for the annotation that you may omit to write, if used alone.<br>
-<pre><code>class MyClass {<br>
-<br>
-   @JMap("targetFieldName") // or @JMap(value = "targetFieldName")<br>
-   private String field;<br>
-   <br>
-}<br>
-</code></pre>
+    // getter and setter..
 
-<h4>in Xml</h4>
+}
+```
 
-The equivalent configuration in xml is:<br>
-<pre><code>&lt;jmapper&gt;<br>
-   &lt;class name="package.MyClass"&gt;<br>
-      &lt;attribute name="field"&gt;<br>
-         &lt;value name="targetFieldName"/&gt;<br>
-      &lt;/attribute&gt;<br>
-   &lt;/class&gt;<br>
-&lt;/jmapper&gt;<br>
-</code></pre>
+The following will be exhibited various combinations allowed in both modes.
 
-<h2>Attributes</h2>
+#Value
+
+the parameter value permits to define the target field name.
+
+#### Annotation
+
+Value is the default parameter for the annotation that you may omit to write, if used alone.
+```java
+class MyClass {
+
+   @JMap("targetFieldName") // or @JMap(value = "targetFieldName")
+   private String field;
+   
+}
+```
+
+#### XML
+
+The equivalent configuration in xml is:
+```xml
+<jmapper>
+   <class name="package.MyClass">
+      <attribute name="field">
+         <value name="targetFieldName"/>
+      </attribute>
+   </class>
+</jmapper>
+```
+
+#Attributes
 
 With the attributes parameter it's possible define more target fields.<br>
 This is useful when you want associate a field with many other that belong to different classes.<br>
