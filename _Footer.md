@@ -1,1 +1,1 @@
-&copy; 2015 Alessandro Vurro
+&copy; 2015 [Alessandro Vurro](https://github.com/avurro)
