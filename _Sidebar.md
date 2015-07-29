@@ -20,6 +20,7 @@
  * Configurations
    * [Maven](https://github.com/jmapper-framework/jmapper-core/wiki/Maven-Configuration)
    * [Spring](https://github.com/jmapper-framework/jmapper-core/wiki/Spring-Configuration)
+   * [OSGI](https://github.com/jmapper-framework/jmapper-core/wiki/OSGI)
  * Examples
    * [Enumerations usage](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Enumeration-Examples)
    * [Global mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping-Examples)
