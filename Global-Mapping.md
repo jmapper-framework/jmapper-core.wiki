@@ -1,5 +1,3 @@
-# Global Mapping
-
 In some cases we have the need to map two or more fields toward the same field.<br>Currently the only mode to do this is configure each field creating much redundance.<br>To avoid it, will be introduced the global mapping.<br>
 <br>
 <h2>Annotation</h2>
