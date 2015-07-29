@@ -16,7 +16,7 @@
    * [OneToMany](https://github.com/jmapper-framework/jmapper-core/wiki/One-To-Many)
  * XML
    * [Xml Schema](https://github.com/jmapper-framework/jmapper-core/wiki/XSD)
-   * [Xml handling](XmlHandling.md)
+   * [Xml Handler](https://github.com/jmapper-framework/jmapper-core/wiki/Xml-Hander)
  * Examples
    * [Enumerations usage](AdvancedEnumerationExamples.md)
    * [Global mapping](GlobalMappingExamples.md)
