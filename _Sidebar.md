@@ -21,7 +21,7 @@
    * [Enumerations usage](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Enumeration-Examples)
    * [Global mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping-Examples)
    * [Relational mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Examples)
-   * [Explicit conversion](AdvancedConversionExamples.md)
+   * [Explicit conversion](https://github.com/jmapper-framework/jmapper-core/wiki/advanced-conversion-examples)
    * [Inherited configurations](AdvancedInheritanceExamples.md)
    * [Flatten and Encapsulate](FlattenExpand.md)
  * [More informations](MoreInformations.md)
