@@ -26,6 +26,6 @@
    * [Flatten and Encapsulate](https://github.com/jmapper-framework/jmapper-core/wiki/Flatten-And-Encapsulate)
  * [More informations](https://github.com/jmapper-framework/jmapper-core/wiki/More-Informations)
  * [Performance tests](https://github.com/jmapper-framework/jmapper-core/wiki/Performance-Tests)
- * [Future Release](FutureRelease.md)
+ * [Future Release](https://github.com/jmapper-framework/jmapper-core/wiki/Future-Release)
  * [Release Notes](https://github.com/jmapper-framework/jmapper-core/wiki/Release-Notes)
  * [Support](Support.md)
