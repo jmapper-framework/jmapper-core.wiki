@@ -1,5 +1,3 @@
-# Xml handling
-
 As it may be compact, the configuration in XML format, there is always the possibility of error-prone writing it, to eliminate these risks and speed up its completion, the framework exposes the class **`XmlHandler`**, with whom you can create or modify the configuration file.
 
 **IMPORTANT!** _XmlHandler handles the configuration but not the conversions_
