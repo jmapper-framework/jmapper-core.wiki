@@ -1,5 +1,3 @@
-# Explicit conversion
-
 In this section the conversion is synthesized, each argument is detailed in the following chapters.<br>
 Explicit conversion allows you to define your own control logic and / or processing data belonging to the source fields and assign them to the destination fields.<br>
 You can define conversions through the use of methods and you can do it in java, using the annotation <b>@JMapConversion</b> and in xml format using the node <b><</b><b>conversion</b><b>></b>.<br>
