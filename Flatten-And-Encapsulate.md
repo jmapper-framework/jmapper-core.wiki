@@ -1,6 +1,4 @@
-# How to flatten and encapsulate an infinite number of fields with few lines of code
-
-With **1.3.2** release it's possible to use get and set placeholders for destination and source, but what's the advantages of this new feature?<br>
+Since **1.3.2** release it's possible to use get and set placeholders for destination and source, but what's the advantages of this new feature?<br>
 The following is a quick example, i have two beans:<br>
 <pre><code>public class Encapsulate {<br>
 <br>
