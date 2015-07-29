@@ -2,7 +2,7 @@
  * How to map
    * [Basic Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Basic-Mapping)
    * [Global Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping)
-   * [Custom accessor methods](CustomAccessors.md)
+   * [Custom accessor methods](https://github.com/jmapper-framework/jmapper-core/wiki/Custom-Accessor-methods)
  * Relations
    * [Implicit relations](ImplicitRelations.md)
    * [Explicit relations](ExplicitRelations.md)
