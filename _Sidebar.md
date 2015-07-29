@@ -13,7 +13,7 @@
    * [Enumerations](https://github.com/jmapper-framework/jmapper-core/wiki/Enumerations)
    * [GetDestination](https://github.com/jmapper-framework/jmapper-core/wiki/getDestination-method)
    * [ManyToOne](https://github.com/jmapper-framework/jmapper-core/wiki/Many-To-One)
-   * [OneToMany](oneToMany.md)
+   * [OneToMany](https://github.com/jmapper-framework/jmapper-core/wiki/One-To-Many)
  * XML
    * [Xml Schema](https://github.com/jmapper-framework/jmapper-core/wiki/XSD)
    * [Xml handling](XmlHandling.md)
