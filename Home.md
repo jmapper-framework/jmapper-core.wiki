@@ -16,7 +16,7 @@ JMapper allows:<br>
 </li><li>one to many<br>
 </li><li>many to one<br>
 </li>
-</ul></li><li>to implement <a href='ExplicitConversions.md'>explicit conversions</a>
+</ul></li><li>to implement [explicit conversions](https://github.com/jmapper-framework/jmapper-core/wiki/Explicit-Conversions)
 </li><li>to configure the mapping using the annotation and / or xml<br>
 </li><li>to apply <a href='AdvancedInheritanceExamples.md'>inherited configurations</a>
 </li><li>to write quick and simple xml configuration file, through a series of <a href='XmlHandling.md'>utility methods</a></li></ul>
