@@ -1,5 +1,3 @@
-# Enumerations usage
-
 The following examples show the usage of the enumerations: NullPointerControl and MappingType.<br>
 The classes used are:<br>
 <pre><code>class Destination {              class Source {<br>
