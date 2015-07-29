@@ -78,8 +78,8 @@ this is the xml configuration equivalent to the previous one written with annota
   </class>
 </jmapper>
 ```
-For writing automated XML, read the [XML handling](https://github.com/jmapper-framework/jmapper-core/wiki/Xml-Hander) section.<br>
-<br>
+For writing automated XML, read the [XML handling](https://github.com/jmapper-framework/jmapper-core/wiki/Xml-Hander) section.
+
 <h1>Example</h1>
 
 Once set up, we go immediately to a practical example:<br>
