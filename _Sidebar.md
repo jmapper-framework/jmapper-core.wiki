@@ -22,7 +22,7 @@
    * [Global mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping-Examples)
    * [Relational mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Examples)
    * [Explicit conversion](https://github.com/jmapper-framework/jmapper-core/wiki/advanced-conversion-examples)
-   * [Inherited configurations](AdvancedInheritanceExamples.md)
+   * [Inherited configurations](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Inheritance-Examples)
    * [Flatten and Encapsulate](FlattenExpand.md)
  * [More informations](MoreInformations.md)
  * [Performance tests](PerformanceTests.md)
