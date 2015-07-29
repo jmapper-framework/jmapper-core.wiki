@@ -93,9 +93,11 @@ Destination destination = jmapper.getDestination(source);
 System.out.println(destination);
 ```
 The class to use is JMapper, takes as input two classes: the first from the left, belonging to the Destination and the second to Source, then just invoke the method [getDestination](https://github.com/jmapper-framework/jmapper-core/wiki/getDestination-method) passing an instance of Source to create an instance of Destination.<br>
-The output below shows the fields of the destination bean.<br>
-<pre><code>Destination [id="id", destinationField="source field", other=null]<br>
-</code></pre>
+The output below shows the fields of the destination bean.
+
+```java
+Destination [id="id", destinationField="source field", other=null]
+```
 
 <b>IMPORTANT!</b> <i>the configuration can be written in both classes, the result is the same</i>
 
