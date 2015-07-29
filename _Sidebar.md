@@ -18,6 +18,7 @@
    * [Xml Schema](https://github.com/jmapper-framework/jmapper-core/wiki/XSD)
    * [Xml Handler](https://github.com/jmapper-framework/jmapper-core/wiki/Xml-Hander)
  * Configurations
+   * [Maven](https://github.com/jmapper-framework/jmapper-core/wiki/Maven-Configuration)
  * Examples
    * [Enumerations usage](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Enumeration-Examples)
    * [Global mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping-Examples)
