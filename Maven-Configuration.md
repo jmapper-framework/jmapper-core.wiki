@@ -1,5 +1,3 @@
-# Maven configuration
-
 JMapper uses slf4j for logging, for the dependences resolution see [slf4j.org](http://www.slf4j.org/), fast configuration:
 ```
 <dependency>
