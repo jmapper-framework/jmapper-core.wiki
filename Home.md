@@ -78,7 +78,7 @@ this is the xml configuration equivalent to the previous one written with annota
   </class>
 </jmapper>
 ```
-For writing automated XML, read the <a href='XmlHandling.md'>XML handling</a> section.<br>
+For writing automated XML, read the [XML handling](https://github.com/jmapper-framework/jmapper-core/wiki/Xml-Hander) section.<br>
 <br>
 <h1>Example</h1>
 
