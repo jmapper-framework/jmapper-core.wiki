@@ -82,7 +82,8 @@ For writing automated XML, read the [XML handling](https://github.com/jmapper-fr
 
 <h1>Example</h1>
 
-Once set up, we go immediately to a practical example:<br>
+Once set up, we go immediately to a practical example:
+
 ```java
 Source source = new Source("id", "sourceField", "other");
 
@@ -101,16 +102,18 @@ Destination [id="id", destinationField="source field", other=null]
 
 <b>IMPORTANT!</b> <i>the configuration can be written in both classes, the result is the same</i>
 
-<h1>JMapper constructors</h1>
+#JMapper constructors
 
-If both classes are configured, the framework will consider the configuration of the Destination Class. If you want to define which configuration to be analyze, simply pass to the constructor the `ChooseConfig` enumeration.<br>
+If both classes are configured, the framework will consider the configuration of the Destination Class. If you want to define which configuration to be analyze, simply pass to the constructor the `ChooseConfig` enumeration.
+
 ```java
 new JMapper <Destination, Source>(Destination.class, Source.class, ChooseConfig.SOURCE);
 ```
 <table><tr><td>ChooseConfig.SOURCE</td><td>it evaluates the configuration of Source</td></r>
 <tr><td>ChooseConfig.DESTINATION</td><td>it evaluates the configuration of Destination</td></tr></table>
 
-if you wrote the xml, you have to pass the path to the constructor, as below:<br>
+if you wrote the xml, you have to pass the path to the constructor, as below:
+
 ```java
 new JMapper <Destination, Source>(Destination.class, Source.class, "xml/jmapper.xml");
 ```
