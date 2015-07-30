@@ -26,7 +26,7 @@ class Bean {
 ```
 With `@JGlobalMap`:
 ```java
-      @JGlobalMap(value="properties",excluded={"field3"})
+@JGlobalMap(value="properties",excluded={"field3"})
 // or @JGlobalMap(value="properties",attributes={"field1","field2"})
 class Bean {
            
