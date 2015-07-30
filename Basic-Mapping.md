@@ -129,9 +129,13 @@ For example, we have the following classes:
    }                           }
 ```
 Code:
-`new JMapper<Target4, Source>(Target4.class, Source.class);`
+```java
+new JMapper<Target4, Source>(Target4.class, Source.class);
+```
 Output:
-`"JMapper AbsentRelationshipException: there isn't relationship between Target4 Class and Source Class"`
+```java
+"JMapper AbsentRelationshipException: there isn't relationship between Target4 Class and Source Class"
+```
 
 <h4>in Xml</h4>
 
@@ -189,36 +193,39 @@ To clarify the association between the mapped field and other fields belonging t
 <br>
 <h4>in Annotation</h4>
 
-<pre><code>class MyClass {<br>
-<br>
-   @JMap(attributes = {"field1","field2","field3"}, classes = {Source1.class, Source2.class, Source3.class})<br>
-   private String field;<br>
-<br>
-}<br>
-</code></pre>
+```java
+class MyClass {
+
+   @JMap(attributes = {"field1","field2","field3"}, classes = {Source1.class, Source2.class, Source3.class})
+   private String field;
+
+}
+```
 In this specific example JMapper recognizes the association that exists between the mapped field with the field "field1" of the Source class, with the field "field2" of the Source2 class and with the field "field3" of the Source3 class.<br>
-The equality of the mapped field and the target field can be specified with an empty string "". For example:<br>
-<pre><code>@JMap(attributes = {"field1", "", "field3"}<br>
-         classes = {Source1.class, Source2.class, Source3.class})<br>
-</code></pre>
+The equality of the mapped field and the target field can be specified with an empty string "". For example:
+```java
+@JMap(attributes = {"field1", "", "field3"}
+         classes = {Source1.class, Source2.class, Source3.class})
+```
 
 <h4>in Xml</h4>
 
-The equivalent configuration in xml is:<br>
-<pre><code>&lt;jmapper&gt;<br>
-   &lt;class name="package.MyClass"&gt;<br>
-      &lt;attribute name="field"&gt;<br>
-         &lt;attributes&gt;<br>
-             &lt;attribute name="field1"/&gt;<br>
-             &lt;attribute name="field2"/&gt;<br>
-	     &lt;attribute name="field3"/&gt;<br>
-         &lt;/attributes&gt;<br>
-         &lt;classes&gt;<br>
-             &lt;class name="package.Source1"/&gt;<br>
-             &lt;class name="package.Source2"/&gt;<br>
-             &lt;class name="package.Source3"/&gt;<br>
-         &lt;/classes&gt;<br>
-      &lt;/attribute&gt;<br>
-   &lt;/class&gt;<br>
-&lt;/jmapper&gt;<br>
-</code></pre>
+The equivalent configuration in xml is:
+```xml
+<jmapper>
+   <class name="package.MyClass">
+      <attribute name="field">
+         <attributes&gt;<br>
+             <attribute name="field1"/>
+             <attribute name="field2"/>
+	     <attribute name="field3"/>
+         </attributes>
+         <classes>
+             <class name="package.Source1"/>
+             <class name="package.Source2"/>
+             <class name="package.Source3"/>
+         </classes>
+      </attribute>
+   </class>
+</jmapper>
+```
