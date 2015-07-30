@@ -1,9 +1,8 @@
-In some cases we have the need to map two or more fields toward the same field.<br>Currently the only mode to do this is configure each field creating much redundance.<br>To avoid it, will be introduced the global mapping.<br>
-<br>
+In some cases we have the need to map two or more fields toward the same field.<br>Currently the only mode to do this is configure each field creating much redundance.<br>To avoid it, will be introduced the global mapping.
+
 <h2>Annotation</h2>
 
-The annotation to use is <code>@JGlobalMap</code> and must be applied to the class, it has the parameters:<br>
-<br>
+The annotation to use is <code>@JGlobalMap</code> and must be applied to the class, it has the parameters:
 <ul><li><code>value</code>, it permits to define the target name<br>
 </li><li><code>classes</code>, are the classes to which the field must belong<br>
 </li><li><code>attributes</code>,are the fields of the current class that will be part of the mapping<br>
@@ -11,74 +10,79 @@ The annotation to use is <code>@JGlobalMap</code> and must be applied to the cla
 
 <h3>1° example</h3>
 
-With @JMap:<br>
-<pre><code>class Bean {<br>
-           <br>
-   @JMap("properties") <br>
-   String field1;<br>
-   @JMap("properties") <br>
-   String field2;<br>
-               <br>
-   String field3;<br>
-               <br>
-  //getters and setters..<br>
-}<br>
-</code></pre>
-With @JGlobalMap:<br>
-<pre><code>@JGlobalMap(value="properties",excluded={"field3"})<br>
-// or @JGlobalMap(value="properties",attributes={"field1","field2"})<br>
-class Bean {<br>
-           <br>
-   String field1;<br>
-   String field2;<br>
-   String field3;<br>
-             <br>
-   //getters and setters..<br>
-}<br>
-</code></pre>
+With `@JMap`:
+```java
+class Bean {
+           
+   @JMap("properties") 
+   String field1;
+   @JMap("properties") 
+   String field2;
+               
+   String field3;
+               
+  //getters and setters..
+}
+```
+With `@JGlobalMap`:
+```java
+      @JGlobalMap(value="properties",excluded={"field3"})
+// or @JGlobalMap(value="properties",attributes={"field1","field2"})
+class Bean {
+           
+   String field1;
+   String field2;
+   String field3;
+            
+   //getters and setters..
+}
+```
 
 <h3>2° example</h3>
 
-With @JMap:<br>
-<pre><code>class Bean {<br>
-           <br>
-   @JMap <br>
-   String field1;<br>
-   @JMap <br>
-   String field2;<br>
-   <br>
-   String field3;<br>
-               <br>
-   //getters and setters..<br>
-}<br>
-</code></pre>
-With @JGlobalMap:<br>
-<pre><code>@JGlobalMap(excluded={"field3"})<br>
-// or @JGlobalMap(attributes={"field1""field2"})<br>
-class Bean {<br>
-           <br>
-    String field1;<br>
-    String field2;<br>
-    String field3;<br>
-<br>
-    //getters and setters..<br>
-}<br>
-</code></pre>
+With `@JMap`:
+```java
+class Bean {
+           
+   @JMap 
+   String field1;
+   @JMap 
+   String field2;
+   
+   String field3;
+               
+   //getters and setters..
+}
+```
+With `@JGlobalMap`:
+```java
+@JGlobalMap(excluded={"field3"})
+// or @JGlobalMap(attributes={"field1""field2"})
+class Bean {
+           
+    String field1;
+    String field2;
+    String field3;
 
-@JGlobalMap has greater visibility of @JMap, if a field is not configured with @JGlobalMap JMapper checks if it is configured with @JMap.<br>
-<br>
-For example:<br>
-<pre><code>@JGlobalMap(excluded={"field3"})<br>
-class Bean {<br>
-           <br>
-    String field1;<br>
-    String field2;<br>
-    @JMap("other")<br>
-    String field3;<br>
-               <br>
-    //getters and setters..<br>
-} <br>
-</code></pre>
+    //getters and setters..
+}
+```
+
+`@JGlobalMap` has greater visibility of `@JMap`, if a field is not configured with `@JGlobalMap` JMapper checks if it is configured with `@JMap`.
+
+For example:
+```java
+@JGlobalMap(excluded={"field3"})
+class Bean {
+           
+    String field1;
+    String field2;
+    @JMap("other")
+    String field3;
+               
+    //getters and setters..
+}
+```
 
 <h2>XML format</h2>
 
