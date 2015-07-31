@@ -91,117 +91,124 @@ Class SrcBean {
 
 <b>IMPORTANT!</b>   <i>The definition of custom accessor methods for the opposite field has less visibility of the same definition on the field itself.</i>
 
-Example:<br>
-<pre><code>Class DestBean {<br>
-<br>
-   @JMapAccessors({<br>
-      @JMapAccessor(name="srcField",get="UNREAD",set="SpecialSetField")<br>
-      @JMapAccessor(get="SpecialGetField",set="SpecialSetField")<br>
-   })<br>
-   @JMap("srcField")<br>
-   String destField;<br>
-   <br>
-   public String SpecialGetField(){<br>
-      return destField;<br>
-   }<br>
-<br>
-   public void SpecialSetField(String field){<br>
-      this.destField= field;<br>
-   }<br>
-}<br>
-<br>
-Class SrcBean {<br>
-<br>
-   @JMapAccessor(get="SpecialGetField")<br>
-   String srcField;<br>
-<br>
-   public String SpecialGetField(){<br>
-      return srcField;<br>
-   }<br>
-<br>
-   public void SpecialSetField(String field){<br>
-      this.srcField= field;<br>
-   }<br>
-}<br>
-</code></pre>
+Example:
 
-You can do the same things on class:<br>
-<br>
-<pre><code>   @JMapAccessors({<br>
-      @JMapAccessor(name="srcField",get="UNREAD",set="SpecialSetField")<br>
-      @JMapAccessor(name="destField",get="SpecialGetField",set="SpecialSetField")<br>
-   })<br>
-   Class DestBean {<br>
-<br>
-   @JMap("srcField")<br>
-   String destField;<br>
-   <br>
-   public String SpecialGetField(){<br>
-      return destField;<br>
-   }<br>
-<br>
-   public void SpecialSetField(String field){<br>
-      this.destField= field;<br>
-   }<br>
-}<br>
-<br>
-Class SrcBean {<br>
-<br>
-   @JMapAccessor(get="SpecialGetField")<br>
-   String srcField;<br>
-<br>
-   public String SpecialGetField(){<br>
-      return srcField;<br>
-   }<br>
-<br>
-   public void SpecialSetField(String field){<br>
-      this.srcField= field;<br>
-   }<br>
-}<br>
-</code></pre>
+```java
+Class DestBean {
 
-<b>classes</b> parameter permits to avoid cases where target and mapped fields have the same name for example:<br>
-<pre><code>public class Destination{<br>
-        <br>
-   @JMapAccessors({<br>
-     @JMapAccessor(name="field",get="get",set="set", classes={Source.class}),<br>
-     @JMapAccessor(name="field",get="get",set="set", classes={Destination.class})<br>
-   })<br>
-   private String field;<br>
-}<br>
-</code></pre>
-<blockquote><b>IMPORTANT!</b>   <i>@JMapAccessor on class has major visibility of @JMapAccessor on field.</i></blockquote>
+   @JMapAccessors({
+      @JMapAccessor(name="srcField",get="UNREAD",set="SpecialSetField")
+      @JMapAccessor(get="SpecialGetField",set="SpecialSetField")
+   })
+   @JMap("srcField")
+   String destField;
+   
+   public String SpecialGetField(){
+      return destField;
+   }
+
+   public void SpecialSetField(String field){
+      this.destField= field;
+   }
+}
+
+Class SrcBean {
+
+   @JMapAccessor(get="SpecialGetField")
+   String srcField;
+
+   public String SpecialGetField(){
+      return srcField;
+   }
+
+   public void SpecialSetField(String field){
+      this.srcField= field;
+   }
+}
+```
+You can do the same things on class:
+
+```java
+@JMapAccessors({
+      @JMapAccessor(name="srcField",get="UNREAD",set="SpecialSetField")
+      @JMapAccessor(name="destField",get="SpecialGetField",set="SpecialSetField")
+   })
+   Class DestBean {
+
+   @JMap("srcField")
+   String destField;
+   
+   public String SpecialGetField(){
+      return destField;
+   }
+
+   public void SpecialSetField(String field){
+      this.destField= field;
+   }
+}
+
+Class SrcBean {
+
+   @JMapAccessor(get="SpecialGetField")
+   String srcField;
+
+   public String SpecialGetField(){
+      return srcField;
+   }
+
+   public void SpecialSetField(String field){
+      this.srcField= field;
+   }
+}
+```
+
+<b>classes</b> parameter permits to avoid cases where target and mapped fields have the same name for example:
+
+```java
+public class Destination{
+        
+   @JMapAccessors({
+     @JMapAccessor(name="field",get="get",set="set", classes={Source.class}),
+     @JMapAccessor(name="field",get="get",set="set", classes={Destination.class})
+   })
+   private String field;
+}
+```
+<b>IMPORTANT!</b>   <i>@JMapAccessor on class has major visibility of @JMapAccessor on field.</i>
 
 <h2>XML</h2>
 
-In xml configuration you can add the get/set custom methods in the attribute node, both in the current attribute and in the target attribute:<br>
-<br>
-<pre><code>...<br>
-&lt;class  name="destBean"&gt;<br>
-   &lt;attribute name="dField" get="getDestField" set="setDestField"&gt;<br>
-      &lt;value name="sField" get="UNREAD" set="setSrcField"/&gt;<br>
-   &lt;/attribute&gt;<br>
-&lt;/class&gt;<br>
-&lt;class  name="srcBean"&gt;<br>
-   &lt;attribute name="sField" get="getsField" /&gt;<br>
-&lt;/class&gt;<br>
-...<br>
-</code></pre>
+In xml configuration you can add the get/set custom methods in the attribute node, both in the current attribute and in the target attribute:
 
-<blockquote><b>IMPORTANT!</b>   <i>The definition of custom accessor methods for the opposite field has less visibility of the same definition on the field itself.</i></blockquote>
+```xml
+...
+<class  name="destBean">
+   <attribute name="dField" get="getDestField" set="setDestField">
+      <value name="sField" get="UNREAD" set="setSrcField"/>
+   </attribute>
+</class>
+<class  name="srcBean">
+   <attribute name="sField" get="getsField" />
+</class>
+...
+```
 
-You can do the same work with global node:<br>
-<pre><code>...<br>
-&lt;class  name="DestBean"&gt;<br>
-   &lt;global&gt;<br>
-      &lt;value name="sField" get="getSrcField" /&gt;<br>
-      &lt;attributes&gt;<br>
-         &lt;attribute name="dField" get="getDestField" set="setDestField"/&gt;<br>
-      &lt;/attributes&gt;<br>
-   &lt;/global&gt;<br>
-   &lt;attribute name="dField" get="UNREAD" set="UNREAD"/&gt;<br>
-&lt;/class&gt;<br>
-...<br>
-</code></pre>
+<b>IMPORTANT!</b>   <i>The definition of custom accessor methods for the opposite field has less visibility of the same definition on the field itself.</i>
 
-<blockquote><b>IMPORTANT!</b>   <i>The custom methods definition on global node has major visibility of it on attribute node.</i>
+You can do the same work with global node:
+
+```xml
+...
+<class  name="DestBean">
+   <global>
+      <value name="sField" get="getSrcField" />
+      <attributes>
+         <attribute name="dField" get="getDestField" set="setDestField"/>
+      </attributes>
+   </global>
+   <attribute name="dField" get="UNREAD" set="UNREAD"/>
+</class>
+...
+```
+
+<b>IMPORTANT!</b>   <i>The custom methods definition on global node has major visibility of it on attribute node.</i>
