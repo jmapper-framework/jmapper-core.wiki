@@ -67,7 +67,7 @@ Added the XML Schema relative to xml configuration.
 
 **JMapAccessor**
 
-Now you can define get/set custom methods! With @JMapAccessor and get and set attribute.<br />For more information see the [wiki](CustomAccessors.md) page.
+Now you can define get/set custom methods! With @JMapAccessor and get and set attribute.<br />For more information see the [wiki](https://github.com/jmapper-framework/jmapper-core/wiki/Custom-Accessor-methods) page.
 
 **XmlHandler**
 
