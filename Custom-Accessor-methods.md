@@ -4,7 +4,7 @@ It is not always possible to comply with the get and set prefixes, for this reas
 
 <h2>Annotation</h2>
 
-@JMapAccessor is possibile to use it on field and on class.<br>
+`@JMapAccessor` is possibile to use it on field and on class.<br>
 It containts three parameters:
 
 <ul><li><b>name</b>: (Optional) the name of the field that has custom accessor methods, if you not define it, JMapper assumes that the custom methods refer to the field itself
@@ -30,65 +30,66 @@ Class Bean {
 }
 ```
 
-As you can see custom accessor methods are easy to use, in this case we want to define get/set methods for that field for this reason the name is optional, by default Jmapper associates custom methods to the field that declares it.<br>You can use @JMapAccessor to define custom methods for the opposite field, follow an example:<br>
-<br>
-<pre><code>Class DestBean {<br>
-<br>
-   @JMapAccessor(name="srcField",get="SpecialGetField",set="SpecialSetField")<br>
-   @JMap("srcField")<br>
-   String destField;<br>
-<br>
-}<br>
-<br>
-Class SrcBean {<br>
-<br>
-   String srcField;<br>
-<br>
-   public String SpecialGetField(){<br>
-      return srcField;<br>
-   }<br>
-<br>
-   public void SpecialSetField(String field){<br>
-      this.srcField= field;<br>
-   }<br>
-}<br>
-</code></pre>
+As you can see custom accessor methods are easy to use, in this case we want to define get/set methods for that field for this reason the name is optional, by default Jmapper associates custom methods to the field that declares it.<br>You can use `@JMapAccessor` to define custom methods for the opposite field, follow an example:
 
-You can do the two operations together, with @JMapAccessors:<br>
-<br>
-<pre><code>Class DestBean {<br>
-<br>
-   @JMapAccessors({<br>
-      @JMapAccessor(name="srcField",get="SpecialGetField",set="SpecialSetField")<br>
-      @JMapAccessor(get="SpecialGetField",set="SpecialSetField")<br>
-   })<br>
-   @JMap("srcField")<br>
-   String destField;<br>
-   <br>
-   public String SpecialGetField(){<br>
-      return destField;<br>
-   }<br>
-<br>
-   public void SpecialSetField(String field){<br>
-      this.destField= field;<br>
-   }<br>
-}<br>
-<br>
-Class SrcBean {<br>
-<br>
-   String srcField;<br>
-<br>
-   public String SpecialGetField(){<br>
-      return srcField;<br>
-   }<br>
-<br>
-   public void SpecialSetField(String field){<br>
-      this.srcField= field;<br>
-   }<br>
-}<br>
-</code></pre>
+```java
+Class DestBean {
 
-<blockquote><b>IMPORTANT!</b>   <i>The definition of custom accessor methods for the opposite field has less visibility of the same definition on the field itself.</i></blockquote>
+   @JMapAccessor(name="srcField",get="SpecialGetField",set="SpecialSetField")
+   @JMap("srcField")
+   String destField;
+
+}
+
+Class SrcBean {
+
+   String srcField;
+
+   public String SpecialGetField(){
+      return srcField;
+   }
+   public void SpecialSetField(String field){
+      this.srcField= field;
+   }
+}
+```
+
+You can do the two operations together, with `@JMapAccessors`:
+
+```java
+Class DestBean {
+
+   @JMapAccessors({
+      @JMapAccessor(name="srcField",get="SpecialGetField",set="SpecialSetField")
+      @JMapAccessor(get="SpecialGetField",set="SpecialSetField")
+   })
+   @JMap("srcField")
+   String destField;
+   
+   public String SpecialGetField(){
+      return destField;
+   }
+
+   public void SpecialSetField(String field){
+      this.destField= field;
+   }
+}
+
+Class SrcBean {
+
+   String srcField;
+
+   public String SpecialGetField(){
+      return srcField;
+   }
+
+   public void SpecialSetField(String field){
+      this.srcField= field;
+   }
+}
+```
+
+<b>IMPORTANT!</b>   <i>The definition of custom accessor methods for the opposite field has less visibility of the same definition on the field itself.</i>
 
 Example:<br>
 <pre><code>Class DestBean {<br>
