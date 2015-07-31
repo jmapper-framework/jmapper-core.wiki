@@ -90,86 +90,92 @@ The tag to use is:<code>&lt;global&gt;</code>.<br>It has the same structure of <
 <br>
 <h3>1° example</h3>
 
-The local fields have the same target field names.<br>
-<br>
-With <code>&lt;attribute&gt;</code>:<br>
-<pre><code>&lt;jmapper&gt;<br>
-   &lt;class name = "Bean"&gt;<br>
-      &lt;attribute name = "field1"&gt;<br>
-         &lt;value name = "field1"/&gt;<br>
-      &lt;/attribute&gt;<br>
-      &lt;attribute name = "field2"&gt;<br>
-         &lt;value name = "field2"/&gt;<br>
-      &lt;/attribute&gt;<br>
-   &lt;/class&gt;<br>
-&lt;/jmapper&gt;<br>
-</code></pre>
-With <code>&lt;global&gt;</code>:<br>
-<pre><code>&lt;jmapper&gt;<br>
-   &lt;class name = "Bean"&gt;<br>
-      &lt;global&gt;<br>
-         &lt;excluded&gt;<br>
-            &lt;attribute name = "field3"/&gt;<br>
-         &lt;/excluded&gt;<br>
-      &lt;!-- or <br>
-         &lt;attributes&gt;<br>
-            &lt;attribute name = "field1"/&gt;<br>
-            &lt;attribute name = "field2"/&gt;<br>
-         &lt;/attributes&gt;<br>
-      --&gt;<br>
-      &lt;/global&gt;<br>
-   &lt;/class&gt;<br>
-&lt;/jmapper&gt;<br>
-</code></pre>
+The local fields have the same target field names.
+
+With `<attribute>`:
+```xml
+<jmapper>
+   <class name = "Bean">
+      <attribute name = "field1">
+         <value name = "field1"/>
+      </attribute>
+      <attribute name = "field2">
+         <value name = "field2"/>
+      </attribute>
+   </class>
+</jmapper>
+```
+With `<global>`:
+```xml
+<jmapper>
+   <class name = "Bean">
+      <global>
+         <excluded>
+            <attribute name = "field3"/>
+         </excluded>
+      <!-- or 
+         <attributes>
+            <attribute name = "field1"/>
+            <attribute name = "field2"/>
+         </attributes>
+      -->
+      </global>
+   </class>
+</jmapper>
+```
 
 <h3>2° example</h3>
 
-Explicit target field.<br>
-<br>
-With <code>&lt;attribute&gt;</code>:<br>
-<pre><code>&lt;jmapper&gt;<br>
-   &lt;class name = "Bean"&gt;<br>
-      &lt;attribute name = "field1"&gt;<br>
-         &lt;value name = "properties"/&gt;<br>
-      &lt;/attribute&gt;<br>
-      &lt;attribute name = "field2"&gt;<br>
-         &lt;value name = "properties"/&gt;<br>
-      &lt;/attribute&gt;<br>
-   &lt;/class&gt;<br>
-&lt;/jmapper&gt;<br>
-</code></pre>
-With <code>&lt;global&gt;</code>:<br>
-<pre><code>&lt;jmapper&gt;<br>
-   &lt;class name = "Bean"&gt;<br>
-      &lt;global&gt;<br>
-         &lt;value name = "properties"/&gt;<br>
-         &lt;excluded&gt;<br>
-            &lt;attribute name = "field3"/&gt;<br>
-         &lt;/excluded&gt;<br>
-      &lt;!-- or <br>
-         &lt;attributes&gt;<br>
-            &lt;attribute name = "field1"/&gt;<br>
-            &lt;attribute name = "field2"/&gt;<br>
-         &lt;/attributes&gt;<br>
-      --&gt;<br>
-      &lt;/global&gt;<br>
-   &lt;/class&gt;<br>
-&lt;/jmapper&gt;<br>
-</code></pre>
-<code>&lt;global&gt;</code> has greater visibility of <code>&lt;attribute&gt;</code>, if a field is not configured with <code>&lt;global&gt;</code> JMapper checks if it is configured with <code>&lt;attribute&gt;</code>.<br>
+Explicit target field.
+
+With `<attribute>`:
+
+```xml
+<jmapper>
+   <class name = "Bean">
+      <attribute name = "field1">
+         <value name = "properties"/>
+      </attribute>
+      <attribute name = "field2">
+         <value name = "properties"/>
+      </attribute>
+   </class>
+</jmapper>
+```
+With `<global>`:
+
+```xml
+<jmapper>
+   <class name = "Bean">
+      <global>
+         <value name = "properties"/>
+         <exclude>
+            <attribute name = "field3"/>
+         </excluded>
+      <!-- or 
+         <attributes>
+            <attribute name = "field1"/>
+            <attribute name = "field2"/>
+         </attributes>
+      -->
+      </global>
+   </class>
+</jmapper>
+```
+`<global>` has greater visibility of `<attribute>`, if a field is not configured with `<global>` JMapper checks if it is configured with `<attribute>`.<br>
 <br>
 For example:<br>
-<pre><code>&lt;jmapper&gt;<br>
-   &lt;class name = "Bean"&gt;<br>
-      &lt;global&gt;<br>
-         &lt;value name = "properties"/&gt;<br>
-            &lt;excluded&gt;<br>
-               &lt;attribute name = "field3" /&gt;<br>
-  	    &lt;/excluded&gt;<br>
-      &lt;/global&gt;<br>
-      &lt;attribute name = "field3"&gt;<br>
-         &lt;value name = "other"/&gt;<br>
-      &lt;/attribute&gt;<br>
-   &lt;/class&gt;<br>
-&lt;/jmapper&gt;<br>
-</code></pre>
+<jmapper>
+   <class name = "Bean">
+      <global>
+         <value name = "properties"/>
+            <excluded&gt;<br>
+               <attribute name = "field3" />
+  	    </excluded>
+      </global>
+      <attribute name = "field3">
+         <value name = "other"/>
+      </attribute>
+   </class>
+</jmapper>
+```
