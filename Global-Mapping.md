@@ -162,9 +162,9 @@ With `<global>`:
    </class>
 </jmapper>
 ```
-`<global>` has greater visibility of `<attribute>`, if a field is not configured with `<global>` JMapper checks if it is configured with `<attribute>`.<br>
-<br>
-For example:<br>
+`<global>` has greater visibility of `<attribute>`, if a field is not configured with `<global>` JMapper checks if it is configured with `<attribute>`.
+<br>For example:
+```xml
 <jmapper>
    <class name = "Bean">
       <global>
