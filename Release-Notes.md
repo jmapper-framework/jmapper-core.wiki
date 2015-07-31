@@ -130,7 +130,7 @@ Will be published an artifact with only interfaces to be compliant to OSGI speci
 
 ## 1.2.0 - 16 February 2013
 
-**[Global Mapping](globalMapping.md)** added.<br />This feature permits to apply a global mapping avoiding configuration redundancy.
+**[Global Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping)** added.<br />This feature permits to apply a global mapping avoiding configuration redundancy.
 
 **Packaging renamed**.<br />
 The package names will be changed from it.avutils.`*` to com.googlecode.`*`
@@ -142,18 +142,18 @@ Some dependencies will be deleted as redundant.
 
 With this released the features added are:
 
-**[Inherited configuration](AdvancedInheritanceExamples.md)**<br />
+**[Inherited configuration](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Inheritance-Examples)**<br />
 Now we can define a common configuration/conversions in the superclass, less code, less redundance and less maintenance.
 
-**[Implicit conversion between arrays and collections](ImplicitConversions.md)**<br />
+**[Implicit conversion between arrays and collections](https://github.com/jmapper-framework/jmapper-core/wiki/Implicit-Conversions)**<br />
 With this features we can configure arrays with collections and vice versa, with any type of items (primitive, wrapper and mapped).
 
-**[OneToMany method changed](oneToMany.md)**<br />
+**[OneToMany method changed](https://github.com/jmapper-framework/jmapper-core/wiki/One-To-Many)**<br />
 To prevent unexpected behavior in case of singleton pattern usage in multi-threaded environment, the definition of the target class will be done through the passage of the class as input to the method.
 
 ## 1.1.0 - 8 December 2012
 
-**[Explicit conversions](ExplicitConversions.md)** added.<br />This feature permits to apply a specific logic as a simple conversion or to insert a condition, both in XML that in java.
+**[Explicit conversions](https://github.com/jmapper-framework/jmapper-core/wiki/Explicit-Conversions)** added.<br />This feature permits to apply a specific logic as a simple conversion or to insert a condition, both in XML that in java.
 
 ## 1.0.0 - 12 September 2012
 
