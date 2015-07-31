@@ -1,31 +1,34 @@
-_since 1.3.0 version_
+> _since 1.3.0 version_
 
-It is not always possible to comply with the get and set prefixes, for this reason we have introduced this new important feature.<br>We have two possibility: with annotation @JMapConversion and in XML with attributes get and set.<br>
-<br>
+It is not always possible to comply with the get and set prefixes, for this reason we have introduced this new important feature.<br>We have two possibility: with annotation `@JMapAccessor` and in XML with `get` and `set` attributes.
+
 <h2>Annotation</h2>
 
-@JMapConversion is possibile to use on field and on class.<br>It containts three parameters:<br>
-<br>
-<ul><li><b>name</b>: (Optional) the name of the field that has custom accessor methods, if you not define it, JMapper assumes that the custom methods refer to the field itself<br>
-</li><li><b>get</b>: (Optional) Permits to define a custom get method<br>
-</li><li><b>set</b>: (Optional) Permits to define a custom set method<br>
-</li><li><b>classes</b> (since 1.3.1 version): (Optional) allows to limit the configuration to a range of classes<br>
-<pre><code>Class Bean {<br>
-<br>
-   @JMapAccessor(get="SpecialGetField",set="SpecialSetField")<br>
-   @JMap("targetField")<br>
-   String field;<br>
-<br>
-   public String SpecialGetField(){<br>
-      return field;<br>
-   }<br>
-<br>
-   public void SpecialSetField(String field){<br>
-      this.field = field;<br>
-   }<br>
-<br>
-}<br>
-</code></pre></li></ul>
+@JMapAccessor is possibile to use on field and on class.
+It containts three parameters:
+
+<ul><li><b>name</b>: (Optional) the name of the field that has custom accessor methods, if you not define it, JMapper assumes that the custom methods refer to the field itself
+</li><li><b>get</b>: (Optional) Permits to define a custom get method
+</li><li><b>set</b>: (Optional) Permits to define a custom set method
+</li><li><b>classes</b> (since 1.3.1 version): (Optional) allows to limit the configuration to a range of classes
+</li></ul>
+```java
+Class Bean {
+
+   @JMapAccessor(get="SpecialGetField",set="SpecialSetField")
+   @JMap("targetField")
+   String field;
+
+   public String SpecialGetField(){
+      return field;
+   }
+
+   public void SpecialSetField(String field){
+      this.field = field;
+   }
+
+}
+```
 
 As you can see custom accessor methods are easy to use, in this case we want to define get/set methods for that field for this reason the name is optional, by default Jmapper associates custom methods to the field that declares it.<br>You can use @JMapAccessor to define custom methods for the opposite field, follow an example:<br>
 <br>
