@@ -2,7 +2,7 @@
 In this release:
   * xml configuration as String
   * bytecode generation strategy
-  * issue jmapper-core#8 closed
+  * issue [#8](https://github.com/jmapper-framework/jmapper-core/issues/8) closed
 
 ## 1.3.3.1 - 21 July 2015
 some bug fixed:
