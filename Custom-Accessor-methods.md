@@ -4,7 +4,7 @@ It is not always possible to comply with the get and set prefixes, for this reas
 
 <h2>Annotation</h2>
 
-@JMapAccessor is possibile to use on field and on class.
+@JMapAccessor is possibile to use it on field and on class.<br>
 It containts three parameters:
 
 <ul><li><b>name</b>: (Optional) the name of the field that has custom accessor methods, if you not define it, JMapper assumes that the custom methods refer to the field itself
