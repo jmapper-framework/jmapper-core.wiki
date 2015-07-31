@@ -3,7 +3,7 @@ JMapper uses slf4j for logging, for the dependences resolution see [slf4j.org](h
 <dependency>
    <groupId>com.googlecode.jmapper-framework</groupId>
    <artifactId>jmapper-core</artifactId>
-   <version>1.2.2</version>
+   <version>1.4.0</version>
 </dependency>
 <dependency> 
   <groupId>org.slf4j</groupId>
