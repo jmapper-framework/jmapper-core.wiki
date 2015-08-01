@@ -1,7 +1,7 @@
 ## 1.4.0 - 31 July 2015
 In this release:
   * xml configuration as String
-  * bytecode generation strategy
+  * [bytecode generation strategy](https://github.com/jmapper-framework/jmapper-core/wiki/Bytecode-Generator)
   * issue [#8](https://github.com/jmapper-framework/jmapper-core/issues/8) closed
 
 ## 1.3.3.1 - 21 July 2015
