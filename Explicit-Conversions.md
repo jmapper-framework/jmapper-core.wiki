@@ -223,7 +223,7 @@ destination.setAString(conversion(destination.getAString(),source.getAnInteger()
 
 For dynamic conversion we means a method whose body is adapted to every relationship.<br>
 The conversion method defined, both in java that in xml, is always one, but at runtime will be created a number of conversions equal to the number of relations.<br>
-The dynamic conversion allows to pool the basic logic varying only some values.<br>The placeholders that can be used both in java that in xml are as follows:<br>
+**The dynamic conversion allows to pool the basic logic varying only some values.**<br>The placeholders that can be used both in java that in xml are as follows:<br>
 <br>
 <table><thead><th>Placeholder</th><th>Description</th></thead><tbody>
 <tr><td>${source}  </td><td>source reference</td></tr>
