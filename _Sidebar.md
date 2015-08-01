@@ -1,6 +1,7 @@
  * [Home](https://github.com/jmapper-framework/jmapper-core/wiki)
  * How to map
    * [Overview](https://github.com/jmapper-framework/jmapper-core/wiki/Overview)
+   * [Costructors](https://github.com/jmapper-framework/jmapper-core/wiki/Costructors)
    * [Basic Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Basic-Mapping)
    * [Global Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping)
    * [Custom accessor methods](https://github.com/jmapper-framework/jmapper-core/wiki/Custom-Accessor-methods)
