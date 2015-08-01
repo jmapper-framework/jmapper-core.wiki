@@ -1,88 +1,94 @@
-In this section the conversion is synthesized, each argument is detailed in the following chapters.<br>
 Explicit conversion allows you to define your own control logic and / or processing data belonging to the source fields and assign them to the destination fields.<br>
 You can define conversions through the use of methods and you can do it in java, using the annotation <b>@JMapConversion</b> and in xml format using the node <b><</b><b>conversion</b><b>></b>.<br>
 <br>
 <b>IMPORTANT!</b> <i>the XML conversion has greater visibility of the equivalent in java and if no xml conversion was found, will be done a search by annotated conversion</i>
 
-Conversions can be written in the Destination or Source, regardless the configuration's location, follows an example of conversion in annotation:<br>
-<pre><code>class Destination{                      class Source{<br>
-    @JMap<br>
-    private String id;                      private String id;<br>
-    @JMap("sourceField")<br>
-    private String destinationField;        private String sourceField;<br>
-    private String other;                   private String other;<br>
-<br>
-                                            @JMapConversion<br>
-					    public String conversion(String str){<br>
-						return str;<br>
-					    }<br>
-<br>
-   // getters and setters...                // getters and setters...<br>
-}                                       }<br>
-</code></pre>
-And an example in XML:<br>
-<pre><code>&lt;jmapper&gt;<br>
-  &lt;class name="com.application.Destination"&gt;<br>
-    &lt;attribute name="id"&gt;<br>
-      &lt;value name="id"/&gt;<br>
-    &lt;/attribute&gt;<br>
-    &lt;attribute name="destinationField"&gt;<br>
-      &lt;value name="sourceField"/&gt;<br>
-    &lt;/attribute&gt;<br>
-  &lt;/class&gt;<br>
-  &lt;class name="com.application.Source"&gt;<br>
-    &lt;conversion name="conversion"&gt;<br>
-		return str;<br>
-    &lt;/conversion&gt;<br>
-  &lt;/class&gt;<br>
-&lt;/jmapper&gt;<br>
-</code></pre>
-You can also do a combination of the two previous examples: configuration with annotations and conversions in xml format or vice versa.<br>
-conversion between the two fields is applied only when there is a relationship between them, expressed with annotations or XML, follows an example of <b>not applied</b> conversion:<br>
-<pre><code>class Destination{                  class Source{<br>
-    @JMap<br>
-    private String id;                  private String id;<br>
-    @JMap("sourceField")<br>
-    private String destinationField;    private String sourceField;<br>
-    private String other;               private String other;<br>
-<br>
-                                        @JMapConversion(from={"id"}, to={"other"})<br>
-				        public String conversion(String str){<br>
-					   return str;<br>
-					}<br>
-    // getters and setters... 	        // getters and setters...<br>
-}                                   }<br>
-</code></pre>
-Assuming to initialize the JMapper class in the following way:<br>
-<pre><code>JMapper jmapper = new JMapper(Destination.class, Source.class);<br>
-</code></pre>
-relations expressed:<br>
-<ul><li>Source.id -> Destination.id<br>
-</li><li>Source.sourceField -> Destination.destinationField</li></ul>
+Conversions can be written in the Destination or Source, regardless the configuration's location, follows an example of conversion in annotation:
+```java
+class Destination{                      class Source{
+    @JMap
+    private String id;                      private String id;
+    @JMap("sourceField")
+    private String destinationField;        private String sourceField;
+    private String other;                   private String other;
+
+                                            @JMapConversion
+                                            public String conversion(String str){
+                                                return str;
+                                            }
+
+   // getters and setters...                // getters and setters...
+}                                       }
+```
+And an example in XML:
+```xml
+<jmapper>
+  <class name="com.application.Destination">
+    <attribute name="id">
+      <value name="id"/>
+    </attribute>
+    <attribute name="destinationField">
+      <value name="sourceField"/>
+    </attribute>
+  </class>
+  <class name="com.application.Source">
+    <conversion name="conversion">
+		return ${source};
+    </conversion>
+  </class>
+</jmapper>
+```
+You can also do a combination of the two previous examples: configuration with annotations and conversions in xml format or vice versa.
+conversion between the two fields is applied only when there is a relationship between them, expressed with annotations or XML, follows an example of <b>not applied</b> conversion:
+
+```java
+class Destination{                  class Source{
+    @JMap
+    private String id;                  private String id;
+    @JMap("sourceField")
+    private String destinationField;    private String sourceField;
+    private String other;               private String other;
+
+                                        @JMapConversion(from={"id"}, to={"other"})
+                                        public String conversion(String str){
+                                            return str;
+                                        }
+    // getters and setters... 	        // getters and setters...
+}                                   }
+```
+Assuming to initialize the JMapper class in the following way:
+```java
+JMapper jmapper = new JMapper<>(Destination.class, Source.class);
+```
+relations expressed:
+<ul><li>Source.id <code>-></code> Destination.id<br>
+</li><li>Source.sourceField <code>-></code> Destination.destinationField</li></ul>
 
 The conversion instead is defined for the relation:<br>
-<ul><li>Source.id -> Destination.other</li></ul>
+<ul><li>Source.id <code>-></code> Destination.other</li></ul>
 
-So in this case the conversion will never be applied, the same happens also for the configuration in XML format.<br>
-<br>
-<br>
-The conversion method may have <b>one or two parameters</b>, depends on the logic that must be applied. A single input parameter indicates the source field, two parameters indicate the destination field and source field, this case comes in handy when you want to act on a destination field already defined.<br>
-<br>
-java example:<br>
-<pre><code>@JMapConversion(from={"sourceField"}, to={"destinationField"})<br>
-public String conversion(String destinationField, String sourceField){<br>
-   return destinationField +" "+sourceField+" converted";<br>
-}<br>
-</code></pre>
-XML example:<br>
-<pre><code>&lt;jmapper&gt;<br>
-  &lt;class name="com.application.Source"&gt;<br>
-    &lt;conversion name="conversion" from="sourceField" to="destinationField"&gt;<br>
-	return ${destination}+" "+${source}+" converted";<br>
-    &lt;/conversion&gt;<br>
-  &lt;/class&gt;<br>
-&lt;/jmapper&gt;<br>
-</code></pre>
+So in this case the conversion will never be applied, the same happens also for the configuration in XML format.
+
+
+The conversion method may have <b>one or two parameters</b>, depends on the logic that must be applied. A single input parameter indicates the source field, two parameters indicate the destination field and source field, this case comes in handy when you want to act on a destination field already defined.
+
+java example:
+```java
+@JMapConversion(from={"sourceField"}, to={"destinationField"}
+public String conversion(String destinationField, String sourceField){
+   return destinationField +" "+sourceField+" converted";
+}
+```
+XML example:
+```xml
+<jmapper>
+  <class name="com.application.Source">
+    <conversion name="conversion" from="sourceField" to="destinationField">
+	return ${destination}+" "+${source}+" converted";
+    </conversion>
+  </class>
+</jmapper>
+```
 <b>IMPORTANT!</b> <i>The conversion, once satisfied the relationship, replaces the basis mapping of the framework</i>
 
 The generated code is surrounded by a Try-Catch inserted with the aim of managing all the errors generated at runtime, such as NullPointerException.<br>
@@ -94,13 +100,11 @@ the method is static when it is used in all the defined relationships, is dynami
 
 The annotation that allows us to perform explicit conversion is the <b>@JMapConversion</b>.<br>
 JMapConversion has three parameters: from, to and type.<br>
-<br>
-<br>
 <table><thead><th>Field</th><th>Description</th><th>default value</th></thead><tbody>
-<tr><td>String<a href='.md'>.md</a> from</td><td>names of the source fields</td><td>ALL          </td></tr>
-<tr><td>String<a href='.md'>.md</a> to</td><td>names of the destination fields</td><td>ALL          </td></tr>
-<tr><td>Type type</td><td>conversion type</td><td>STATIC       </td></tr>
-<tr><td>Boolean avoidSet (since <b>1.3.1</b>)</td><td>avoid set method usage</td><td>false        </td></tr></tbody></table>
+<tr><td><code>String</code> from</td><td>names of the source fields</td><td>ALL          </td></tr>
+<tr><td><code>String</code> to</td><td>names of the destination fields</td><td>ALL          </td></tr>
+<tr><td><code>Type</code> type</td><td>conversion type</td><td>STATIC       </td></tr>
+<tr><td><code>Boolean</code> avoidSet (since <b>1.3.1</b>)</td><td>avoid set method usage</td><td>false        </td></tr></tbody></table>
 
 The parameters from and to indicate which fields will be part of the conversion.<br>
 The <b>from</b> indicates the source, the <b>to</b> indicates the recipient, the default value for each is ALL.<br>
@@ -111,8 +115,6 @@ Conversion modes are detailed in the following paragraphs.<br>
 <h2>XML's general instructions</h2>
 
 In the xml definition the conversion is defined using the <b><</b><b>conversion</b><b>></b> node, whose attributes are: name, from, to and type.<br>
-<br>
-<br>
 <table><thead><th>Attribute</th><th>Description</th><th>default value</th></thead><tbody>
 <tr><td>name     </td><td>method name</td><td>undefined    </td></tr>
 <tr><td>from     </td><td>names of the source fields (separated by commas:"field","field2")</td><td>ALL          </td></tr>
@@ -128,53 +130,57 @@ The parameters from and to indicate which fields will be part of the conversion,
 the <b>Type</b> is an attribute that allows you to define the conversion modes, and has only two values: STATIC and DYNAMIC, the default value of type is STATIC.<br>
 Conversion modes are detailed in the following paragraphs. <b>avoidSet</b> attribute set to true avoids the call to the set method.<br>
 <br>
-<b>IMPORTANT!</b> <i>The code must be written according the <a href='http://www.csg.ci.i.u-tokyo.ac.jp/~chiba/javassist/tutorial/tutorial2.html#limit'>javassist specifications</a>.</i>
+<b>IMPORTANT!</b> <i>The code must be written according the [javassist specifications](http://jboss-javassist.github.io/javassist/tutorial/tutorial2.html#limit) (if you are using the default bytecode generator).</i>
 
 <h2>Static conversion</h2>
 
 A conversion is called static when its body does not change with the defined relations.<br>
 Suppose we have two classes: Destination and Source, both with 3 fields of type String: d1, d2 and d3 for Destination and s1, s2, and s3 for Source and that you have configured s1 with d1, d2 with s2 and d3 with s3.<br>
-We want to define a conversion to be applied to all relationships, then the method will be defined (eg in annotation):<br>
-<pre><code>// you can obtain the same result writing @JMapConversion without parameters<br>
-@JMapConversion(from={"s1,s2,s3"}, to={"d1,d2,d3"}, type=Type.STATIC)<br>
-public String conversion(String source){<br>
-   return source + " converted";<br>
-}<br>
-</code></pre>
-Assuming that the method is defined in the Destination, the mapping generated at runtime will be as follows:<br>
-<pre><code>destination.setD1(destination.conversion(source.getS1()));<br>
-destination.setD2(destination.conversion(source.getS2()));<br>
-destination.setD3(destination.conversion(source.getS3()));<br>
-</code></pre>
+We want to define a conversion to be applied to all relationships, then the method will be defined (eg in annotation):``
+```java
+// you can obtain the same result writing @JMapConversion without parameters
+@JMapConversion(from={"s1,s2,s3"}, to={"d1,d2,d3"}, type=Type.STATIC)
+public String conversion(String source){
+   return source + " converted";
+}
+```
+Assuming that the method is defined in the Destination, the mapping generated at runtime will be as follows:
+```java
+destination.setD1(destination.conversion(source.getS1()));
+destination.setD2(destination.conversion(source.getS2()));
+destination.setD3(destination.conversion(source.getS3()));
+```
 This conversion is the most common and also the most useful, allows to pool a manipulation that can affect more data.<br>
 In case there are any static methods with the same name, will be considered only the first one that meets the requirements.<br>
-<br>
 <h3>In annotation</h3>
 
 Consists in the definition of the conversion method using the following conventions:<br>
 <ul><li>the input field to the method must be the same type of the source fields<br>
 </li><li>the output field to the method must be the same type of destination fields</li></ul>
 
-Example:<br>
-<pre><code>@JMapConversion(from={"anInteger"}, to={"aString"}, type=Type.STATIC)<br>
-public String conversion(Integer anInteger){<br>
-   return anInteger.toString();<br>
-}<br>
-</code></pre>
-Assuming that the method is defined in the Destination, JMapper generate the following mapping:<br>
-<pre><code>destination.setAString(destination.conversion(source.getAnInteger()));<br>
-</code></pre>
-If you want act even on the present value of the destination field, just add an input parameter, keeping in mind that the first field on the left is the destination and the second is the source:<br>
-<pre><code>@JMapConversion(from={"anInteger"}, to={"aString"}, type=Type.STATIC)<br>
-public String conversion(String aString, Integer anInteger){<br>
-   if(aString == null) aString = "initialized";<br>
-   return aString + anInteger;<br>
-}<br>
-</code></pre>
-The generated mapping will be as follows:<br>
-<pre><code>destination.setAString(destination.conversion(destination.getAString(),source.getAnInteger()));<br>
-</code></pre>
-
+Example:
+```java
+@JMapConversion(from={"anInteger"}, to={"aString"}, type=Type.STATIC)
+public String conversion(Integer anInteger){
+   return anInteger.toString();
+}
+```
+Assuming that the method is defined in the Destination, JMapper generate the following mapping:
+```java
+destination.setAString(destination.conversion(source.getAnInteger()));
+```
+If you want act even on the present value of the destination field, just add an input parameter, keeping in mind that the first field on the left is the destination and the second is the source:
+```java
+@JMapConversion(from={"anInteger"}, to={"aString"}, type=Type.STATIC)
+public String conversion(String aString, Integer anInteger){
+   if(aString == null) aString = "initialized";
+   return aString + anInteger;
+}
+```
+The generated mapping will be as follows:
+```java
+destination.setAString(destination.conversion(destination.getAString(),source.getAnInteger()));<br>
+```
 <h3>In XML</h3>
 
 Consists in the definition of the conversion node, whose value is the body of the method to create.<br>To refer to the source field and destination field you must use the following placeholders:<br>
@@ -182,32 +188,37 @@ Consists in the definition of the conversion node, whose value is the body of th
 </li><li>${destination} to refer to the destination field</li></ul>
 
 Example:<br>
-<pre><code>&lt;conversion name="conversion" from="anInteger" to="aString" type="STATIC"&gt;<br>
-   return ${source}.toString();<br>
-&lt;/conversion&gt;<br>
-</code></pre>
-Method created at runtime:<br>
-<pre><code>public String conversion(Integer source){<br>
-   return source.toString();<br>
-}<br>
-</code></pre>
-Mapping generated:<br>
-<pre><code>destination.setAString(conversion(source.getAnInteger()));<br>
-</code></pre>
-If you want to act even on the destination, just use the placeholder: ${destination}.<br>
-<pre><code>&lt;conversion name="conversion" from="sourceField" to="destinationField"&gt;<br>
-   return ${destination}+" "+${source}+" converted";<br>
-&lt;/conversion&gt;<br>
-</code></pre>
-Method created at runtime:<br>
-<pre><code>public String conversion(String destination, Integer source){<br>
-   return destination +" "+ source +" converted";<br>
-}<br>
-</code></pre>
-Mapping generated:<br>
-<pre><code>destination.setAString(conversion(destination.getAString(),source.getAnInteger()));<br>
-</code></pre>
-
+```xml
+<conversion name="conversion" from="anInteger" to="aString" type="STATIC">
+   return ${source}.toString();
+</conversion>
+```
+Method created at runtime:
+```java
+public String conversion(Integer source){
+   return source.toString();
+}
+```
+Mapping generated:
+```java
+destination.setAString(conversion(source.getAnInteger()));<br>
+```
+If you want to act even on the destination, just use the placeholder: `${destination}`.
+```xml
+<conversion name="conversion" from="sourceField" to="destinationField">
+   return ${destination}+" "+${source}+" converted";
+</conversion>
+```
+Method created at runtime:
+```java
+public String conversion(String destination, Integer source){
+   return destination +" "+ source +" converted";
+}
+```
+Mapping generated:
+```java
+destination.setAString(conversion(destination.getAString(),source.getAnInteger()));
+```
 <h2>Dynamic conversion</h2>
 
 For dynamic conversion we means a method whose body is adapted to every relationship.<br>
@@ -229,32 +240,34 @@ The dynamic conversion allows to pool the basic logic varying only some values.<
 <tr><td>${source.get}     </td><td>source get method name     </td></tr>
 <tr><td>${source.set}     </td><td>source set method name     </td></tr></tbody></table>
 
-annotation example:<br>
-<pre><code>@JMapConversion(from={"s1,s2,s3"}, to={"d1,d2,d3"}, type=Type.DYNAMIC)<br>
-public static String conversion(){<br>
-   return "return \"${destination.name} ${source.name}\";";<br>
-}<br>
-</code></pre>
-Method created at runtime:<br>
-<pre><code>public String FROMs1TOd1(){<br>
-   return "d1 s1";<br>
-}<br>
-<br>
-public String FROMs2TOd2(){<br>
-   return "d2 s2";<br>
-}<br>
-<br>
-public String FROMs3TOd3(){<br>
-   return "d3 s3";<br>
-}<br>
-</code></pre>
-As you can see, the methods do not take input data because there is no reference to variables using the placeholder ${source} and ${destination}.<br>
-JMapper generate the following mapping:<br>
-<pre><code>destination.setD1(fromS1toD1());<br>
-destination.setD2(fromS2toD2());<br>
-destination.setD3(fromS3toD3());<br>
-</code></pre>
+annotation example:
+```java
+@JMapConversion(from={"s1,s2,s3"}, to={"d1,d2,d3"}, type=Type.DYNAMIC)
+public static String conversion(){
+   return "return \"${destination.name} ${source.name}\";";
+}
+```
+Method created at runtime:
+```java
+public String FROMs1TOd1(){
+   return "d1 s1";
+}
 
+public String FROMs2TOd2(){
+   return "d2 s2";<br>
+}
+
+public String FROMs3TOd3(){
+   return "d3 s3";<br>
+}
+```
+As you can see, the methods do not take input data because there is no reference to variables using the placeholder `${source}` and `${destination}`.<br>
+JMapper generate the following mapping:
+```java
+destination.setD1(fromS1toD1());
+destination.setD2(fromS2toD2());
+destination.setD3(fromS3toD3());
+```
 <h3>In annotation</h3>
 
 Consists in the definition of the conversion method using the following conventions:<br>
@@ -262,37 +275,42 @@ Consists in the definition of the conversion method using the following conventi
 </li><li>should not receive input parameters<br>
 </li><li>must return a string containing the dynamic mapping</li></ul>
 
-Example:<br>
-<pre><code>@JMapConversion(from={"anInteger"}, to={"aString"}, type=Type.DYNAMIC)<br>
-Public static String conversion(){<br>
- return "${destination.type} result = ${source} == 2?\"${source.name}\":\"${destination.name}\";"<br>
-     +  "return result + ${destination};";<br>
-}<br>
-</code></pre>
-Method created at runtime:<br>
-<pre><code>public String FROManIntegerTOaString(String destination,Integer source){<br>
+Example:
+```java
+@JMapConversion(from={"anInteger"}, to={"aString"}, type=Type.DYNAMIC)<
+Public static String conversion(){
+ return "${destination.type} result = ${source} == 2?\"${source.name}\":\"${destination.name}\";"
+     +  "return result + ${destination};";
+}
+```
+Method created at runtime:
+```java
+public String FROManIntegerTOaString(String destination,Integer source){<br>
    String result = source == 2? "anInteger":"aString";<br>
    return result + destination;<br>
-}<br>
-</code></pre>
-JMapper generate the following mapping:<br>
-<pre><code>dest.setAString(fromAnIntegertoAString(dest.getAString(),source.getAnInteger()));<br>
-</code></pre>
-
+}
+```
+JMapper generate the following mapping:
+```java
+dest.setAString(fromAnIntegertoAString(dest.getAString(),source.getAnInteger()));
+```
 <h3>In XML</h3>
 
 The placeholders can also be used in xml, the above example is repeated in xml format:<br>
-<pre><code>&lt;conversion name="conversion" from="anInteger" to="aString" type="DYNAMIC"&gt;<br>
+```xml
+<conversion name="conversion" from="anInteger" to="aString" type="DYNAMIC">
    ${destination.type} result = ${source} == 2?"${source.name}":"${destination.name}";<br>
    return result + ${destination};<br>
-&lt;/conversion&gt;<br>
-</code></pre>
-Method created at runtime:<br>
-<pre><code>public String FROManIntegerTOaString(String destination,Integer source){<br>
-   String result = source == 2? "anInteger":"aString";<br>
-   return result + destination;<br>
-}<br>
-</code></pre>
-Mapping generated:<br>
-<pre><code>dest.setAString(fromAnIntegertoAString(dest.getAString(),source.getAnInteger()));<br>
-</code></pre>
+</conversion>
+```
+Method created at runtime:
+```java
+public String FROManIntegerTOaString(String destination,Integer source){
+   String result = source == 2? "anInteger":"aString";
+   return result + destination;
+}
+```
+Mapping generated:
+```java
+dest.setAString(fromAnIntegertoAString(dest.getAString(),source.getAnInteger()));
+```
