@@ -2,7 +2,7 @@ In this first part we have seen how JMapper will define relations one-to-many an
 
 To overcome this, the framework exposes the **RelationalJMapper** class.
 To take advantage of it, you must define, for each mapped field, the target classes of the mapping, as shown below.
-```
+```java
 class AnnotatedClass{                      
     
     @JMap(attributes = {"field1Class1", "field1Class2", "field1Class3"}
@@ -19,13 +19,16 @@ class AnnotatedClass{
 }                                     
 ```
 RelationalJMapper takes as input only the configured class:
-```
+```java
 new RelationalJMapper<AnnotatedClass>(AnnotatedClass.class);
 ```
 and the path of xml configuration file if it's defined:
-```
+```java
 new RelationalJMapper<AnnotatedClass>(AnnotatedClass.class,"xml/jmapper.xml");
 ```
+> since 1.4.0 version is possibile pass as input the XML configuration in String format.<br>
+For more informations go to the [wiki](https://github.com/jmapper-framework/jmapper-core/wiki/Costructors#xml-configuration-as-string) page.
+
 ## Many to One
 Using the manyToOne method will indicate to the framework that the configured class is the destination class, while target classes become the sources.
 In `AnnotatedClass` eg the source classes are Class1, Class2 and Class3, then passing an instance belonging to one of them, the method returns an instance of `AnnotatedClass`.
