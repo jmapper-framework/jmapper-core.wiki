@@ -94,7 +94,7 @@ XML example:
 The generated code is surrounded by a Try-Catch inserted with the aim of managing all the errors generated at runtime, such as NullPointerException.<br>
 <br>
 The conversions can be of two types: <b>static</b> and <b>dynamic</b>.<br>
-the method is static when it is used in all the defined relationships, is dynamic when the method's body change according the relationship that must be satisfied.<br>
+the method is static when is used for a specific relationship, is dynamic when the method's body change according the relationship that must be satisfied.<br>
 <br>
 <h2>Annotation's general instructions</h2>
 
