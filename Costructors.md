@@ -34,6 +34,10 @@ String xml =
 
 new JMapper <>(Destination.class, Source.class, xml);
 ```
+Now you can use XML framework to generate the configuration at runtime, for example:
+ * [dom4j](http://dom4j.sourceforge.net/dom4j-1.6.1/index.html)
+ * [mycila](http://code.mycila.com/xmltool/)
+
 Below an example of constructor complete with all parameters:
 ```java
 new JMapper <>(Destination.class, Source.class, ChooseConfig.SOURCE, "xml/jmapper.xml");
