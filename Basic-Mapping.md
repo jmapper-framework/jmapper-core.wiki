@@ -1,4 +1,7 @@
-We can define the configuration both in xml and annotations.
+We can define the configuration both in xml and annotations.<br>
+The basic mapping is represented in java with the annotation `@Jmap` in XML with the node `<attribute>`.<br>
+Both give the same possibility and use the same parameters but in different format.<br>
+It follows the explanation in detail of what the base mapping offers.
 
 **IMPORTANT!** _With a basic mapping you can only define a 1 to 1 relation between fields._
 
@@ -12,8 +15,6 @@ class MyClass {
 
 }
 ```
-
-The following will be exhibited various combinations allowed in both modes.
 
 #Value
 
