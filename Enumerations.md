@@ -1,6 +1,6 @@
 There are two enumerations that help the developer to simplify the work and are: `NullPointerControl` and `MappingType`.
 This enumerations allow to control the instances in input and apply a specific logical mapping.
-They are passed as input to [getDestination](https://github.com/jmapper-framework/jmapper-core/wiki/getDestination-method), <a href='manyToOne.md'>manyToOne</a> and <a href='oneToMany.md'>oneToMany</a> methods.<br>
+They are passed as input to [getDestination](https://github.com/jmapper-framework/jmapper-core/wiki/getDestination-method), [manyToOne](https://github.com/jmapper-framework/jmapper-core/wiki/Many-To-One) and [oneToMany](https://github.com/jmapper-framework/jmapper-core/wiki/One-To-Many) methods.<br>
 
 <h2>NullPointerControl</h2>
 This enumeration verifies that the objects passed in input are valued, if not, a null will be returned.<br>The values of `NullPointerControl` are:<br>
@@ -72,4 +72,4 @@ sourceField = null
 
 <h1>Examples</h1>
 
-To better understand its use see the <a href='AdvancedEnumerationExamples.md'>enumeration usage</a> page.
+To better understand its use see the [enumeration usage](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Enumeration-Examples) page.
