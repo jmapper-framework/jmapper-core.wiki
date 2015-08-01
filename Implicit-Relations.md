@@ -6,7 +6,7 @@ These features allow to greatly reduce the amount of configurations in case you 
 The Many to One relationship is obtained when Destination is configured, giving the possibility to different Source classes, to instantiate it.
 
 The following example will clarify any doubt:
-```
+```java
                                         class Source1{
     
                                             private String id;
@@ -36,7 +36,7 @@ class Destination{                      class Source2{
                                         }                                
 ```
 Sample code:
-```
+```java
 JMapper<Destination, Source1> jmapper1 = new JMapper<Destination, Source1>(Destination.class, Source1.class);
 
 Source1 source1 = new Source1("id1", "sourceField1", "other1");
@@ -59,7 +59,7 @@ In this way, with a single configuration, you can interface a Destination class 
 The One to Many relationship is obtained when Source is configured, giving the possibility to instantiate different Destination classes.
 
 For example:
-```
+```java
 class Destination1{                      
                                             
     private String id;                     
@@ -88,7 +88,7 @@ class Destination3{
 }                                                                  
 ```
 Sample code:
-```
+```java
 Source source = new Source("id", "sourceField", "other");
 
 JMapper<Destination1, Source> jmapper1 = new JMapper<Destination1, Source>(Destination1.class, Source.class);
