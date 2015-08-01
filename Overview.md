@@ -55,19 +55,22 @@ this is the xml configuration equivalent to the previous one written with annota
 ```
 For writing automated XML, read the [XML handling](https://github.com/jmapper-framework/jmapper-core/wiki/Xml-Hander) section.
 
-<h1>Example</h1>
+#Example
 
-Once set up, we go immediately to a practical example:
+Once set up, we go immediately to a practical example
 
 ```java
-Source source = new Source("id", "sourceField", "other");
-
+// with xml configuration: new JMapper <>(Destination.class, Source.class, "path/configuration.xml");
 JMapper <Destination, Souce> jmapper = new JMapper <>(Destination.class, Source.class);
+
+Source source = new Source("id", "sourceField", "other");
 
 Destination destination = jmapper.getDestination(source);
 
 System.out.println(destination);
 ```
+<b>IMPORTANT!</b> <i>since 1.4.0 version is possible give as input to the constructor the xml configuration as String. Go to the [wiki](https://github.com/jmapper-framework/jmapper-core/wiki/Costructors) page for more informations</i>
+
 The class to use is JMapper, takes as input two classes: the first from the left, belonging to the Destination and the second to Source, then just invoke the method [getDestination](https://github.com/jmapper-framework/jmapper-core/wiki/getDestination-method) passing an instance of Source to create an instance of Destination.<br>
 The output below shows the fields of the destination bean.
 
