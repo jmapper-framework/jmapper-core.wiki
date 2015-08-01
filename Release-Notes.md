@@ -1,6 +1,6 @@
 ## 1.4.0 - 31 July 2015
 In this release:
-  * xml configuration as String
+  * [xml configuration as String](https://github.com/jmapper-framework/jmapper-core/wiki/Costructors#xml-configuration-as-string)
   * [bytecode generation strategy](https://github.com/jmapper-framework/jmapper-core/wiki/Bytecode-Generator)
   * issue [#8](https://github.com/jmapper-framework/jmapper-core/issues/8) closed
 
