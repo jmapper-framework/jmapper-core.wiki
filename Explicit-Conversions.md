@@ -179,7 +179,7 @@ public String conversion(String aString, Integer anInteger){
 ```
 The generated mapping will be as follows:
 ```java
-destination.setAString(destination.conversion(destination.getAString(),source.getAnInteger()));<br>
+destination.setAString(destination.conversion(destination.getAString(),source.getAnInteger()));
 ```
 <h3>In XML</h3>
 
@@ -235,7 +235,7 @@ The dynamic conversion allows to pool the basic logic varying only some values.<
 
 <b>These placeholders were introduced with 1.3.2 version</b>
 
-<table><thead><th>${destination.get}</th><th>destination get method name</th></thead><tbody>
+<table>tr><td>${destination.get}</td><td>destination get method name</td></tr>
 <tr><td>${destination.set}</td><td>destination set method name</td></tr>
 <tr><td>${source.get}     </td><td>source get method name     </td></tr>
 <tr><td>${source.set}     </td><td>source set method name     </td></tr></tbody></table>
@@ -277,7 +277,7 @@ Consists in the definition of the conversion method using the following conventi
 
 Example:
 ```java
-@JMapConversion(from={"anInteger"}, to={"aString"}, type=Type.DYNAMIC)<
+@JMapConversion(from={"anInteger"}, to={"aString"}, type=Type.DYNAMIC)
 Public static String conversion(){
  return "${destination.type} result = ${source} == 2?\"${source.name}\":\"${destination.name}\";"
      +  "return result + ${destination};";
@@ -285,9 +285,9 @@ Public static String conversion(){
 ```
 Method created at runtime:
 ```java
-public String FROManIntegerTOaString(String destination,Integer source){<br>
-   String result = source == 2? "anInteger":"aString";<br>
-   return result + destination;<br>
+public String FROManIntegerTOaString(String destination,Integer source){
+   String result = source == 2? "anInteger":"aString";
+   return result + destination;
 }
 ```
 JMapper generate the following mapping:
@@ -299,8 +299,8 @@ dest.setAString(fromAnIntegertoAString(dest.getAString(),source.getAnInteger()))
 The placeholders can also be used in xml, the above example is repeated in xml format:<br>
 ```xml
 <conversion name="conversion" from="anInteger" to="aString" type="DYNAMIC">
-   ${destination.type} result = ${source} == 2?"${source.name}":"${destination.name}";<br>
-   return result + ${destination};<br>
+   ${destination.type} result = ${source} == 2?"${source.name}":"${destination.name}";
+   return result + ${destination};
 </conversion>
 ```
 Method created at runtime:
