@@ -37,17 +37,17 @@ class Destination{                      class Source2{
 ```
 Sample code:
 ```java
-JMapper<Destination, Source1> jmapper1 = new JMapper<Destination, Source1>(Destination.class, Source1.class);
+JMapper<Destination, Source1> jmapper1 = new JMapper<>(Destination.class, Source1.class);
 
 Source1 source1 = new Source1("id1", "sourceField1", "other1");
 Destination destination = jmapper1.getDestination(source1);
 
-JMapper<Destination, Source2> jmapper2 = new JMapper<Destination, Source2>(Destination.class, Source2.class);
+JMapper<Destination, Source2> jmapper2 = new JMapper<>(Destination.class, Source2.class);
 
 Source2 source2 = new Source2("id2", "sourceField2", "other2");
 destination = jmapper2.getDestination(source2);
 
-JMapper<Destination, Source3> jmapper3 = new JMapper<Destination, Source3>(Destination.class, Source3.class);
+JMapper<Destination, Source3> jmapper3 = new JMapper<>(Destination.class, Source3.class);
 
 Source3 source3 = new Source3("id3", "sourceField3", "other3");
 destination = jmapper3.getDestination(source3);
@@ -91,13 +91,13 @@ Sample code:
 ```java
 Source source = new Source("id", "sourceField", "other");
 
-JMapper<Destination1, Source> jmapper1 = new JMapper<Destination1, Source>(Destination1.class, Source.class);
+JMapper<Destination1, Source> jmapper1 = new JMapper<>(Destination1.class, Source.class);
 Destination1 destination1 = jmapper1.getDestination(source);
 
-JMapper<Destination2, Source> jmapper2 = new JMapper<Destination2, Source>(Destination2.class, Source.class);
+JMapper<Destination2, Source> jmapper2 = new JMapper<>(Destination2.class, Source.class);
 Destination2 destination2 = jmapper2.getDestination(source);
 
-JMapper<Destination3, Source> jmapper3 = new JMapper<Destination3, Source>(Destination3.class, Source.class);
+JMapper<Destination3, Source> jmapper3 = new JMapper<>(Destination3.class, Source.class);
 Destination3 destination3 = jmapper3.getDestination(source);
 ```
 then, as in the many to one, with a single configuration, you can interface a Source class with several Destination classes.
