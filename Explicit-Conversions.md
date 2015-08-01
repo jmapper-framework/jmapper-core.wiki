@@ -74,7 +74,7 @@ The conversion method may have <b>one or two parameters</b>, depends on the logi
 
 java example:
 ```java
-@JMapConversion(from={"sourceField"}, to={"destinationField"}
+@JMapConversion(from={"sourceField"}, to={"destinationField"})
 public String conversion(String destinationField, String sourceField){
    return destinationField +" "+sourceField+" converted";
 }
