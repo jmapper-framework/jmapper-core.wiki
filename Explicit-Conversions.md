@@ -136,7 +136,7 @@ Conversion modes are detailed in the following paragraphs. <b>avoidSet</b> attri
 
 A conversion is called static when its body does not change with the defined relations.<br>
 Suppose we have two classes: Destination and Source, both with 3 fields of type String: d1, d2 and d3 for Destination and s1, s2, and s3 for Source and that you have configured s1 with d1, d2 with s2 and d3 with s3.<br>
-We want to define a conversion to be applied to all relationships, then the method will be defined (eg in annotation):``
+We want to define a conversion to be applied to all relationships, then the method will be defined (eg in annotation):
 ```java
 // you can obtain the same result writing @JMapConversion without parameters
 @JMapConversion(from={"s1,s2,s3"}, to={"d1,d2,d3"}, type=Type.STATIC)
@@ -187,7 +187,7 @@ Consists in the definition of the conversion node, whose value is the body of th
 <ul><li>${source} to refer to the source field<br>
 </li><li>${destination} to refer to the destination field</li></ul>
 
-Example:<br>
+Example:
 ```xml
 <conversion name="conversion" from="anInteger" to="aString" type="STATIC">
    return ${source}.toString();
@@ -254,11 +254,11 @@ public String FROMs1TOd1(){
 }
 
 public String FROMs2TOd2(){
-   return "d2 s2";<br>
+   return "d2 s2";
 }
 
 public String FROMs3TOd3(){
-   return "d3 s3";<br>
+   return "d3 s3";
 }
 ```
 As you can see, the methods do not take input data because there is no reference to variables using the placeholder `${source}` and `${destination}`.<br>
