@@ -117,8 +117,8 @@ Conversion modes are detailed in the following paragraphs.<br>
 In the xml definition the conversion is defined using the <b><</b><b>conversion</b><b>></b> node, whose attributes are: name, from, to and type.<br>
 <table><thead><th>Attribute</th><th>Description</th><th>default value</th></thead><tbody>
 <tr><td>name     </td><td>method name</td><td>undefined    </td></tr>
-<tr><td>from     </td><td>names of the source fields (separated by commas:"field","field2")</td><td>ALL          </td></tr>
-<tr><td>to       </td><td>names of the destination fields(separated by commas:"field","field2")</td><td>ALL          </td></tr>
+<tr><td>from     </td><td>names of the source fields<br>(separated by commas:<code>"field","field2"</code>)</td><td>ALL          </td></tr>
+<tr><td>to       </td><td>names of the destination fields<br>(separated by commas:<code>"field","field2"</code>)</td><td>ALL          </td></tr>
 <tr><td>type     </td><td>conversion type</td><td>STATIC       </td></tr>
 <tr><td>avoidSet (since <b>1.3.1</b>)</td><td>avoid set method usage</td><td>false        </td></tr></tbody></table>
 
@@ -235,10 +235,10 @@ The dynamic conversion allows to pool the basic logic varying only some values.<
 
 <b>These placeholders were introduced with 1.3.2 version</b>
 
-<table>tr><td>${destination.get}</td><td>destination get method name</td></tr>
+<table><tr><td>${destination.get}</td><td>destination get method name</td></tr>
 <tr><td>${destination.set}</td><td>destination set method name</td></tr>
 <tr><td>${source.get}     </td><td>source get method name     </td></tr>
-<tr><td>${source.set}     </td><td>source set method name     </td></tr></tbody></table>
+<tr><td>${source.set}     </td><td>source set method name     </td></tr></table>
 
 annotation example:
 ```java
