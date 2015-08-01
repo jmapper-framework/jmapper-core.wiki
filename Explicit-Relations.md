@@ -20,7 +20,7 @@ class AnnotatedClass{
 ```
 RelationalJMapper takes as input only the configured class:
 ```java
-new RelationalJMapper<AnnotatedClass>(AnnotatedClass.class);
+new RelationalJMapper<>(AnnotatedClass.class);
 ```
 and the path of xml configuration file if it's defined:
 ```java
@@ -32,7 +32,7 @@ For more informations go to the [wiki](https://github.com/jmapper-framework/jmap
 ## Many to One
 Using the manyToOne method will indicate to the framework that the configured class is the destination class, while target classes become the sources.
 In `AnnotatedClass` eg the source classes are Class1, Class2 and Class3, then passing an instance belonging to one of them, the method returns an instance of `AnnotatedClass`.
-```
+```java
 AnnotatedClass manyToOne = null;
 
 Class1 class1 = new Class1("field1Class1","field2Class1","field3Class1");
@@ -52,21 +52,21 @@ manyToOne = rm.manyToOne(class3);
 System.out.println(manyToOne);
 ```
 Output:
-```
+```java
 AnnotatedClass [field1="field1Class1", field2="field2Class1", field3="field3Class1"]
 AnnotatedClass [field1="field1Class2", field2="field2Class2", field3="field3Class2"]
 AnnotatedClass [field1="field1Class3", field2="field2Class3", field3="field3Class3"]
 ```
-For more informations read [ManyToOne](manyToOne.md) section.
+For more informations go to [ManyToOne](https://github.com/jmapper-framework/jmapper-core/wiki/Many-To-One) wiki page.
 ## One to Many
 The method oneToMany instead allows us to define the configured class as a source class and the target classes as destination classes.
 `AnnotatedClass` in this example is the Source class and classes Class1, Class2 and Class3 are Destinations, it is still required, to explain the instance to be created, as follows:
-```
+```java
 relationalJMapper.oneToMany(Class1.class, annotatedClass);
 ```
 Sample code:
-```
-RelationalJMapper<AnnotatedClass> rm = new RelationalJMapper<AnnotatedClass>(AnnotatedClass.class);
+```java
+RelationalJMapper<AnnotatedClass> rm = new RelationalJMapper<>(AnnotatedClass.class);
 
 AnnotatedClass annotatedClass = new AnnotatedClass("field1", "field2", "field3");
 
@@ -80,13 +80,13 @@ Class3 class3 = rm.oneToMany(Class3.class, annotatedClass);
 System.out.println(class3);
 ```
 Output:
-```
+```java
 Class1[field1Class1="field1", field2Class1="field2", field3Class1="field3"]
 Class2[field1Class2="field1", field2Class2="field2", field3Class2="field3"]
 Class3[field1Class3="field1", field2Class3="field2", field3Class3="field3"]
 ```
-For more informations read [OneToMany](oneToMany.md) section.
+For more informations go to [OneToMany](https://github.com/jmapper-framework/jmapper-core/wiki/One-To-Many) wiki page.
 
 # Examples
 
-To better understand its use see the [relational mapping usage](AdvancedExamples.md) page.
+To better understand its use go to the [relational mapping usage](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Examples) wiki page.
