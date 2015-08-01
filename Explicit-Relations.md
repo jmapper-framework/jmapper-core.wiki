@@ -24,7 +24,7 @@ new RelationalJMapper<>(AnnotatedClass.class);
 ```
 and the path of xml configuration file if it's defined:
 ```java
-new RelationalJMapper<AnnotatedClass>(AnnotatedClass.class,"xml/jmapper.xml");
+new RelationalJMapper<>(AnnotatedClass.class,"xml/jmapper.xml");
 ```
 > since 1.4.0 version is possibile pass as input the XML configuration in String format.<br>
 For more informations go to the [wiki](https://github.com/jmapper-framework/jmapper-core/wiki/Costructors#xml-configuration-as-string) page.
