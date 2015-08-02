@@ -4,7 +4,9 @@ As it may be compact, the configuration in XML file format, there is always the 
 
 ## Constructors
 
-The empty constructor defines a jmapper.xml file positioned at the application root: `new XmlHandler()`.<br>If exists an xml file that  you want to handle, pass it to the constructor, as follows: <code>new XmlHandler("jmapper.xml")</code>.<br>Each method invoked on its instance will modify the file.<br>
+The empty constructor defines a jmapper.xml file positioned at the application root:<br>`new XmlHandler()`.<br>If exists an xml file that  you want to handle, pass it to the constructor, as follows:<br><code>new XmlHandler("jmapper.xml")</code>.<br>
+
+Each method invoked on its instance will modify the file.<br>
 <br>
 <b>IMPORTANT!</b> <i>In this case, you do not need to declare the full path but only the file name, JMapper finds it recursively.</i>
 
