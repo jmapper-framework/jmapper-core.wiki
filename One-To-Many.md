@@ -32,12 +32,14 @@ Default parameters:
 relationalJMapper.oneToMany(Class1.class, source, mtSource);
 ```
 Default parameters:
+
+|Enumeration|value|
+|:-------------|:----------|
 |`NullPointerControl`|`SOURCE`|
-|:-------------------|:-------|
 |Destination `MappingType`|`ALL_FIELDS`|
 |Source `MappingType`|`mtSource`|
 
-```
+```java
 relationalJMapper.oneToMany(Class1.class, source, nullPointerControl, mtSource);
 ```
 Default parameters:
