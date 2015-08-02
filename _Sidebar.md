@@ -33,4 +33,3 @@
  * [More information](https://github.com/jmapper-framework/jmapper-core/wiki/More-Informations)
  * [Performance tests](https://github.com/jmapper-framework/jmapper-core/wiki/Performance-Tests)
  * [Release Notes](https://github.com/jmapper-framework/jmapper-core/wiki/Release-Notes)
- * [Support](https://github.com/jmapper-framework/jmapper-core/wiki/Support)
