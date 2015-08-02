@@ -10,7 +10,7 @@ jmapper.getDestination(source);
 Default parameters:
 
 |Enumeration|value|
-|-------------|----------|
+|:-------------|:----------|
 |`NullPointerControl`|`SOURCE`|
 |`MappingType` Destination|`ALL_FIELDS`|
 |`MappingType` Source|`ALL_FIELDS`|
@@ -19,8 +19,9 @@ Default parameters:
 jmapper.getDestinationWithoutControl(source);
 ```
 Default parameters:
+
 |Enumeration|value|
-|-------------|----------|
+|:-------------|:----------|
 |`NullPointerControl`|`NOT_ANY`|
 |Destination `MappingType`|`ALL_FIELDS`|
 |Source `MappingType`|`ALL_FIELDS`|
@@ -29,8 +30,9 @@ Default parameters:
 jmapper.getDestination(source, mtSource);
 ```
 Default parameters:
+
 |Enumeration|value|
-|-------------|----------|
+|:-------------|:----------|
 |`NullPointerControl`|`SOURCE`|
 |Destination `MappingType`|`ALL_FIELDS`|
 |Source `MappingType`|`mtSource`|
@@ -39,11 +41,12 @@ Default parameters:
 jmapper.getDestination(source, nullPointerControl, mtSource);
 ```
 Default parameters:
+
 |Enumeration|value|
-|-------------|----------|
+|:-------------|:----------|
 |`NullPointerControl`|`nullPointerControl`|
 |Destination `MappingType`|`ALL_FIELDS`|
-|Source `MappingType`|`mtSource`          |
+|Source `MappingType`|`mtSource`|
 
 ## Enrichment signatures
 
@@ -56,7 +59,7 @@ jmapper.getDestination(destination, source);
 ```
 Default parameters:
 |Enumeration|value|
-|-------------|----------|
+|:-------------|:----------|
 |`NullPointerControl`|`ALL`|
 |Destination `MappingType`|`ALL_FIELDS`|
 |Source `MappingType`|`ALL_FIELDS`|
