@@ -23,8 +23,8 @@ Default parameters:
 |Enumeration|value|
 |:-------------|:----------|
 |`NullPointerControl`|`NOT_ANY`|
-|Destination `MappingType`|`ALL_FIELDS`|
-|Source `MappingType`|`ALL_FIELDS`|
+|`MappingType` Destination|`ALL_FIELDS`|
+|`MappingType` Source|`ALL_FIELDS`|
 
 ```
 jmapper.getDestination(source, mtSource);
@@ -34,8 +34,8 @@ Default parameters:
 |Enumeration|value|
 |:-------------|:----------|
 |`NullPointerControl`|`SOURCE`|
-|Destination `MappingType`|`ALL_FIELDS`|
-|Source `MappingType`|`mtSource`|
+|`MappingType` Destination|`ALL_FIELDS`|
+|`MappingType` Source|`mtSource`|
 
 ```
 jmapper.getDestination(source, nullPointerControl, mtSource);
@@ -45,8 +45,8 @@ Default parameters:
 |Enumeration|value|
 |:-------------|:----------|
 |`NullPointerControl`|`nullPointerControl`|
-|Destination `MappingType`|`ALL_FIELDS`|
-|Source `MappingType`|`mtSource`|
+|`MappingType` Destination|`ALL_FIELDS`|
+|`MappingType` Source|`mtSource`|
 
 ## Enrichment signatures
 
@@ -61,34 +61,37 @@ Default parameters:
 |Enumeration|value|
 |:-------------|:----------|
 |`NullPointerControl`|`ALL`|
-|Destination `MappingType`|`ALL_FIELDS`|
-|Source `MappingType`|`ALL_FIELDS`|
+|`MappingType` Destination|`ALL_FIELDS`|
+|`MappingType` Source|`ALL_FIELDS`|
 
 ```
 jmapper.getDestinationWithoutControl(destination, source);
 ```
 Default parameters:
 |Enumeration|value|
-|-------------|----------|
+|:-------------|:----------|
 |`NullPointerControl`|`NOT_ANY`|
-|Destination `MappingType`|`ALL_FIELDS`|
-|Source `MappingType`|`ALL_FIELDS`|
+|`MappingType` Destination|`ALL_FIELDS`|
+|`MappingType` Source|`ALL_FIELDS`|
 
 ```
 jmapper.getDestination(destination, source, mtDestination, mtSource);
 ```
 Default parameters:
+
+|Enumeration|value|
+|:-------------|:----------|
 |`NullPointerControl`|`ALL`|
-|:-------------------|:----|
-|Destination `MappingType`|`mtDestination`|
-|Source `MappingType`|`mtSource`|
+|`MappingType` Destination|`mtDestination`|
+|`MappingType` Source|`mtSource`|
 
 ```
 jmapper.getDestination(destination, source, nullPointerControl, mtDestination, mtSource);
 ```
 Default parameters:
+
 |Enumeration|value|
-|-------------|----------|
+|:-------------|:----------|
 |`NullPointerControl`|`nullPointerControl`|
-|Destination `MappingType`|`mtDestination`     |
-|Source `MappingType`|`mtSource`          |
+|`MappingType` Destination|`mtDestination`|
+|`MappingType` Source|`mtSource`|
