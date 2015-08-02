@@ -2,15 +2,14 @@
 In this release:
   * [xml configuration as String](https://github.com/jmapper-framework/jmapper-core/wiki/Costructors#xml-configuration-as-string)
   * [bytecode generation strategy](https://github.com/jmapper-framework/jmapper-core/wiki/Bytecode-Generator)
-  * issue [#8](https://github.com/jmapper-framework/jmapper-core/issues/8) closed
+  * issue [#8](https://github.com/jmapper-framework/jmapper-core/issues/8) closed: XML conversion configuration leads to IllegalArgumentException
 
 ## 1.3.3.1 - 21 July 2015
 some bug fixed:
-  * NPE when XML path is wrong
-  * recursive mapping Object/List/List doesn't work
-  * bug in getGenericString method of ClassesManager class
+  * issue [#6](https://github.com/jmapper-framework/jmapper-core/issues/6) closed: NPE when XML path is wrong
+  * issue [#5](https://github.com/jmapper-framework/jmapper-core/issues/5) closed: recursive mapping Object/List/List doesn't work
+  * issue [#4](https://github.com/jmapper-framework/jmapper-core/issues/4) closed: bug in getGenericString method of ClassesManager class
 
-For more info go to the [issues](https://github.com/jmapper-framework/jmapper-core/issues?q=milestone%3A1.3.3.1+is%3Aclosed) page.
 ## 1.3.3 - 31 May 2015
 **regex function added**
 
