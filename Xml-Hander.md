@@ -1,4 +1,4 @@
-As it may be compact, the configuration in XML format, there is always the possibility of error-prone writing it, to eliminate these risks and speed up its completion, the framework exposes the class **`XmlHandler`**, with whom you can create or modify the configuration file.
+As it may be compact, the configuration in XML file format, there is always the possibility of error-prone writing it, to eliminate these risks and speed up its completion, the framework exposes the class **`XmlHandler`**, with whom you can create or modify the configuration file.
 
 **IMPORTANT!** _XmlHandler handles the configuration but not the conversions_
 
@@ -12,29 +12,31 @@ The empty constructor defines a jmapper.xml file positioned at the application r
 
 <code>XmlHandler</code> has a number of utility methods.<br>
 Most of its methods use two javaBean: <b><code>Attribute</code></b> and <b><code>Global</code></b>:<br>
-<pre><code>         class Attribute {                  class Global {<br>
-<br>
-               String name;                       String value;<br>
-               String value;                      String[] attributes;<br>
-               String[] attributes;               Class&lt;?&gt;[] classes;<br>
-               Class&lt;?&gt;[] classes;                String[] excluded;<br>
-    <br>
-               // getters and setters...          // getters and setters...<br>
-         }                                  }<br>
-</code></pre>
+```java
+class Attribute {                  class Global {
+
+    String name;                       String value;
+    String value;                      String[] attributes;
+    String[] attributes;               Class<?>[] classes;
+    Class<?>[] classes;                String[] excluded;
+    
+    // getters and setters...          // getters and setters...
+}                                  }
+```
 The Attribute class reflects the parameters of the @JMap annotation plus a string: name, the name of the current attribute.<br>
-The Global class reflects the parameters of the @JGlobalMap.<br>
-<br>
-<br>
+The Global class reflects the parameters of the @JGlobalMap.
+
+
 <h3>addAttributes</h3>
 
 addAttributes lets you to add one or more attributes in a class that is present in the xml configuration file.<br>
-<pre><code>         String[] attributes = {"field2Class1","field2Class2","field2Class3"};<br>
-         Class&lt;?&gt;[]  classes = {Class1.class,Class2.class,Class3.class};<br>
-         Attribute attribute = new Attribute("field2", attributes, classes);<br>
-<br>
-         xmlHandler.addAttributes(MyClass.class, attribute);<br>
-</code></pre>
+```java
+String[] attributes = {"field2Class1","field2Class2","field2Class3"};
+Class<?>[]  classes = {Class1.class,Class2.class,Class3.class};
+Attribute attribute = new Attribute("field2", attributes, classes);
+
+xmlHandler.addAttributes(MyClass.class, attribute);
+```
 
 <h3>deleteAttributes</h3>
 
