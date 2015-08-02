@@ -48,7 +48,7 @@ sourceField = "SOURCE"
 <tr><td>ONLY_VALUED_FIELDS</td><td>ALL_FIELDS</td><td>null</td></tr>
 <tr><td>ONLY_NULL_FIELDS</td><td>ALL_FIELDS</td><td>"SOURCE"</td></tr>
 <tr><td>ALL_FIELDS</td><td>ONLY_VALUED_FIELDS</td><td>"SOURCE"</td></tr>
-<tr><td><ONLY_VALUED_FIELDS</td><td>ONLY_VALUED_FIELDS</td><td>null</td></tr>
+<tr><td>ONLY_VALUED_FIELDS</td><td>ONLY_VALUED_FIELDS</td><td>null</td></tr>
 <tr><td>ONLY_NULL_FIELDS</td><td>ONLY_VALUED_FIELDS</td><td>"SOURCE"</td></tr>
 <tr><td>ALL_FIELDS</td><td>ONLY_NULL_FIELDS</td><td>null</td></tr>
 <tr><td>ONLY_VALUED_FIELDS</td><td>ONLY_NULL_FIELDS</td><td>null</td></tr>
