@@ -6,25 +6,29 @@ These signatures allow both creation and enrichment of the destination instance.
 The methods described here, allow the creation of the destination instance.
 It is necessary to declare the target class for the use of these methods.
 
-```
+```java
 relationalJMapper.oneToMany(Class1.class, source);
 ```
 Default parameters:
+
+|Enumeration|value|
+|:-------------|:----------|
 |`NullPointerControl`|`SOURCE`|
-|:-------------------|:-------|
 |Destination `MappingType`|`ALL_FIELDS`|
 |Source `MappingType`|`ALL_FIELDS`|
 
-```
+```java
 relationalJMapper.oneToManyWithoutControl(Class1.class, source);
 ```
 Default parameters:
+
+|Enumeration|value|
+|:-------------|:----------|
 |`NullPointerControl`|`NOT_ANY`|
-|:-------------------|:--------|
 |Destination `MappingType`|`ALL_FIELDS`|
 |Source `MappingType`|`ALL_FIELDS`|
 
-```
+```java
 relationalJMapper.oneToMany(Class1.class, source, mtSource);
 ```
 Default parameters:
@@ -37,10 +41,12 @@ Default parameters:
 relationalJMapper.oneToMany(Class1.class, source, nullPointerControl, mtSource);
 ```
 Default parameters:
+
+|Enumeration|value|
+|:-------------|:----------|
 |`NullPointerControl`|`nullPointerControl`|
-|:-------------------|:-------------------|
-|Destination `MappingType`|`ALL_FIELDS`        |
-|Source `MappingType`|`mtSource`          |
+|Destination `MappingType`|`ALL_FIELDS`|
+|Source `MappingType`|`mtSource`|
 
 ## Enrichment signatures
 
@@ -50,38 +56,46 @@ The methods described here, allow the enrichment of the destination instance.
 
 **IMPORTANT!** _the destination instance is directly manipulated, its return is just a convenience_
 
-```
+```java
 relationalJMapper.oneToMany(destination, source);
 ```
 Default parameters:
+
+|Enumeration|value|
+|:-------------|:----------|
 |`NullPointerControl`|`ALL`|
-|:-------------------|:----|
 |Destination `MappingType`|`ALL_FIELDS`|
 |Source `MappingType`|`ALL_FIELDS`|
 
-```
+```java
 relationalJMapper.oneToManyWithoutControl(destination, source);
 ```
 Default parameters:
+
+|Enumeration|value|
+|:-------------|:----------|
 |`NullPointerControl`|`NOT_ANY`|
-|:-------------------|:--------|
 |Destination `MappingType`|`ALL_FIELDS`|
 |Source `MappingType`|`ALL_FIELDS`|
 
-```
+```java
 relationalJMapper.oneToMany(destination, source, mtDestination, mtSource);
 ```
 Default parameters:
+
+|Enumeration|value|
+|:-------------|:----------|
 |`NullPointerControl`|`ALL`|
-|:-------------------|:----|
 |Destination `MappingType`|`mtDestination`|
 |Source `MappingType`|`mtSource`|
 
-```
+```java
 relationalJMapper.oneToMany(destination, source, nullPointerControl, mtDestination, mtSource);
 ```
 Default parameters:
+
+|Enumeration|value|
+|:-------------|:----------|
 |`NullPointerControl`|`nullPointerControl`|
-|:-------------------|:-------------------|
-|Destination `MappingType`|`mtDestination`     |
-|Source `MappingType`|`mtSource`          |
+|Destination `MappingType`|`mtDestination`|
+|Source `MappingType`|`mtSource`|
