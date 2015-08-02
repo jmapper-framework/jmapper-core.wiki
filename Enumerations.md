@@ -68,7 +68,7 @@ sourceField = null
 <tr><td>ONLY_NULL_FIELDS</td><td>ONLY_VALUED_FIELDS</td><td>"DESTINATION"</td></tr>
 <tr><td>ALL_FIELDS</td><td>ONLY_NULL_FIELDS</td><td>null</td></tr>
 <tr><td>ONLY_VALUED_FIELDS</td><td>ONLY_NULL_FIELDS</td><td>null</td></tr>
-<tr><td>ONLY_NULL_FIELDS</td><td><code>ONLY_NULL_FIELDS</td><td>"DESTINATION"</td></tr></tbody></table>
+<tr><td>ONLY_NULL_FIELDS</td><td>ONLY_NULL_FIELDS</td><td>"DESTINATION"</td></tr></tbody></table>
 
 <h1>Examples</h1>
 
