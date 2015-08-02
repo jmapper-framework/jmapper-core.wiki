@@ -58,6 +58,7 @@ The methods described here, allow the enrichment of the destination instance.
 jmapper.getDestination(destination, source);
 ```
 Default parameters:
+
 |Enumeration|value|
 |:-------------|:----------|
 |`NullPointerControl`|`ALL`|
@@ -68,6 +69,7 @@ Default parameters:
 jmapper.getDestinationWithoutControl(destination, source);
 ```
 Default parameters:
+
 |Enumeration|value|
 |:-------------|:----------|
 |`NullPointerControl`|`NOT_ANY`|
