@@ -41,17 +41,17 @@ result:
 Destination[ name="empty", age=27, company="Google"]
 ```
 the possible combinations of mapping are many, try yourself to explore the other combinations.<br>
-For more information see the <a href='Enumerations.md'>enumerations</a> section.<br>
+For more information see the [enumerations](https://github.com/jmapper-framework/jmapper-core/wiki/Enumerations) wiki page.<br>
 <br>
 <h2>NullPointerControl</h2>
 
 You can check the source using NullPointerControl enumeration.<br>
-This enumeration avoids an explicit control, as shows by the following example:<br>
-<pre><code>Source source = null;<br>
-<br>
+This enumeration avoids an explicit control, as shows by the following example:
+```java
+Source source = null;
+
 Destination destination = mapper.getDestination(source, NullPointerControl.SOURCE, MappingType.ALL_FIELDS);<br>
-<br>
-assertNull(destination);<br>
-</code></pre>
-No error is launched, the mapping isn't executed, a null is returned instead.<br>
-For more information see the <a href='Enumerations.md'>enumerations</a> section.
+
+assertNull(destination);
+```
+No error is thrown, the mapping isn't executed, a null is returned instead.
