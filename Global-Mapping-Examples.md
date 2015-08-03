@@ -5,7 +5,7 @@ The global mapping permits to reduce the configuration in cases that  the fields
 We have two beans with some variables that have the same names.
 
 #### In Annotation
-```
+```java
 @JGlobalMap(excluded={"other"})
 class Destination {            class Source {
 
@@ -18,7 +18,7 @@ class Destination {            class Source {
 }                              }
 ```
 #### In XML
-```
+```xml
 <jmapper>
    <class name="package.Destination">
       <global>
@@ -30,17 +30,17 @@ class Destination {            class Source {
 </jmapper>
 ```
 #### example code
-```
+```java
 List<String> authors = new ArrayList<String>();
 authors.add("Alessandro Vurro");
 authors.add("Federico De Felici");
-Source source = new Source(authors, new GregorianCalendar(2013, 1, 16).getTime(), "1.2.0", "other");
+Source source = new Source(authors, new GregorianCalendar(2013, 1, 16).getTime(), "1.4.0", "other");
 
-JMapper<Destination, Source> mapper = new JMapper<Destination, Source>(Destination.class, Source.class);
+JMapper<Destination, Source> mapper = new JMapper<>(Destination.class, Source.class);
 Destination destination = mapper.getDestination(source);
 ```
 output:
-```
+```java
 Destination [authors=[Alessandro Vurro, Federico De Felici], releaseDate=Sat Feb 16 00:00:00 CET 2013, releaseVersion=1.2.0, other=null]
 ```
 
@@ -49,7 +49,7 @@ Destination [authors=[Alessandro Vurro, Federico De Felici], releaseDate=Sat Feb
 We have one bean with some variables that point to a single field.
 
 #### In Annotation
-```
+```java
 class Destination {
 
     Double overallCost;
@@ -76,7 +76,7 @@ class Source {
 }
 ```
 #### In XML
-```
+```xml
 <jmapper>
    <class name="package.Source">
       <global>
@@ -86,11 +86,11 @@ class Source {
 </jmapper>
 ```
 #### example code
-```
-JMapper<Destination, Source> mapper = new JMapper<Destination, Source>(Destination.class, Source.class);
-		Destination destination = mapper.getDestination(new Source(154080.80D,24000D,12570.20D));
+```java
+JMapper<Destination, Source> mapper = new JMapper<>(Destination.class, Source.class);
+Destination destination = mapper.getDestination(new Source(154080.80D,24000D,12570.20D));
 ```
 output:
-```
+```java
 Destination [overallCost=190651.0]
 ```
