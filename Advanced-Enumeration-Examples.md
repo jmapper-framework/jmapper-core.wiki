@@ -40,8 +40,7 @@ result:
 ```java
 Destination[ name="empty", age=27, company="Google"]
 ```
-the possible combinations of mapping are many, try yourself to explore the other combinations.<br>
-For more information see the [enumerations](https://github.com/jmapper-framework/jmapper-core/wiki/Enumerations) wiki page.<br>
+the possible combinations of mapping are many, try yourself to explore the other combinations.
 <br>
 <h2>NullPointerControl</h2>
 
@@ -55,3 +54,5 @@ Destination destination = mapper.getDestination(source, NullPointerControl.SOURC
 assertNull(destination);
 ```
 No error is thrown, the mapping isn't executed, a null is returned instead.
+
+For more information see the [enumerations](https://github.com/jmapper-framework/jmapper-core/wiki/Enumerations) wiki page.<br>
