@@ -18,39 +18,37 @@ Each layer has two bean, one of input and one of output.
 In an architecture of this type, for each service you need to implement four mapping: `PivotI -> BoI -> DtoI` and `DtoO -> BoO -> PivotO`.
 
 With JMapper you need to configure only the two business objects with the surrounding objects.
-<table><tr><td width='50%'>
-<pre><code>   class PivotI{<br>
-       String pivotIfield;<br>
-   }<br>
-<br>
-   class BoI{              <br>
-       @JMap(attributes={"pivotIfield", "dtoIfield"}<br>
-             classes   ={PivotI.class,  DtoI.class}) <br>
-       Integer boIfield; <br>
-   }<br>
-<br>
-   class DtoI{<br>
-       Integer dtoIfield;<br>
-   }<br>
-</code></pre>
-</td><td width='50%'>
-<pre><code>   class PivotO{<br>
-       String pivotOfield;<br>
-   }<br>
-<br>
-   class BoO{              <br>
-       @JMap(attributes={"pivotOfield", "dtoOfield"}<br>
-             classes   ={PivotO.class,  DtoO.class}) <br>
-       Integer boOfield; <br>
-   }<br>
-<br>
-   class DtoO{<br>
-       Integer dtoOfield;<br>
-   }<br>
-</code></pre>
-</td></tr></table>
-below the sample code:
+```java
+class PivotI{<br>
+    String pivotIfield;<br>
+}
+
+class BoI{
+    @JMap(attributes={"pivotIfield", "dtoIfield"}
+          classes   ={PivotI.class,  DtoI.class})
+    Integer boIfield;
+}
+
+class DtoI{
+    Integer dtoIfield;
+}
+
+class PivotO{
+    String pivotOfield;
+}
+
+class BoO{
+    @JMap(attributes={"pivotOfield", "dtoOfield"}
+             classes   ={PivotO.class,  DtoO.class})
+    Integer boOfield;
+   }
+
+class DtoO{
+    Integer dtoOfield;
+}
 ```
+below the sample code:
+```java
    class ExampleFacade{
        
        RelationalJMapper<BoI> rmI;
