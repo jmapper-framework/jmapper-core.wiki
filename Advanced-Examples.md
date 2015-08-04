@@ -125,126 +125,101 @@ Standard solutions can be:
 Any solution you can design there will be always the need to change the code for every change request. With JMapper becomes:
 
 Input objects:
-<table width='100%'><tr><td width='33%'>
-<pre><code>class Service1I{<br>
-<br>
-   List&lt;String&gt; customersIds;<br>
-<br>
+```java
+class Service1I{
+
+   List<String> customersIds;
+
    // getter and setter...<br>
-}<br>
-</code></pre>
-</td><td width='33%'>
-<pre><code>class Service2I{<br>
-<br>
-   Set&lt;Integer&gt; companyIds;<br>
-<br>
-   // getter and setter...<br>
-}<br>
-</code></pre>
-</td><td width='33%'>
-<pre><code>class Service3I{<br>
-<br>
-   TreeSet&lt;String&gt; supplierIds;<br>
-<br>
-   // getter and setter...<br>
-}<br>
-</code></pre>
-</td></tr></table>
+}
+
+class Service2I{
+
+   Set<Integer> companyIds;
+
+   // getter and setter...
+}
+
+class Service3I{
+
+   TreeSet<String> supplierIds;
+
+   // getter and setter...
+}
+```
+
 As you can see the fields have different structures, JMapper handles all implicitly.
-<table width='100%'><tr><td width='33%'>
-<pre><code><br>
-<br>
-class CommonLogicI{<br>
-<br>
-   List&lt;Integer&gt; ids;<br>
-<br>
-   // getter and setter...<br>
-}<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-</code></pre>
-</td><td width='66%'>
-<pre><code>Xml configuration:<br>
-&lt;jmapper&gt;<br>
-  &lt;class name="com.myapplication.CommonLogicI"&gt;<br>
-    &lt;attribute name="ids"&gt;<br>
-      &lt;attributes&gt;<br>
-        &lt;attribute name="customersIds" /&gt;<br>
-        &lt;attribute name="companyIds" /&gt;<br>
-        &lt;attribute name="supplierIds" /&gt;<br>
-      &lt;/attributes&gt;<br>
-      &lt;classes&gt;<br>
-        &lt;class name="com.myapplication.Service1I" /&gt;<br>
-        &lt;class name="com.myapplication.Service2I" /&gt;<br>
-        &lt;class name="com.myapplication.Service3I" /&gt;<br>
-      &lt;/classes&gt;<br>
-    &lt;/attribute&gt;<br>
-  &lt;/class&gt;<br>
-&lt;/jmapper&gt;<br>
-</code></pre>
-</td></tr></table>
+```java
+class CommonLogicI{
+
+   List<Integer> ids;
+
+   // getter and setter...
+}
+```
+Xml configuration:
+```xml
+<jmapper>
+  <class name="com.myapplication.CommonLogicI">
+    <attribute name="ids">
+      <attributes>
+        <attribute name="customersIds" />
+        <attribute name="companyIds" />
+        <attribute name="supplierIds" />
+      </attributes>
+      <classes>
+        <class name="com.myapplication.Service1I" />
+        <class name="com.myapplication.Service2I" />
+        <class name="com.myapplication.Service3I" />
+      </classes>
+    </attribute>
+  </class>
+</jmapper>
+```
 service implementations:
-<table width='100%'><tr><td width='33%'>
-<pre><code>class Service1{<br>
-<br>
-   CommonLogic cl;<br>
-    <br>
-   public void executes(Service1I service1I){<br>
-      cl.idControl(service1I);<br>
-   }<br>
-}<br>
-</code></pre>
-</td><td width='33%'>
-<pre><code>class Service2{<br>
-<br>
-   CommonLogic cl;<br>
-    <br>
-   public void executes(Service2I service2I){<br>
-      cl.idControl(service2I);<br>
-   }<br>
-}<br>
-</code></pre>
-</td><td width='33%'>
-<pre><code>class Service3{<br>
-<br>
-   CommonLogic cl;<br>
-    <br>
-   public void executes(Service3I service3I){<br>
-      cl.idControl(service3I);<br>
-   }<br>
-}<br>
-</code></pre>
-</td></tr></table>
+```java
+class Service1{
+
+   CommonLogic cl;
+   
+   public void executes(Service1I service1I){
+      cl.idControl(service1I);
+   }
+}
+
+class Service2{
+
+   CommonLogic cl;
+   
+   public void executes(Service2I service2I){
+      cl.idControl(service2I);
+   }
+}
+
+class Service3{
+
+   CommonLogic cl;
+    
+   public void executes(Service3I service3I){
+      cl.idControl(service3I);
+   }
+}
+```
 CommonLogic implementation:
-<table width='100%'><tr><td width='33%'>
-<pre><code>class CommonLogic{<br>
-    <br>
-   RelationalJMapper&lt;CommonLogicI&gt; rm;<br>
-<br>
-   public void idControl(Object source){<br>
-<br>
-      // mapping<br>
-      CommonLogicI clI=rm.manyToOne(source);<br>
-<br>
+```java
+class CommonLogic{
+    
+   RelationalJMapper<CommonLogicI> rm;
+
+   public void idControl(Object source){
+
+      // mapping
+      CommonLogicI clI=rm.manyToOne(source);
+
       // logic<br>
-      someOperations(clI);<br>
-<br>
-    }<br>
-}<br>
-</code></pre>
-</td><td width='66%' align='center'>
-<h4>The conversions between different structures are performed implicitly,<br>
-<br>
-including the conversion of their elements.</h4>
-</td></tr></table>
+      someOperations(clI);
+
+    }
+}
+```
+*The conversions between different structures are performed implicitly, including the conversion of their elements.*
