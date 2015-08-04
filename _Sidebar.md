@@ -30,6 +30,6 @@
    * [Explicit conversion](https://github.com/jmapper-framework/jmapper-core/wiki/advanced-conversion-examples)
    * [Inherited configurations](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Inheritance-Examples)
    * [Flatten and Encapsulate](https://github.com/jmapper-framework/jmapper-core/wiki/Flatten-And-Encapsulate)
- * [More information](https://github.com/jmapper-framework/jmapper-core/wiki/More-Informations)
+ * [More information](https://github.com/jmapper-framework/jmapper-core/wiki/More-Information)
  * [Performance tests](https://github.com/jmapper-framework/jmapper-core/wiki/Performance-Tests)
  * [Release Notes](https://github.com/jmapper-framework/jmapper-core/wiki/Release-Notes)
