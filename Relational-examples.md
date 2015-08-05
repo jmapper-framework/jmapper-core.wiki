@@ -1,5 +1,3 @@
-# Relational mapping
-
 We will see now some very interesting examples of use, which makes the code more concise and elegant.
 
 ## Layered application
