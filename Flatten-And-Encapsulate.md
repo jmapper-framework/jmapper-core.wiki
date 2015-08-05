@@ -61,7 +61,7 @@ public class Flatten {
 		return "return ${source}.${destination.get}();";
 	}
 
-        //getter and setter..
+	//getter and setter..
 }
 ```
 or in XML:
