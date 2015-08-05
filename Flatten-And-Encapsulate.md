@@ -80,7 +80,7 @@ or in XML:
          ${destination}.${source.set}(${source});
       </conversion>
       <conversion name="fromEncapsulate" from="user" type="DYNAMIC">
-	 return ${source}.${destination.get}();
+         return ${source}.${destination.get}();
       </conversion>
    </class>
 </jmapper>
