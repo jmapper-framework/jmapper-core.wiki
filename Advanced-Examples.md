@@ -161,7 +161,8 @@ Xml configuration:
 ```xml
 <jmapper>
   <class name="com.myapplication.CommonLogicI">
-    <attribute name=".*ids$">
+    <attribute name="ids">
+      <value name=".*ids$"/>
       <classes>
         <class name="com.myapplication.Service1I" />
         <class name="com.myapplication.Service2I" />
