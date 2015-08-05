@@ -17,6 +17,6 @@ JMapper allows:
    * many to one
 * to implement [explicit conversions](https://github.com/jmapper-framework/jmapper-core/wiki/Explicit-Conversions)
 * to configure the mapping using the annotation and / or xml<br>
-* to apply [inherited configurations](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Inheritance-Examples)
+* to apply [inherited configurations](https://github.com/jmapper-framework/jmapper-core/wiki/Inheritance-examples)
 * to write quick and simple xml configuration file, through a series of [utility methods](https://github.com/jmapper-framework/jmapper-core/wiki/Xml-Hander)
 * to define a custom [bytecode generator](https://github.com/jmapper-framework/jmapper-core/wiki/Bytecode-Generator)
