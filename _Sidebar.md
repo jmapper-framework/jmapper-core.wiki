@@ -25,10 +25,10 @@
    * [Bytecode Generators](https://github.com/jmapper-framework/jmapper-core/wiki/Bytecode-Generator)
  * Examples
    * [Enumerations usage](https://github.com/jmapper-framework/jmapper-core/wiki/Enumeration-examples)
-   * [Global mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-mapping-examples)
+   * [Global mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping-examples)
    * [Relational mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Relational-examples)
-   * [Explicit conversion](https://github.com/jmapper-framework/jmapper-core/wiki/advanced-conversion-examples)
-   * [Inherited configurations](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Inheritance-Examples)
+   * [Explicit conversion](https://github.com/jmapper-framework/jmapper-core/wiki/Conversion-examples)
+   * [Inherited configurations](https://github.com/jmapper-framework/jmapper-core/wiki/Inheritance-examples)
    * [Flatten and Encapsulate](https://github.com/jmapper-framework/jmapper-core/wiki/Flatten-And-Encapsulate)
  * [More information](https://github.com/jmapper-framework/jmapper-core/wiki/More-Information)
  * [Performance tests](https://github.com/jmapper-framework/jmapper-core/wiki/Performance-Tests)
