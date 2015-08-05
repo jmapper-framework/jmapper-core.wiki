@@ -3,105 +3,110 @@ With JMapper you can apply inheritance to configurations and conversions. The pu
 ## Configuration
 
 When you have a complex hierarchy, where there are two or more level of inheritance, it is useful configure the common fields just one time.<br>
-Annotation example:<br>
-<pre><code>class Item {<br>
-<br>
-   @JMap String id;<br>
-   @JMap String description;<br>
-<br>
-   // getters and setters..<br>
-<br>
-}<br>
-<br>
-class Eggs extends Item {         class Detergents extends Item {<br>
-<br>
-   @JMap Date expirationDate;        @JMap Integer cl;<br>
- <br>
-   // getter and setter              // getter and setter    <br>
-<br>
-}                                 }<br>
-</code></pre>
-XML example:<br>
-<pre><code>&lt;jmapper&gt;<br>
-   &lt;class name="package.Item"&gt;<br>
-      &lt;attribute name="id"&gt;<br>
-         &lt;value name="id"/&gt;<br>
-      &lt;/attribute&gt;<br>
-      &lt;attribute name ="description"&gt;<br>
-         &lt;value name="description"/&gt;<br>
-      &lt;/attribute&gt;<br>
-   &lt;/class&gt;<br>
-   &lt;class name="package.Eggs"&gt;<br>
-      &lt;attribute name ="expirationDate"&gt;<br>
-         &lt;value name="expirationDate"/&gt;<br>
-      &lt;/attribute&gt;<br>
-   &lt;/class&gt;<br>
-   &lt;class name="package.Detergents"&gt;<br>
-      &lt;attribute name ="cl"&gt;<br>
-         &lt;value name="cl"/&gt;<br>
-      &lt;/attribute&gt;<br>
-   &lt;/class&gt;<br>
-&lt;/jmapper&gt;<br>
-</code></pre>
+Annotation example:
+```java
+class Item {
+
+   @JMap String id;
+   @JMap String description;
+
+   // getters and setters..
+
+}
+
+class Eggs extends Item {         class Detergents extends Item {
+
+   @JMap Date expirationDate;        @JMap Integer cl;
+ 
+   // getter and setter              // getter and setter    
+
+}                                 }
+```
+XML example:
+```xml
+<jmapper>
+   <class name="package.Item">
+      <attribute name="id">
+         <value name="id"/>
+      </attribute>
+      <attribute name ="description">
+         <value name="description"/>
+      </attribute>
+   </class>
+   <class name="package.Eggs">
+      <attribute name ="expirationDate">
+         <value name="expirationDate"/>
+      </attribute>
+   </class>
+   <class name="package.Detergents">
+      <attribute name ="cl">
+         <value name="cl"/>
+      </attribute>
+   </class>
+</jmapper>
+```
 <h2>Conversion</h2>
 
 The same logic can be applied for the conversions definition.<br>
-Annotation example:<br>
-<pre><code>class Item {<br>
-<br>
-   @JMap String id;<br>
-   @JMap String description;<br>
-<br>
-   @JMapConversion(from="description")<br>
-   public String conversion(String description){<br>
-      return description + " information added";<br>
-   }<br>
-   // getters and setters..<br>
-<br>
-}<br>
-<br>
-class Eggs extends Item {         class Detergents extends Item {<br>
-<br>
-   @JMap Date expirationDate;        @JMap Integer cl;<br>
- <br>
-                                     @JMapConversion(from="cl")<br>
-                                     public String conversion(Integer cl){<br>
-                                        if(cl &lt;=750) return "small package";<br>
-                                        if(cl &gt;=1500) return "large package";<br>
-                                        return "normal package";<br>
-   }<br>
-<br>
-   // getter and setter              // getter and setter    <br>
-<br>
-}                                 }<br>
-</code></pre>
-XML example:<br>
-<pre><code>&lt;jmapper&gt;<br>
-   &lt;class name="package.Item"&gt;<br>
-      &lt;attribute name="id"&gt;<br>
-         &lt;value name="id"/&gt;<br>
-      &lt;/attribute&gt;<br>
-      &lt;attribute name ="description"&gt;<br>
-         &lt;value name="description"/&gt;<br>
-      &lt;/attribute&gt;<br>
-      &lt;conversion name="fromDescription" from="description"&gt;<br>
-         return ${source} + " information added";<br>
-      &lt;/conversion&gt;<br>
-   &lt;/class&gt;<br>
-   &lt;class name="package.Eggs"&gt;<br>
-      &lt;attribute name ="expirationDate"&gt;<br>
-         &lt;value name="expirationDate"/&gt;<br>
-      &lt;/attribute&gt;<br>
-   &lt;/class&gt;<br>
-   &lt;class name="package.Detergents"&gt;<br>
-      &lt;attribute name ="cl"&gt;<br>
-         &lt;value name="cl"/&gt;<br>
-      &lt;/attribute&gt;<br>
-      &lt;conversion name="fromCl" from="cl"&gt;<br>
-         if(${source}&lt;=750) return "small package";<br>
-         if(${source}&gt;=1500) return "large package";<br>
-         return "normal package";<br>
-      &lt;/conversion&gt;<br>
-   &lt;/class&gt;<br>
-&lt;/jmapper&gt;<br>
-</code></pre>
+Annotation example:
+```java
+class Item {
+
+   @JMap String id;
+   @JMap String description;
+
+   @JMapConversion(from="description")
+   public String conversion(String description){
+      return description + " information added";
+   }
+   // getters and setters..
+
+}
+
+class Eggs extends Item {         class Detergents extends Item {
+
+   @JMap Date expirationDate;        @JMap Integer cl;
+ 
+                                     @JMapConversion(from="cl")
+                                     public String conversion(Integer cl){
+                                        if(cl <=750) return "small package";
+                                        if(cl >=1500) return "large package";
+                                        return "normal package";
+   }
+
+   // getter and setter              // getter and setter    
+
+}                                 }
+```
+XML example:
+
+```xml
+<jmapper>
+   <class name="package.Item">
+      <attribute name="id">
+         <value name="id"/>
+      </attribute>
+      <attribute name ="description">
+         <value name="description"/>
+      </attribute>
+      <conversion name="fromDescription" from="description">
+         return ${source} + " information added";
+      </conversion>
+   </class>
+   <class name="package.Eggs">
+      <attribute name ="expirationDate">
+         <value name="expirationDate"/>
+      </attribute>
+   </class>
+   <class name="package.Detergents">
+      <attribute name ="cl">
+         <value name="cl"/>
+      </attribute>
+      <conversion name="fromCl" from="cl">
+         if(${source}<=750) return "small package";
+         if(${source}>=1500) return "large package";
+         return "normal package";
+      </conversion>
+   </class>
+</jmapper>
+```
