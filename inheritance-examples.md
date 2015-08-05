@@ -1,5 +1,3 @@
-# Inheritance
-
 With JMapper you can apply inheritance to configurations and conversions. The purpose is to share the configurations/conversions that are common between more beans.
 
 ## Configuration
