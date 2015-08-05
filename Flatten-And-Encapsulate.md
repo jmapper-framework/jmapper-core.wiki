@@ -11,14 +11,14 @@ public class Encapsulate {
 
         // getter and setter..
 
-	public static class User {
+        public static class User {
 		
-		private String name;
-		private String surname;
-		private String address;
-		private String number;
+           private String name;
+           private String surname;
+           private String address;
+           private String number;
                 
-                // getter and setter..
+           // getter and setter..
         }
 }
 ```
