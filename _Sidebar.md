@@ -24,9 +24,9 @@
    * [Spring](https://github.com/jmapper-framework/jmapper-core/wiki/Spring-Configuration)
    * [Bytecode Generators](https://github.com/jmapper-framework/jmapper-core/wiki/Bytecode-Generator)
  * Examples
-   * [Enumerations usage](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Enumeration-Examples)
-   * [Global mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping-Examples)
-   * [Relational mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Examples)
+   * [Enumerations usage](https://github.com/jmapper-framework/jmapper-core/wiki/Enumeration-examples)
+   * [Global mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-mapping-examples)
+   * [Relational mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Relational-examples)
    * [Explicit conversion](https://github.com/jmapper-framework/jmapper-core/wiki/advanced-conversion-examples)
    * [Inherited configurations](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Inheritance-Examples)
    * [Flatten and Encapsulate](https://github.com/jmapper-framework/jmapper-core/wiki/Flatten-And-Encapsulate)
