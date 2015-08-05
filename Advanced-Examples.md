@@ -6,7 +6,7 @@ We will see now some very interesting examples of use, which makes the code more
 
 A classic example is a web application that consists of three layers: facade, business and data access.
 Each layer has two bean, one of input and one of output.
-```
+```groovy
              ____________       ____________       ____________
       PivotI |          | BoI   |          | DtoI  |          |
       ------>|  Facade  |------>| Business |------>|  Data    |
@@ -105,7 +105,7 @@ below the sample code:
 ## common logic for different objects
 
 You may have the need to apply a common logic in most parts of the web application, using different objects as input.
-```
+```groovy
               ____________    ___________    ___________
              |            |  |           |  |           |
              |  Service   |  | Service2  |  | Service3  |
@@ -216,7 +216,7 @@ class CommonLogic{
       // mapping
       CommonLogicI clI=rm.manyToOne(source);
 
-      // logic<br>
+      // logic
       someOperations(clI);
 
     }
