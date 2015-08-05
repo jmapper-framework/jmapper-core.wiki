@@ -1,5 +1,3 @@
-# Explicit conversion
-
 The dynamic conversion opens interesting scenarios.
 Allows you to going in introspection avoiding the use of Reflection, an advantage not only in performance but also in code readability.
 Furthermore, the possibility to outsource the xml, permits to make changes without touch the code, thus greatly increasing the potential of the framework.
