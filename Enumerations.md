@@ -3,7 +3,7 @@ This enumerations allow to control the instances in input and apply a specific l
 They are passed as input to [getDestination](https://github.com/jmapper-framework/jmapper-core/wiki/getDestination-method), [manyToOne](https://github.com/jmapper-framework/jmapper-core/wiki/Many-To-One) and [oneToMany](https://github.com/jmapper-framework/jmapper-core/wiki/One-To-Many) methods.<br>
 
 <h2>NullPointerControl</h2>
-This enumeration verifies that the objects passed in input are valued, if not, a null will be returned.<br>The values of `NullPointerControl` are:<br>
+This enumeration verifies that the objects passed in input are valued, if not, a null will be returned.<br>This enumeration allows to handle cases in which a field not valorized represents an error and where you want to avoid more controls to optimize performance.<br>The values of `NullPointerControl` are:<br>
 <table><tr><td>NullPointerControl.DESTINATION</td><td>only destination will be controlled</td></tr>
 <tr><td>NullPointerControl.SOURCE     </td><td>only source will be controlled     </td></tr>
 <tr><td>NullPointerControl.ALL        </td><td>both instances will be checked     </td></tr>
