@@ -7,8 +7,7 @@ JMapper aims not only to coverage all requirements but also to make it as easy a
 JMapper allows:
 * to create and enrich target objects
 * to apply a [specific logic](https://github.com/jmapper-framework/jmapper-core/wiki/Enumerations) to the mapping
-* to perform complex mapping (Collection, Map, Array, inner classes, etc...)
-* to perform recursive mapping (mapped objects into other objects)
+* to perform complex and recursive mapping
 * to manage [implicit](https://github.com/jmapper-framework/jmapper-core/wiki/Implicit-Relations) and [explicit](https://github.com/jmapper-framework/jmapper-core/wiki/Explicit-Relations) relationships of various types:
    * one to one
    * one to many
