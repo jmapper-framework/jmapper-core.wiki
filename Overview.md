@@ -60,7 +60,8 @@ For writing automated XML, read the [XML handling](https://github.com/jmapper-fr
 Once set up, we go immediately to a practical example
 
 ```java
-// with xml configuration: new JMapper <>(Destination.class, Source.class, "path/configuration.xml");
+// with xml configuration: 
+// new JMapper <>(Destination.class, Source.class, "path/configuration.xml");
 JMapper <Destination, Souce> jmapper = new JMapper <>(Destination.class, Source.class);
 
 Source source = new Source("id", "sourceField", "other");
