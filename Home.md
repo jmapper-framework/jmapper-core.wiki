@@ -8,10 +8,7 @@ JMapper allows:
 * to create and enrich target objects
 * to apply a [specific logic](https://github.com/jmapper-framework/jmapper-core/wiki/Enumerations) to the mapping
 * to perform complex and recursive mapping
-* to manage [implicit](https://github.com/jmapper-framework/jmapper-core/wiki/Implicit-Relations) and [explicit](https://github.com/jmapper-framework/jmapper-core/wiki/Explicit-Relations) relationships of various types:
-   * one to one
-   * one to many
-   * many to one
+* to manage [implicit](https://github.com/jmapper-framework/jmapper-core/wiki/Implicit-Relations) and [explicit](https://github.com/jmapper-framework/jmapper-core/wiki/Explicit-Relations) relationships of various types
 * to implement [explicit conversions](https://github.com/jmapper-framework/jmapper-core/wiki/Explicit-Conversions)
 * to configure the mapping using the annotation and / or xml<br>
 * to apply [inherited configurations](https://github.com/jmapper-framework/jmapper-core/wiki/Inheritance-examples)
