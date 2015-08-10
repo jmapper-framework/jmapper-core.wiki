@@ -17,7 +17,7 @@ new JMapper <>(Destination.class, Source.class, "xml/jmapper.xml");
 > since 1.4.0 version
 
 if you have a xml in String format, you can pass it as input to the JMapper
-```java
+```xml
 String xml =
 """
 <jmapper>
