@@ -169,7 +169,7 @@ With `<global>`:
    <class name = "Bean">
       <global>
          <value name = "properties"/>
-            <excluded&gt;<br>
+            <excluded>
                <attribute name = "field3" />
   	    </excluded>
       </global>
