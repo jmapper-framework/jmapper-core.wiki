@@ -1,3 +1,8 @@
+## 1.4.1 - 12 August 2015
+some bug fixed:
+  * issue [#14](https://github.com/jmapper-framework/jmapper-core/issues/14) closed: special characters (as $) are handled in basic mapping
+  * issue [#15](https://github.com/jmapper-framework/jmapper-core/issues/15) closed: synthetic and serialVersionUID fields are ignored by the mapping. 
+
 ## 1.4.0 - 31 July 2015
 In this release:
   * [xml configuration as String](https://github.com/jmapper-framework/jmapper-core/wiki/Costructors#xml-configuration-as-string)
