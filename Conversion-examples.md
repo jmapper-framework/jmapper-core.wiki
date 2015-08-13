@@ -30,7 +30,7 @@ XML configuration:
 _In this example we use annotated configuration and conversion in xml format._
 <br>Method created at runtime:
 ```java
-public Date toDate(String source){<br>
+public Date toDate(String source){
    return new java.text.SimpleDateFormat("dd/MM/yyyy").parse(source);
 }
 ```
