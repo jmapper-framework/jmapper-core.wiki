@@ -49,7 +49,7 @@ This enumeration avoids an explicit control, as shows by the following example:
 ```java
 Source source = null;
 
-Destination destination = mapper.getDestination(source, NullPointerControl.SOURCE, MappingType.ALL_FIELDS);<br>
+Destination destination = mapper.getDestination(source, NullPointerControl.SOURCE, MappingType.ALL_FIELDS);
 
 assertNull(destination);
 ```
