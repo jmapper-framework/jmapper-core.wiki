@@ -215,7 +215,7 @@ The equivalent configuration in xml is:
 <jmapper>
    <class name="package.MyClass">
       <attribute name="field">
-         <attributes&gt;<br>
+         <attributes>
              <attribute name="field1"/>
              <attribute name="field2"/>
 	     <attribute name="field3"/>
