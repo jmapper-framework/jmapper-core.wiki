@@ -38,7 +38,7 @@ class PivotO{
 
 class BoO{
     @JMap(attributes={"pivotOfield", "dtoOfield"}
-             classes   ={PivotO.class,  DtoO.class})
+          classes   ={PivotO.class,  DtoO.class})
     Integer boOfield;
    }
 
@@ -129,7 +129,7 @@ class Service1I{
 
    List<String> customersIds;
 
-   // getter and setter...<br>
+   // getter and setter...
 }
 
 class Service2I{
