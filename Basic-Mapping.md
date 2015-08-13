@@ -69,7 +69,7 @@ class Destination {          class Source {
    String dField2;              String sField1;
    String dField1;
 
-   //getters and setters..      //getter and setter..<br>
+   //getters and setters..      //getter and setter..
 }                            }
 ```
 Code:
@@ -95,7 +95,7 @@ The equivalent configuration in xml is:
 <jmapper>
    <class name="package.MyClass">
       <attribute name="field">
-         <attributes&gt;<br>
+         <attributes>
              <attribute name="firstField"/>
              <attribute name="secondField"/>
          </attributes>
