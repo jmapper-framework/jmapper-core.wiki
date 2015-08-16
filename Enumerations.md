@@ -72,4 +72,4 @@ sourceField = null
 
 <h1>Examples</h1>
 
-To better understand its use see the [enumeration usage](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Enumeration-Examples) page.
+To better understand its use see the [enumeration usage](https://github.com/jmapper-framework/jmapper-core/wiki/Enumeration-examples) page.
