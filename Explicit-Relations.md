@@ -89,4 +89,4 @@ For more informations go to [OneToMany](https://github.com/jmapper-framework/jma
 
 # Examples
 
-To better understand its use go to the [relational mapping usage](https://github.com/jmapper-framework/jmapper-core/wiki/Advanced-Examples) wiki page.
+To better understand its use go to the [relational mapping usage](https://github.com/jmapper-framework/jmapper-core/wiki/Relational-examples) wiki page.
