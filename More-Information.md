@@ -5,9 +5,9 @@ In order to make the code independent from the concrete classes (JMapper and  Re
 # About raw types
 
 Also you can perform mapping between raw types, operations allowed are implicit structural conversions:<br />
-`ArrayList <--> Set`<br />
-`SortedMap <--> HashMap`<br />
-`List <--> Set`<br />For JMapper is impossible to know the type of the internal objects, for this reason they must be assignables.
+`ArrayList <-> Set`<br />
+`SortedMap <-> HashMap`<br />
+`List <-> Set`<br />For JMapper is impossible to know the type of the internal objects, for this reason they must be assignables.
 
 # Utility classes
 
