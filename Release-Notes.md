@@ -1,3 +1,7 @@
+## 1.4.2 - 2 September 2015
+fixed:
+  * issue [#18](https://github.com/jmapper-framework/jmapper-core/issues/18) closed: now is possible use inherited mapping with RelationalJMapper
+
 ## 1.4.1 - 12 August 2015
 some bug fixed:
   * issue [#14](https://github.com/jmapper-framework/jmapper-core/issues/14) closed: special characters (as $) are handled in basic mapping
