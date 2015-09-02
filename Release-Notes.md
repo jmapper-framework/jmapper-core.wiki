@@ -1,6 +1,6 @@
 ## 1.4.2 - 2 September 2015
 fixed:
-  * issue [#18](https://github.com/jmapper-framework/jmapper-core/issues/18) closed: now is possible use inherited mapping with RelationalJMapper
+  * issue [#18](https://github.com/jmapper-framework/jmapper-core/issues/18) closed: now is possible to use the inherited mapping with RelationalJMapper
 
 ## 1.4.1 - 12 August 2015
 some bug fixed:
