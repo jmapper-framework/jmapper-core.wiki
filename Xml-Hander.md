@@ -54,6 +54,7 @@ addGlobal permits to add a global mapping in a class that is present in the xml 
 String[] excluded = {"field1Class1","field1Class2","field1Class3"};
 Class<?>[]  globalClasses = {Class1.class,Class2.class,Class3.class};
 Global global = new Global("globalMapping", globalClasses, excluded);
+
 xmlHandler.addGlobal(MyClass.class, global);
 ```
 
@@ -71,6 +72,7 @@ overrideGlobal allows you to override an existing global mapping specifying the 
 String[] excluded = {"field1Class1","field1Class2","field1Class3"};
 Class<?>[]  globalClasses = {Class1.class,Class2.class,Class3.class};
 Global global = new Global("globalMapping", globalClasses, excluded);
+
 xmlHandler.overrideGlobal(MyClass.class, global);
 ```
 
