@@ -41,21 +41,15 @@ Class3 class3 = new Class3("field1Class3","field2Class3","field3Class3");
 
 RelationalJMapper<AnnotatedClass> rm = new RelationalJMapper<AnnotatedClass>(AnnotatedClass.class);
 
-
 manyToOne = rm.manyToOne(class1);
-System.out.println(manyToOne);
-
 manyToOne = rm.manyToOne(class2);
-System.out.println(manyToOne);
-
 manyToOne = rm.manyToOne(class3);
-System.out.println(manyToOne);
 ```
 Output:
 ```java
-AnnotatedClass [field1="field1Class1", field2="field2Class1", field3="field3Class1"]
-AnnotatedClass [field1="field1Class2", field2="field2Class2", field3="field3Class2"]
-AnnotatedClass [field1="field1Class3", field2="field2Class3", field3="field3Class3"]
+from class1 [field1="field1Class1", field2="field2Class1", field3="field3Class1"]
+from class2 [field1="field1Class2", field2="field2Class2", field3="field3Class2"]
+from class3 [field1="field1Class3", field2="field2Class3", field3="field3Class3"]
 ```
 For more informations go to [ManyToOne](https://github.com/jmapper-framework/jmapper-core/wiki/Many-To-One) wiki page.
 ## One to Many
@@ -71,13 +65,8 @@ RelationalJMapper<AnnotatedClass> rm = new RelationalJMapper<>(AnnotatedClass.cl
 AnnotatedClass annotatedClass = new AnnotatedClass("field1", "field2", "field3");
 
 Class1 class1 = rm.oneToMany(Class1.class, annotatedClass);
-System.out.println(class1);
-
 Class2 class2 = rm.oneToMany(Class2.class, annotatedClass);
-System.out.println(class2);
-
 Class3 class3 = rm.oneToMany(Class3.class, annotatedClass);
-System.out.println(class3);
 ```
 Output:
 ```java
