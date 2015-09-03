@@ -17,8 +17,8 @@ In an architecture of this type, for each service you need to implement four map
 
 With JMapper you need to configure only the two business objects with the surrounding objects.
 ```java
-class PivotI{<br>
-    String pivotIfield;<br>
+class PivotI{
+    String pivotIfield;
 }
 
 class BoI{
