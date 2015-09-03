@@ -67,8 +67,6 @@ JMapper <Destination, Souce> jmapper = new JMapper <>(Destination.class, Source.
 Source source = new Source("id", "sourceField", "other");
 
 Destination destination = jmapper.getDestination(source);
-
-System.out.println(destination);
 ```
 <b>IMPORTANT!</b> <i>since 1.4.0 version is possible give as input to the constructor the xml configuration as String. Go to the [wiki](https://github.com/jmapper-framework/jmapper-core/wiki/Costructors) page for more information</i>
 
