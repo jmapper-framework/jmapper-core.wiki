@@ -79,8 +79,6 @@ Source source = new Source("sField1");
 JMapper mapper = new JMapper(Destination.class, Source.class);
 
 Destination destination = mapper.getDestination(source);
-
-System.out.println(destination);
 ```
 Output:
 ```java
