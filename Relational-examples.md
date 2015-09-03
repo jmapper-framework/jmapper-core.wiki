@@ -23,7 +23,7 @@ class PivotI{
 
 class BoI{
     @JMap(attributes={"pivotIfield", "dtoIfield"}
-          classes   ={PivotI.class,  DtoI.class})
+          classes   ={ PivotI.class,  DtoI.class})
     Integer boIfield;
 }
 
@@ -38,7 +38,7 @@ class PivotO{
 
 class BoO{
     @JMap(attributes={"pivotOfield", "dtoOfield"}
-          classes   ={PivotO.class,  DtoO.class})
+          classes   ={ PivotO.class,  DtoO.class})
     Integer boOfield;
    }
 
