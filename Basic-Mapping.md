@@ -216,7 +216,7 @@ The equivalent configuration in xml is:
          <attributes>
              <attribute name="field1"/>
              <attribute name="field2"/>
-	     <attribute name="field3"/>
+             <attribute name="field3"/>
          </attributes>
          <classes>
              <class name="package.Source1"/>
