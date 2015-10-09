@@ -14,11 +14,8 @@ With `@JMap`:
 ```java
 class Bean {
            
-   @JMap("properties") 
-   String field1;
-   @JMap("properties") 
-   String field2;
-               
+   @JMap("properties") String field1;
+   @JMap("properties") String field2;
    String field3;
                
   //getters and setters..
@@ -44,11 +41,8 @@ With `@JMap`:
 ```java
 class Bean {
            
-   @JMap 
-   String field1;
-   @JMap 
-   String field2;
-   
+   @JMap String field1;
+   @JMap String field2;
    String field3;
                
    //getters and setters..
@@ -67,6 +61,7 @@ class Bean {
     //getters and setters..
 }
 ```
+In this case the mapping isn't toward one field, but every fields are mapped toward fields with their name.
 
 `@JGlobalMap` has greater visibility of `@JMap`, if a field is not configured with `@JGlobalMap` JMapper checks if it is configured with `@JMap`.
 
