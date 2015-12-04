@@ -30,7 +30,7 @@ Class Bean {
 }
 ```
 
-As you can see custom accessor methods are easy to use, in this case we want to define get/set methods for that field for this reason the name is optional, by default Jmapper associates custom methods to the field that declares it.<br>You can use `@JMapAccessor` to define custom methods for the opposite field, follow an example:
+As you can see custom accessor methods are easy to use, in this case we want to define get/set methods for that field (for this reason the name is optional), by default Jmapper associates custom methods to the field that declares it.<br>You can use `@JMapAccessor` to define custom methods for the opposite field, follow an example:
 
 ```java
 Class DestBean {
