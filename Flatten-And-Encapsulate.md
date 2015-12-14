@@ -51,7 +51,7 @@ public class Flatten {
 	private String address;
 	private String number;
 
-	@JMapConversion(from={"name","surname","address","number"},type=Type.DYNAMIC,avoidSet=true)
+	@JMapConversion(to={"user"},type=Type.DYNAMIC,avoidSet=true)
 	public static String fromDestConversion(){
 		return "${destination}.${source.set}(${source});";
 	}
