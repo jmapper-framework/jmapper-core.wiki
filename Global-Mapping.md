@@ -3,7 +3,7 @@ In some cases we have the need to map two or more fields toward the same field.<
 <h2>Annotation</h2>
 
 The annotation to use is <code>@JGlobalMap</code> and must be applied to the class, it has the parameters:
-<ul><li><code>value</code>, it permits to define the target name<br>
+<ul><li><code>value</code>, it permits to define the target field name<br>
 </li><li><code>classes</code>, are the classes to which the field must belong<br>
 </li><li><code>attributes</code>,are the fields of the current class that will be part of the mapping<br>
 </li><li><code>excluded</code>, are the fields of the current class that will be excluded from mapping</li></ul>
