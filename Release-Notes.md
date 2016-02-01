@@ -1,3 +1,7 @@
+## 1.5.0 - 1 November 2016
+ * [Nested Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Nested-Mapping) implemented!
+ * copyright updated
+
 ## 1.4.2 - 2 September 2015
 fixed:
   * issue [#18](https://github.com/jmapper-framework/jmapper-core/issues/18) closed: now is possible to use the inherited mapping with RelationalJMapper
