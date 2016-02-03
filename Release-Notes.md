@@ -1,4 +1,4 @@
-## 1.5.0 - 1 November 2016
+## 1.5.0 - 1 February 2016
  * [Nested Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Nested-Mapping) implemented!
  * copyright updated
 
