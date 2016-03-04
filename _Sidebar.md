@@ -1,7 +1,7 @@
  * [Home](https://github.com/jmapper-framework/jmapper-core/wiki)
  * How to map
    * [Overview](https://github.com/jmapper-framework/jmapper-core/wiki/Overview)
-   * [Costructors](https://github.com/jmapper-framework/jmapper-core/wiki/Costructors)
+   * [Costructors](https://github.com/jmapper-framework/jmapper-core/wiki/Constructors)
    * [Basic Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Basic-Mapping)
    * [Global Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping)
    * [Nested Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Nested-Mapping)
