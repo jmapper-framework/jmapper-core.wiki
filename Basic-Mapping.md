@@ -1,5 +1,5 @@
 We can define the configuration both in xml and annotations.<br>
-The basic mapping is represented in java with the annotation `@JMap` in XML with the node `<attribute>`. Both give the same possibility and use the same parameters but in different format.<br>
+The basic mapping is represented in java with the annotation `@JMap`, in XML with the node `<attribute>`. Both give the same possibility and use the same parameters but in different format.<br>
 Follows the explanation in detail of what the basic mapping offers.
 
 **IMPORTANT!** _With a basic mapping you can only define a 1 to 1 relation between fields._
