@@ -4,7 +4,7 @@ As a prerequisite classes used for mapping must comply with the <a href='http://
 
 > Since <b>1.3.0</b> version it's possible define get and set custom methods.<br> For more info go to [wiki](https://github.com/jmapper-framework/jmapper-core/wiki/Custom-Accessor-methods) page.
 
-Below shows the classes that will be used in the following examples:<br>
+Below are shown the classes that will be used in the following examples:<br>
 ```java
 class Destination{                      class Source{
 
