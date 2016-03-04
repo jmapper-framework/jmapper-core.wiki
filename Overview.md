@@ -71,7 +71,7 @@ Destination destination = jmapper.getDestination(source);
 <b>IMPORTANT!</b> <i>since 1.4.0 version is possible give as input to the constructor the xml configuration as String. Go to the [wiki](https://github.com/jmapper-framework/jmapper-core/wiki/Costructors) page for more information</i>
 
 The class to use is JMapper, takes as input two classes: the first from the left, belonging to the Destination and the second to Source, then just invoke the method [getDestination](https://github.com/jmapper-framework/jmapper-core/wiki/getDestination-method) passing an instance of Source to create an instance of Destination.<br>
-The output below shows the fields of the destination bean.
+The obtained destination is the following:
 
 ```java
 Destination [id="id", destinationField="source field", other=null]
