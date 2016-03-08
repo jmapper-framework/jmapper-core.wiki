@@ -74,7 +74,7 @@ Class1[field1Class1="field1", field2Class1="field2", field3Class1="field3"]
 Class2[field1Class2="field1", field2Class2="field2", field3Class2="field3"]
 Class3[field1Class3="field1", field2Class3="field2", field3Class3="field3"]
 ```
-For more informations go to [OneToMany](https://github.com/jmapper-framework/jmapper-core/wiki/One-To-Many) wiki page.
+For more information go to [OneToMany](https://github.com/jmapper-framework/jmapper-core/wiki/One-To-Many) wiki page.
 
 # Examples
 
