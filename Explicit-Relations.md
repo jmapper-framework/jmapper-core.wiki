@@ -51,7 +51,7 @@ from class1 [field1="field1Class1", field2="field2Class1", field3="field3Class1"
 from class2 [field1="field1Class2", field2="field2Class2", field3="field3Class2"]
 from class3 [field1="field1Class3", field2="field2Class3", field3="field3Class3"]
 ```
-For more informations go to [ManyToOne](https://github.com/jmapper-framework/jmapper-core/wiki/Many-To-One) wiki page.
+For more information go to [ManyToOne](https://github.com/jmapper-framework/jmapper-core/wiki/Many-To-One) wiki page.
 ## One to Many
 The method oneToMany instead allows us to define the configured class as a source class and the target classes as destination classes.
 `AnnotatedClass` in this example is the Source class and classes Class1, Class2 and Class3 are Destinations, it is still required, to explain the instance to be created, as follows:
