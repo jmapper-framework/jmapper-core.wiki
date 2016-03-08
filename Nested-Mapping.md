@@ -18,7 +18,8 @@ public class Nested {
         // get and set..
 
 }
-public class Nested {
+
+public class Nested2 {
 
 	private Nested3 nested3;
 
