@@ -39,7 +39,7 @@ And an example in XML:
 </jmapper>
 ```
 You can also do a combination of the two previous examples: configuration with annotations and conversions in xml format or vice versa.<br><br>
-conversion between the two fields is applied only when there is a relationship between them, expressed with annotations or XML, follows an example of <b>not applied</b> conversion:
+The conversion between the two fields is applied only when there is a relationship between them, expressed with annotations or XML, follows an example of <b>not applied</b> conversion:
 
 ```java
 class Destination{                  class Source{
