@@ -38,7 +38,7 @@ And an example in XML:
   </class>
 </jmapper>
 ```
-You can also do a combination of the two previous examples: configuration with annotations and conversions in xml format or vice versa.
+You can also do a combination of the two previous examples: configuration with annotations and conversions in xml format or vice versa.<br><br>
 conversion between the two fields is applied only when there is a relationship between them, expressed with annotations or XML, follows an example of <b>not applied</b> conversion:
 
 ```java
@@ -117,8 +117,8 @@ Conversion modes are detailed in the following paragraphs.<br>
 In the xml definition the conversion is defined using the <b><</b><b>conversion</b><b>></b> node, whose attributes are: name, from, to and type.<br>
 <table><thead><th>Attribute</th><th>Description</th><th>default value</th></thead><tbody>
 <tr><td>name     </td><td>method name</td><td>undefined    </td></tr>
-<tr><td>from     </td><td>names of the source fields<br>(separated by commas:<code>"field","field2"</code>)</td><td>ALL          </td></tr>
-<tr><td>to       </td><td>names of the destination fields<br>(separated by commas:<code>"field","field2"</code>)</td><td>ALL          </td></tr>
+<tr><td>from     </td><td>names of the source fields<br>(separated by commas:<code>field,field2</code>)</td><td>ALL          </td></tr>
+<tr><td>to       </td><td>names of the destination fields<br>(separated by commas:<code>field,field2</code>)</td><td>ALL          </td></tr>
 <tr><td>type     </td><td>conversion type</td><td>STATIC       </td></tr>
 <tr><td>avoidSet (since <b>1.3.1</b>)</td><td>avoid set method usage</td><td>false        </td></tr></tbody></table>
 
