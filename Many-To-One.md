@@ -1,3 +1,5 @@
+> In this section will be discussed in detail the manyToOne signature, to understand how it works please visit [explicit relations](https://github.com/jmapper-framework/jmapper-core/wiki/Explicit-Relations) wiki page.
+
 The method manyToOne belongs to `RelationalJMapper` class and it has several signatures that use the `NullPointerControl` and `MappingType` enumerations and always return the destination instance.
 These signatures allow both creation and enrichment of the destination instance.
 
