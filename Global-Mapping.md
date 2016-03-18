@@ -14,8 +14,12 @@ With `@JMap`:
 ```java
 class Bean {
            
-   @JMap("properties") String field1;
-   @JMap("properties") String field2;
+   @JMap("properties") 
+   String field1;
+   
+   @JMap("properties")
+   String field2;
+
    String field3;
                
   //getters and setters..
@@ -41,8 +45,12 @@ With `@JMap`:
 ```java
 class Bean {
            
-   @JMap String field1;
-   @JMap String field2;
+   @JMap 
+   String field1;
+   
+   @JMap 
+   String field2;
+   
    String field3;
                
    //getters and setters..
@@ -71,7 +79,9 @@ For example:
 class Bean {
            
     String field1;
+
     String field2;
+
     @JMap("other")
     String field3;
                
