@@ -1,3 +1,7 @@
+## 1.6.0 - 21 March 2016
+ * Configuration via API
+ * switched location for the XSD file
+
 ## 1.5.0 - 1 February 2016
  * [Nested Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Nested-Mapping) implemented!
  * copyright updated
