@@ -1,4 +1,4 @@
-## 1.6.0 - 21 March 2016
+## 1.6.0 - 22 March 2016
  * Configuration via API
  * switched location for the XSD file
 
