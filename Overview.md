@@ -1,7 +1,7 @@
 Before describing the features of the framework is good to do a little introduction: the <b>Destination</b> is the instance that captures the data, the <b>Source</b> is the instance that contains the data, the goal is to get the Destination starting from the Source.<br>
 The configurations are associated with the instance variables and may be present in the Destination and Source, then we will call <b>target field</b> the target field of the configuration and <b>mapped field</b> the field that contains the configuration.<br>
 As a prerequisite classes used for mapping must comply with the <a href='http://en.wikipedia.org/wiki/JavaBean'>Javabean conventions</a>.
-However is possible to define get and set custom methods.<br> For more info go to [wiki](https://github.com/jmapper-framework/jmapper-core/wiki/Custom-Accessor-methods) page.
+However is possible to define [get and set custom](https://github.com/jmapper-framework/jmapper-core/wiki/Custom-Accessor-methods) methods.
 
 Below are shown the classes that will be used in the following examples:<br>
 ```java
@@ -14,9 +14,9 @@ class Destination{                      class Source{
     // getters and setters...               // getters and setters...
 }                                       }
 ```
-As mentioned in the introduction, JMapper allows you to configure the mapping using both annotations and XML. In the next chapter we will learn to configure classes with annotation and especially with <code>@JMap</code>.<br>
+As mentioned in the introduction, JMapper allows you to configure the mapping using Annotations, XML and API. In the next chapter we will learn to configure classes with annotation and especially with <code>@JMap</code>.<br>
 <br>
-<b>IMPORTANT!</b> <i>the XML configuration has greater visibility of the equivalent annotation</i>
+<b>IMPORTANT!</b> <i>the XML configuration and API has greater visibility of the equivalent annotation</i>
 
 <h1>Annotated configuration</h1>
 
@@ -53,6 +53,21 @@ this is the xml configuration equivalent to the previous one written with annota
 </jmapper>
 ```
 For writing automated XML, read the [XML handling](https://github.com/jmapper-framework/jmapper-core/wiki/Xml-Hander) section.
+<h1>API configuration</h1>
+It suggest to make the import of static methods.
+```java
+...
+import static com.googlecode.jmapper.api.JMapperAPI.*;
+...
+
+new JMapperAPI()
+    .add(mappedClass(Destination.class)
+	.add(attribute("id")
+	    .value("id"))
+	.add(attribute("destinationField")
+	    .value("sourceField"))
+    );
+```
 
 #Example
 
