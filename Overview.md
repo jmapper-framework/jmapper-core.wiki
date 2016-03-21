@@ -54,13 +54,14 @@ this is the xml configuration equivalent to the previous one written with annota
 ```
 For writing automated XML, read the [XML handling](https://github.com/jmapper-framework/jmapper-core/wiki/Xml-Hander) section.
 <h1>API configuration</h1>
-It suggest to make the import of static methods.
+This is the version of the configuration via API.<br>
+It suggest to make the import of the static methods.
 ```java
 ...
 import static com.googlecode.jmapper.api.JMapperAPI.*;
 ...
 
-new JMapperAPI()
+JMapperAPI jmapperAPI = new JMapperAPI()
     .add(mappedClass(Destination.class)
 	.add(attribute("id")
 	    .value("id"))
@@ -74,9 +75,16 @@ new JMapperAPI()
 Once set up, we go immediately to a practical example
 
 ```java
+JMapper <Destination, Souce> jmapper;
+
+// with annotation
+jmapper = new JMapper <>(Destination.class, Source.class);
+
 // with xml configuration: 
-// new JMapper <>(Destination.class, Source.class, "path/configuration.xml");
-JMapper <Destination, Souce> jmapper = new JMapper <>(Destination.class, Source.class);
+jmapper = new JMapper <>(Destination.class, Source.class, "path/configuration.xml");
+
+// with API
+jmapper = new JMapper <>(Destination.class, Source.class, jmapperAPI);
 
 Source source = new Source("id", "sourceField", "other");
 
