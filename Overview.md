@@ -63,10 +63,10 @@ import static com.googlecode.jmapper.api.JMapperAPI.*;
 
 JMapperAPI jmapperAPI = new JMapperAPI()
     .add(mappedClass(Destination.class)
-        .add(attribute("id")
-            .value("id"))
-        .add(attribute("destinationField")
-            .value("sourceField"))
+             .add(attribute("id")
+                     .value("id"))
+             .add(attribute("destinationField")
+                     .value("sourceField"))
     );
 ```
 
