@@ -17,8 +17,8 @@ class Destination{                      class Source{
 As mentioned in the introduction, JMapper allows you to configure the mapping using Annotations, XML and API. In the next chapter we will learn to configure classes with annotation and especially with <code>@JMap</code>.<br>
 <br>
 <b>IMPORTANT!</b><br>
-   <i>the XML configuration and API has greater visibility of the equivalent annotation</i><br>
-   <i>the configuration can be written in both classes, the result is the same</i>
+   <i>The XML configuration and API has greater visibility of the equivalent annotation.</i><br>
+   <i>The configuration can be written in both classes, the result is the same.</i>
 <h1>Annotated configuration</h1>
 
 The annotation used to configure the single field is <code>@JMap</code>, it has several parameters, including: value.<br>
