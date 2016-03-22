@@ -1,6 +1,6 @@
 ## 1.6.0 - 22 March 2016
  * Configuration via API
- * switched location for the XSD file from http://jmapper-framework.googlecode.com/svn/jmapper-1.3.1.xsd to http://jmapper-framework.github.io/jmapper-core/jmapper-1.6.0.xsd, we did not do structural changes.
+ * switched location for the XSD file from http://jmapper-framework.googlecode.com/svn/jmapper-1.3.1.xsd to http://jmapper-framework.github.io/jmapper-core/jmapper-1.6.0.xsd, we didn't do structural changes.
 
 ## 1.5.0 - 1 February 2016
  * [Nested Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Nested-Mapping) implemented!
