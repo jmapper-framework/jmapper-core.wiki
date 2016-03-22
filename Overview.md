@@ -1,6 +1,6 @@
 Before describing the features of the framework is good to do a little introduction: the <b>Destination</b> is the instance that captures the data, the <b>Source</b> is the instance that contains the data, the goal is to get the Destination starting from the Source.<br>
 The configurations are associated with the instance variables and may be present in the Destination and Source, then we will call <b>target field</b> the target field of the configuration and <b>mapped field</b> the field that contains the configuration.<br>
-As a prerequisite classes used for mapping must comply with the <a href='http://en.wikipedia.org/wiki/JavaBean'>Javabean conventions</a>.
+As a prerequisite classes used for mapping must comply with the <a href='http://en.wikipedia.org/wiki/JavaBean'>Javabean conventions</a>.<br>
 However is possible to define [get and set custom](https://github.com/jmapper-framework/jmapper-core/wiki/Custom-Accessor-methods) methods.
 
 Below are shown the classes that will be used in the following examples:<br>
