@@ -44,8 +44,21 @@ The equivalent configuration in xml is:
 
 The root node jmapper must contain one or more class nodes, the class node may contain one or more attribute nodes. For more information about the structure go to [xsd wiki page](https://github.com/jmapper-framework/jmapper-core/wiki/XSD).
 #### API
-The configuration via API has the same structure of the configuration in XML
-API version:
+The configuration via API has the same structure of the configuration in XML.<br>
+It suggest to make the import of the static methods.
+```java
+...
+import static com.googlecode.jmapper.api.JMapperAPI.*;
+...
+
+JMapperAPI jmapperAPI = new JMapperAPI()
+    .add(mappedClass(Destination.class)
+             .add(attribute("id")
+                     .value("id"))
+             .add(attribute("destinationField")
+                     .value("sourceField"))
+    );
+```
 
 #Attributes
 
@@ -54,7 +67,7 @@ This is useful when you want associate a field with many other that belong to di
 This configuration may lead to undesirable results in the case there are multiple matches between the identifiers declared in attributes and the fields of the target class, in this case JMapper considers valid the first field that respects the correspondence.<br>
 This use is recommended only if you are certain of the uniqueness of the identifiers defined.<br>
 
-<h4>in Annotation</h4>
+#### Annotation
 
 ```java
 class MyClass {
@@ -89,22 +102,36 @@ Destination[dField3=null, dField2=null, dField1="sField1"]
 ```
 The first field of Destination that respects the correspondence is dField1.
 
-<h4>in Xml</h4>
+#### XML
 
 The equivalent configuration in xml is:
 ```xml
 <jmapper>
-   <class name="package.MyClass">
-      <attribute name="field">
+   <class name="package.Source">
+      <attribute name="sField1">
          <attributes>
-             <attribute name="firstField"/>
-             <attribute name="secondField"/>
+             <attribute name="dField1"/>
+             <attribute name="dField2"/>
+             <attribute name="dField3"/>
          </attributes>
       </attribute>
    </class>
 </jmapper>
 ```
 
+#### API
+
+```java
+...
+import static com.googlecode.jmapper.api.JMapperAPI.*;
+...
+
+JMapperAPI jmapperAPI = new JMapperAPI()
+    .add(mappedClass(Source.class)
+             .add(attribute("sField1")
+                     .targetAttributes("dField1","dField2","dField3"))
+    );
+```
 <h2>Classes</h2>
 
 Classes is used when you want to limit the association to a defined set of classes, without value and attributes, you indicates to JMapper that the identifier of target field is the same of mapped field.<br>
