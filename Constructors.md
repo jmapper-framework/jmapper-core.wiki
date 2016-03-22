@@ -4,7 +4,7 @@ There are many signatures of the JMapper constructor, so as to allow the definit
 ```java
 new JMapper <>(Destination.class, Source.class);
 ```
-In this case JMapper search configuration in both classes. If both classes are configured, the framework will consider the configuration of the Destination Class.
+In this case JMapper search the annotated configuration in both classes. If both classes are configured, the framework will consider the configuration of the Destination Class.
 
 ## Explicit configuration location
 
