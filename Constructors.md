@@ -55,19 +55,17 @@ JMapperAPI jmapperAPI = new JMapperAPI()
 
 new JMapper <>(Destination.class, Source.class, jmapperAPI);
 ```
+As XML, if for a field or class there isn't a configuration, JMapper  will search among the annotations if they exist.
+
 ## Explicit configuration definition
 
- If you want to define which configuration to be analyze, simply pass to the constructor the `ChooseConfig` enumeration.
+ If you want to define which configuration to be analyze, simply pass to the constructor the `ChooseConfig` enumeration.<br>
+For each constructor previously described there is an equal constructor plus ChooseConfig parameter.
 
+
+For example:
 ```java
 new JMapper <>(Destination.class, Source.class, ChooseConfig.SOURCE);
 ```
 <table><tr><td>ChooseConfig.SOURCE</td><td>it evaluates the configuration of Source</td></r>
 <tr><td>ChooseConfig.DESTINATION</td><td>it evaluates the configuration of Destination</td></tr></table>
-
-## Constructor with all parameters
-
-Below an example of constructor complete with all parameters:
-```java
-new JMapper<>(Destination.class, Source.class, ChooseConfig.SOURCE, "xml/jmapper.xml");
-```
