@@ -1,10 +1,8 @@
-We can define the configuration both in xml and annotations.<br>
-The basic mapping is represented in java with the annotation `@JMap`, in XML with the node `<attribute>`. Both give the same possibility and use the same parameters but in different format.<br>
-Follows the explanation in detail of what the basic mapping offers.
+As mentioned in the overview, there are three types of configurations: Annotations, XML and API.<br>
+The basic mapping is represented in java with the annotation `@JMap`, in XML with the node `<attribute>` and in API with `Attribute` class.<br>These give the same possibility and use the same parameters but in different format.<br>
+Follows the explanation in detail of what the basic mapping offers.<br>
 
-**IMPORTANT!** _With a basic mapping you can only define a 1 to 1 relation between fields._
-
-the class used as an example is the following:
+The class used as an example is the following:
 ```java
 class MyClass {
 
@@ -43,6 +41,11 @@ The equivalent configuration in xml is:
    </class>
 </jmapper>
 ```
+
+The root node jmapper must contain one or more class nodes, the class node may contain one or more attribute nodes. For more information about the structure go to [xsd wiki page](https://github.com/jmapper-framework/jmapper-core/wiki/XSD).
+#### API
+The configuration via API has the same structure of the configuration in XML
+API version:
 
 #Attributes
 
