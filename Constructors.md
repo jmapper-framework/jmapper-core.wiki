@@ -6,7 +6,7 @@ new JMapper <>(Destination.class, Source.class);
 ```
 In this case JMapper search the annotated configuration in both classes. If both classes are configured, the framework will consider the configuration of the Destination Class.
 
-## Explicit configuration location
+## Explicit configuration definition
 
  If you want to define which configuration to be analyze, simply pass to the constructor the `ChooseConfig` enumeration.
 
