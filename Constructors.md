@@ -17,7 +17,6 @@ If for a field or class there isn't a configuration, JMapper  will search among 
 
 <b>Remember</b> <i>the xml file must be accessible from your classpath at runtime. If you want define an external path, you need to add this prefix:</i> `file:` <i>for example:</i><br><b>Windows</b> `"file:/C:/path/jmapper.xml"`<br><b>Unix</b> `"file:/Users/path/jmapper.xml"`
 
-
 ## XML configuration as String
 
 If you have an xml in String format, you can pass it as input to the JMapper
@@ -38,6 +37,8 @@ String xml =
 
 new JMapper<>(Destination.class, Source.class, xml);
 ```
+## API configuration
+
 
 ## Explicit configuration definition
 
