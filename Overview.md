@@ -67,8 +67,7 @@ JMapperAPI jmapperAPI = new JMapperAPI()
              .add(attribute("id")
                      .value("id"))
              .add(attribute("destinationField")
-                     .value("sourceField"))
-    );
+                     .value("sourceField")));
 ```
 
 #Example
