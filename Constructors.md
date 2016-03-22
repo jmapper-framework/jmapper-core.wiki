@@ -1,20 +1,10 @@
 There are many signatures of the JMapper constructor, so as to allow the definition of only the necessary values.
-## Basic Constructor
+## Annotation configuration
 
 ```java
 new JMapper <>(Destination.class, Source.class);
 ```
 In this case JMapper search the annotated configuration in both classes. If both classes are configured, the framework will consider the configuration of the Destination Class.
-
-## Explicit configuration definition
-
- If you want to define which configuration to be analyze, simply pass to the constructor the `ChooseConfig` enumeration.
-
-```java
-new JMapper <>(Destination.class, Source.class, ChooseConfig.SOURCE);
-```
-<table><tr><td>ChooseConfig.SOURCE</td><td>it evaluates the configuration of Source</td></r>
-<tr><td>ChooseConfig.DESTINATION</td><td>it evaluates the configuration of Destination</td></tr></table>
 
 ## XML configuration
 
@@ -23,7 +13,10 @@ If you wrote the xml configuration file, you have to pass the path to the constr
 ```java
 new JMapper <>(Destination.class, Source.class, "xml/jmapper.xml");
 ```
+If for a field or class there isn't a configuration, JMapper  will search among the annotations if they exist.
+
 <b>Remember</b> <i>the xml file must be accessible from your classpath at runtime. If you want define an external path, you need to add this prefix:</i> `file:` <i>for example:</i><br><b>Windows</b> `"file:/C:/path/jmapper.xml"`<br><b>Unix</b> `"file:/Users/path/jmapper.xml"`
+
 
 ## XML configuration as String
 
@@ -45,6 +38,17 @@ String xml =
 
 new JMapper<>(Destination.class, Source.class, xml);
 ```
+
+## Explicit configuration definition
+
+ If you want to define which configuration to be analyze, simply pass to the constructor the `ChooseConfig` enumeration.
+
+```java
+new JMapper <>(Destination.class, Source.class, ChooseConfig.SOURCE);
+```
+<table><tr><td>ChooseConfig.SOURCE</td><td>it evaluates the configuration of Source</td></r>
+<tr><td>ChooseConfig.DESTINATION</td><td>it evaluates the configuration of Destination</td></tr></table>
+
 ## Constructor with all parameters
 
 Below an example of constructor complete with all parameters:
