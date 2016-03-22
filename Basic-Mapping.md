@@ -121,6 +121,7 @@ The equivalent configuration in xml is:
 
 #### API
 
+The equivalent configuration with API is:
 ```java
 ...
 import static com.googlecode.jmapper.api.JMapperAPI.*;
