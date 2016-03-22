@@ -128,8 +128,7 @@ import static com.googlecode.jmapper.api.JMapperAPI.*;
 JMapperAPI jmapperAPI = new JMapperAPI()
     .add(mappedClass(Source.class)
              .add(attribute("sField1")
-                     .targetAttributes("dField1", "dField2", "dField3"))
-    );
+                     .targetAttributes("dField1", "dField2", "dField3")));
 ```
 # Classes
 
@@ -192,26 +191,25 @@ import static com.googlecode.jmapper.api.JMapperAPI.*;
 JMapperAPI jmapperAPI = new JMapperAPI()
     .add(mappedClass(MyClass.class)
              .add(attribute("sField1")
-                     .targetClasses(Target1.class, Target2.class, Target3.class))
-    );
+                     .targetClasses(Target1.class, Target2.class, Target3.class)));
 ```
 
 # Value and Classes
 
 This combination allows you to limit the association between the mapped field and the target field to a defined set of classes, declaring the target field name.<br>
-<br>
-<h4>in Annotation</h4>
+
+#### Annotation
 
 ```java
 class MyClass {
 
-   @JMap(value = "targetField", classes = {Source1.class, Source2.class, Source3.class})
+   @JMap(value = "targetField", classes = {Target1.class, Target2.class, Target3.class})
    private String field;
 
 }
 ```
 
-<h4>in Xml</h4>
+#### XML
 
 The equivalent configuration in xml is:
 ```xml
@@ -220,13 +218,28 @@ The equivalent configuration in xml is:
       <attribute name="field">
          <value name="targetField"/>
          <classes>
-             <class name="package.Source1"/>
-             <class name="package.Source2"/>
-             <class name="package.Source3"/>
+             <class name="package.Target1"/>
+             <class name="package.Target2"/>
+             <class name="package.Target3"/>
          </classes>
       </attribute>
    </class>
 </jmapper>
+```
+
+#### API
+
+The equivalent configuration with API is:
+```java
+...
+import static com.googlecode.jmapper.api.JMapperAPI.*;
+...
+
+JMapperAPI jmapperAPI = new JMapperAPI()
+    .add(mappedClass(MyClass.class)
+             .add(attribute("field")
+                     .value("targetField")
+                     .targetClasses(Target1.class, Target2.class, Target3.class)));
 ```
 
 <h2>Attributes and Classes</h2>
