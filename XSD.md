@@ -1,10 +1,10 @@
-Since version <b>1.3.0</b> you can validate and use content assist for the XML configuration.<br />This is the xsd declaration:
+You can validate and use content assist for the XML configuration using this namespace declaration:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <jmapper
-   xmlns="https://jmapper-framework.googlecode.com"
-   xmlns:xsi="http://jmapper-framework.googlecode.com/svn"
-   xsi:noNamespaceSchemaLocation="http://jmapper-framework.googlecode.com/svn/jmapper-1.3.1.xsd">
+   xmlns="http://jmapper-framework.github.io" 
+   xmlns:xsi="http://jmapper-framework.github.io/jmapper-core" 
+   xsi:noNamespaceSchemaLocation="http://jmapper-framework.github.io/jmapper-core/jmapper-1.6.0.xsd"/>
 </jmapper>
 ```
 
