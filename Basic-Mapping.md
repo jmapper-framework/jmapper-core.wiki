@@ -54,8 +54,7 @@ import static com.googlecode.jmapper.api.JMapperAPI.*;
 JMapperAPI jmapperAPI = new JMapperAPI()
     .add(mappedClass(MyClass.class)
              .add(attribute("field")
-                     .value("targetFieldName"))
-    );
+                     .value("targetFieldName")));
 ```
 
 # Attributes
