@@ -60,7 +60,7 @@ JMapperAPI jmapperAPI = new JMapperAPI()
     );
 ```
 
-#Attributes
+# Attributes
 
 With the attributes parameter it's possible define more target fields.<br>
 This is useful when you want associate a field with many other that belong to different classes.<br>
@@ -130,26 +130,26 @@ import static com.googlecode.jmapper.api.JMapperAPI.*;
 JMapperAPI jmapperAPI = new JMapperAPI()
     .add(mappedClass(Source.class)
              .add(attribute("sField1")
-                     .targetAttributes("dField1","dField2","dField3"))
+                     .targetAttributes("dField1", "dField2", "dField3"))
     );
 ```
-<h2>Classes</h2>
+# Classes
 
 Classes is used when you want to limit the association to a defined set of classes, without value and attributes, you indicates to JMapper that the identifier of target field is the same of mapped field.<br>
 <br>
-<h4>in Annotation</h4>
+#### Annotation
 
 ```java
 class MyClass {
 
-   @JMap(classes = {Source1.class, Source2.class, Source3.class})
+   @JMap(classes = {Target1.class, Target2.class, Target3.class})
    private String field;
 
 }
 ```
 For example, we have the following classes:
 ```java
-   class Target4 {             class Source{
+   class Target4 {             class MyClass{
 
                                    @JMap(classes={Target1.class, Target2.class, Target3.class})
        String field;               String field;
@@ -159,14 +159,14 @@ For example, we have the following classes:
 ```
 Code:
 ```java
-new JMapper<Target4, Source>(Target4.class, Source.class);
+new JMapper<Target4, MyClass>(Target4.class, MyClass.class);
 ```
 Output:
 ```java
 "JMapper AbsentRelationshipException: there isn't relationship between Target4 Class and Source Class"
 ```
 
-<h4>in Xml</h4>
+#### XML
 
 The equivalent configuration in xml is:
 ```xml
@@ -174,16 +174,31 @@ The equivalent configuration in xml is:
    <class name="package.MyClass">
       <attribute name="field">
          <classes>
-             <class name="package.Source1"/>
-             <class name="package.Source2"/>
-             <class name="package.Source3"/>
+             <class name="package.Target1"/>
+             <class name="package.Target2"/>
+             <class name="package.Target3"/>
          </classes>
       </attribute>
    </class>
 </jmapper>
 ```
 
-<h2>Value and Classes</h2>
+#### API
+
+The equivalent configuration with API is:
+```java
+...
+import static com.googlecode.jmapper.api.JMapperAPI.*;
+...
+
+JMapperAPI jmapperAPI = new JMapperAPI()
+    .add(mappedClass(MyClass.class)
+             .add(attribute("sField1")
+                     .targetClasses(Target1.class, Target2.class, Target3.class))
+    );
+```
+
+# Value and Classes
 
 This combination allows you to limit the association between the mapped field and the target field to a defined set of classes, declaring the target field name.<br>
 <br>
