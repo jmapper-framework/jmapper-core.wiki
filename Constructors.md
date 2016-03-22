@@ -26,9 +26,8 @@ new JMapper <>(Destination.class, Source.class, "xml/jmapper.xml");
 <b>Remember</b> <i>the xml file must be accessible from your classpath at runtime. If you want define an external path, you need to add this prefix:</i> `file:` <i>for example:</i><br><b>Windows</b> `"file:/C:/path/jmapper.xml"`<br><b>Unix</b> `"file:/Users/path/jmapper.xml"`
 
 ## XML configuration as String
-> since 1.4.0 version
 
-if you have a xml in String format, you can pass it as input to the JMapper
+If you have an xml in String format, you can pass it as input to the JMapper
 ```xml
 String xml =
 """
