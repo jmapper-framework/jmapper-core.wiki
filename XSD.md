@@ -10,7 +10,7 @@ You can validate and use content assist for the XML configuration using this nam
 
 
 # XML Schema
-
+This is the content of jmapper-1.6.0.xsd file:
 ```xml
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
