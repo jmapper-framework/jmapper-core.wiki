@@ -39,7 +39,22 @@ new JMapper<>(Destination.class, Source.class, xml);
 ```
 ## API configuration
 
+It suggest to make the import of the static methods.
+```java
+...
+import static com.googlecode.jmapper.api.JMapperAPI.*;
+...
 
+JMapperAPI jmapperAPI = new JMapperAPI()
+    .add(mappedClass(Destination.class)
+             .add(attribute("id")
+                     .value("id"))
+             .add(attribute("destinationField")
+                     .value("sourceField"))
+    );
+
+new JMapper <>(Destination.class, Source.class, jmapperAPI);
+```
 ## Explicit configuration definition
 
  If you want to define which configuration to be analyze, simply pass to the constructor the `ChooseConfig` enumeration.
