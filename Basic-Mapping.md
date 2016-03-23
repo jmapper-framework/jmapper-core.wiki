@@ -241,16 +241,17 @@ JMapperAPI jmapperAPI = new JMapperAPI()
                      .targetClasses(Target1.class, Target2.class, Target3.class)));
 ```
 
-<h2>Attributes and Classes</h2>
+# Attributes and Classes
 
 To clarify the association between the mapped field and other fields belonging to different classes, you can simply make a joint use of attributes and classes.<br>
 <br>
-<h4>in Annotation</h4>
+#### Annotation
 
 ```java
 class MyClass {
 
-   @JMap(attributes = {"field1","field2","field3"}, classes = {Source1.class, Source2.class, Source3.class})
+   @JMap(attributes = {"field1","field2","field3"}, 
+            classes = {Target1.class, Target2.class, Target3.class})
    private String field;
 
 }
@@ -259,10 +260,10 @@ In this specific example JMapper recognizes the association that exists between 
 The equality of the mapped field and the target field can be specified with an empty string "". For example:
 ```java
 @JMap(attributes = {"field1", "", "field3"}
-         classes = {Source1.class, Source2.class, Source3.class})
+         classes = {Target1.class, Target2.class, Target3.class})
 ```
 
-<h4>in Xml</h4>
+#### XML
 
 The equivalent configuration in xml is:
 ```xml
@@ -275,11 +276,25 @@ The equivalent configuration in xml is:
              <attribute name="field3"/>
          </attributes>
          <classes>
-             <class name="package.Source1"/>
-             <class name="package.Source2"/>
-             <class name="package.Source3"/>
+             <class name="package.Target1"/>
+             <class name="package.Target2"/>
+             <class name="package.Target3"/>
          </classes>
       </attribute>
    </class>
 </jmapper>
+```
+
+#### API
+The equivalent configuration with API is:
+```java
+...
+import static com.googlecode.jmapper.api.JMapperAPI.*;
+...
+
+JMapperAPI jmapperAPI = new JMapperAPI()
+    .add(mappedClass(MyClass.class)
+             .add(attribute("field")
+                     .targetAttributes("field1", "field2", "field3")
+                     .targetClasses(Target1.class, Target2.class, Target3.class)));
 ```
