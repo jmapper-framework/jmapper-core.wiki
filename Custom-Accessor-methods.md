@@ -1,16 +1,17 @@
-> _since 1.3.0 version_
+It is not always possible to comply with the get and set prefixes, for this reason we have introduced this new important feature.<br>We can do this in:
+* Annotation with `@JMapAccessor`,
+* XML with `get` and `set` attributes in the `attribute` node,
+* API with `customGet` and `customSet` methods that belong to the `TargetAttribute` and `LocalAttribute` classes.
 
-It is not always possible to comply with the get and set prefixes, for this reason we have introduced this new important feature.<br>We have two possibility: with annotation `@JMapAccessor` and in XML with `get` and `set` attributes.
+##Annotation
 
-<h2>Annotation</h2>
-
-`@JMapAccessor` is possibile to use it on field and on class.<br>
+It's possible to use `@JMapAccessor` on field and on class.<br>
 It containts three parameters:
 
 <ul><li><b>name</b>: (Optional) the name of the field that has custom accessor methods, if you not define it, JMapper assumes that the custom methods refer to the field itself
 </li><li><b>get</b>: (Optional) Permits to define a custom get method
 </li><li><b>set</b>: (Optional) Permits to define a custom set method
-</li><li><b>classes</b> (since 1.3.1 version): (Optional) allows to limit the configuration to a range of classes
+</li><li><b>classes</b>: (Optional) allows to limit the configuration to a range of classes
 </li></ul>
 ```java
 Class Bean {
@@ -176,7 +177,7 @@ public class Destination{
 ```
 <b>IMPORTANT!</b>   <i>@JMapAccessor on class has major visibility of @JMapAccessor on field.</i>
 
-<h2>XML</h2>
+##XML
 
 In xml configuration you can add the get/set custom methods in the attribute node, both in the current attribute and in the target attribute:
 
