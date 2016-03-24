@@ -195,8 +195,21 @@ The relative version of API uses the Global class under the com.googlecode.jmapp
 It's suggested to import static methods to increase readability of configuration, as shown in the following example.
 
 ####1° Example
-The local fields have the same target field names.
+The local fields have the same target field names.<br>
+With ```Attribute```:
+```java
+...
+import static com.googlecode.jmapper.api.JMapperAPI.*;
+...
 
+new JMapperAPI()
+   .add(mappedClass(Destination.class)
+      .add(attribute("field1")
+             .value("field1"))
+      .add(attribute("field2")
+             .value("field2")));
+```
+With ```Global```:
 ```java
 ...
 import static com.googlecode.jmapper.api.JMapperAPI.*;
@@ -205,6 +218,36 @@ import static com.googlecode.jmapper.api.JMapperAPI.*;
 new JMapperAPI()
    .add(mappedClass(Destination.class)
       .add(global()
+             .excludedAttributes("other")));
+      // in alternative 
+      //     .includedAttributes("field1", "field2")));
+
+```
+####2° Example
+Explicit target field.<br>
+With ```Attribute```:
+```java
+...
+import static com.googlecode.jmapper.api.JMapperAPI.*;
+...
+
+new JMapperAPI()
+   .add(mappedClass(Destination.class)
+      .add(attribute("field1")
+             .value("properties"))
+      .add(attribute("field2")
+             .value("properties")));
+```
+With ```Global```:
+```java
+...
+import static com.googlecode.jmapper.api.JMapperAPI.*;
+...
+
+new JMapperAPI()
+   .add(mappedClass(Destination.class)
+      .add(global()
+             .value("properties")
              .excludedAttributes("other")));
       // in alternative 
       //     .includedAttributes("field1", "field2")));
