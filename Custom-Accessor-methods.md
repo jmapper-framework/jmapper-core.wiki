@@ -1,6 +1,6 @@
 It is not always possible to comply with the get and set prefixes, for this reason we have introduced this new important feature.<br>We can do this in:
 * Annotation with `@JMapAccessor`,
-* XML with `get` and `set` attributes in the `attribute` node,
+* XML with `get` and `set` attributes in the `attribute` and `value` nodes,
 * API with `customGet` and `customSet` methods that belong to the `TargetAttribute` and `LocalAttribute` classes.
 
 ##Annotation
