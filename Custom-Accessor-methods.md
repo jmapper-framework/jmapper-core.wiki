@@ -213,3 +213,33 @@ You can do the same work with global node:
 ```
 
 <b>IMPORTANT!</b>   <i>The custom methods definition on global node has major visibility of it on attribute node.</i>
+
+##API
+The methods that permit to define custom get/set methods are `customGet` and `customSet` that belong to `Attribute`, `LocalAttribute` and `TargetAttribute` classes.<br>
+An example:
+```java
+...
+import static com.googlecode.jmapper.api.JMapperAPI.*;
+...
+
+JMapperAPI jmapperAPI = new JMapperAPI()
+    .add(mappedClass(MyClass.class)
+             .add(global()
+                  .excludedAttributes(
+                        localAttribute("localField")
+                              .customGet("customGetMethod")
+                              .customSet("customSetMethod")))                      
+             .add(attribute("sField1")
+                   .customSet("customSetMethod")
+                   .customGet(""customGetMethod")
+                   .value(targetAttribute("targetField")
+                             .customGet("customGetMethod")
+                             .customSet("customSetMethod"))
+```
+the methods that permit to use customGet and customSet are `attribute`, `localAttribute` and `targetAttribute`.
+<br>It's possibile to use a signature with the three parameters: name and the custom get/set methods, as shown below:
+```java
+.attribute("attribute", "customGetMethod", "customSetMethod) 
+.localAttribute("attribute", "customGetMethod", "customSetMethod) 
+.targetAttribute("attribute", "customGetMethod", "customSetMethod)
+```
