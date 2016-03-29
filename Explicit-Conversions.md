@@ -65,7 +65,7 @@ The generated code is surrounded by a Try-Catch inserted with the aim of managin
 The conversions can be of two types: <b>static</b> and <b>dynamic</b>.<br>
 the method is static when is used for a specific relationship, is dynamic when the method's body change according the relationship that must be satisfied.<br>
 <br>
-<h2>Annotation's general instructions</h2>
+<h2>Annotation's general instruction</h2>
 
 The annotation that allows us to perform explicit conversion is the <b>@JMapConversion</b>.<br>
 JMapConversion has three parameters: from, to and type.<br>
@@ -81,7 +81,7 @@ ALL indicates that the conversion is to be applied to all related fields.<br>
 The <b>Type</b> is an enumeration of @JMapConversion that allows you to define the conversion modes and has only two values: STATIC and DYNAMIC, the default value of type is STATIC. <b>avoidSet</b> parameter set to true avoids the call to the set method.<br>
 Conversion modes are detailed in the following paragraphs.<br>
 <br>
-<h2>XML's general instructions</h2>
+<h2>XML's general instruction</h2>
 
 In the xml definition the conversion is defined using the <b><</b><b>conversion</b><b>></b> node, whose attributes are: name, from, to and type.<br>
 <table><thead><th>Attribute</th><th>Description</th><th>default value</th></thead><tbody>
