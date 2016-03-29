@@ -44,7 +44,7 @@ The conversion instead is defined for the relation:<br>
 
 So in this case the conversion will never be applied, the same happens also for the configuration in XML and API format.
 
-## Conversion Parameters
+## Configuration Parameters
 After a short overview, we will see what are the configuration parameters common to all types of mapping.<br>We discuss them at a logical level, for use in detail see the relative section.<br>
 The following is a summary table:
 
