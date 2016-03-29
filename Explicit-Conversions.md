@@ -72,7 +72,7 @@ An example in xml format:
 <conversion name="conversion" from="srcField1,srcField2" to="destinationField" avoidSet="false" type="STATIC">
 ```
 #### API
-conversion method in API:
+configuration in API:
 ```java
 conversion("conversionName")
    .from("srcField1","srcField2")
