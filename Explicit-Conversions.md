@@ -10,7 +10,7 @@ These give the same possibility and use the same parameters but in different for
 **The position of the conversion is independent from the configuration location**<br>
 the conversions can be written in the Destination or Source, regardless the configuration location.<br>
 **different combinations of configuration**<br>
-You can also do a combination with all configuration format: configuration with annotations and conversions in xml or vice versa.<br><br>
+You can also do a combination with all configuration format, for example: configuration with annotations and conversions in xml or vice versa.<br><br>
 The conversion between two fields is applied only when there is a relationship between them, follows an example of **not applied** conversion:
 
 ```java
