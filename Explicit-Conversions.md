@@ -72,6 +72,14 @@ An example in xml format:
 <conversion name="conversion" from="srcField1,srcField2" to="destinationField" avoidSet="false" type="STATIC">
 ```
 #### API
+conversion method in API:
+```java
+conversion("conversionName")
+   .from("srcField1","srcField2")
+   .to("destinationField")
+   .avoidSet(false)
+   .type(Type.STATIC)
+```
 ## Conversion Signatures
 The conversion methods may have **one** or **two** input parameters, depends on the logic that must be applied. 
 #### Annotation
