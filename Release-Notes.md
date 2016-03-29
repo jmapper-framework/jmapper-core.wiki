@@ -1,6 +1,6 @@
 ## 1.6.0 - 22 March 2016
  * Configuration via API
- * switched location for the XSD file from (google code)[http://jmapper-framework.googlecode.com/svn/jmapper-1.3.1.xsd] to  (github)[http://jmapper-framework.github.io/jmapper-core/jmapper-1.6.0.xsd] hosting, 
+ * switched location for the XSD file from [google code](http://jmapper-framework.googlecode.com/svn/jmapper-1.3.1.xsd) to  [github](http://jmapper-framework.github.io/jmapper-core/jmapper-1.6.0.xsd) hosting, 
 revised just a few names, we didn't do structural changes.
 
 ## 1.5.0 - 1 February 2016
