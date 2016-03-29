@@ -18,16 +18,29 @@ class AnnotatedClass{
     // getters and setters...                
 }                                     
 ```
-RelationalJMapper takes as input only the configured class:
+##RelationalJMapper Constructors
+
+As for JMapper there are many signatures of the RelationalJMapper constructor, so as to allow the definition of only the necessary values.
+#### Annotation configuration
 ```java
 new RelationalJMapper<>(AnnotatedClass.class);
 ```
-and the path of xml configuration file if it's defined:
+#### XML configuration
+If you wrote the xml configuration file, you have to pass the path to the constructor, as below:
 ```java
 new RelationalJMapper<>(AnnotatedClass.class,"xml/jmapper.xml");
 ```
-> since 1.4.0 version is possibile pass as input the XML configuration in String format.<br>
-For more information go to the [wiki](https://github.com/jmapper-framework/jmapper-core/wiki/Costructors#xml-configuration-as-string) page.
+If for a field or class there isn't a configuration, RelationalJMapper will search among the annotations if they exist.
+
+<b>Remember</b> <i>the xml file must be accessible from your classpath at runtime. If you want define an external path, you need to add this prefix:</i> `file:` <i>for example:</i><br><b>Windows</b> `"file:/C:/path/jmapper.xml"`<br><b>Unix</b> `"file:/Users/path/jmapper.xml"`
+
+#### XML configuration as String
+```java
+String xml = "<jmapper/>";
+
+new RelationalJMapper<>(AnnotatedClass.class, xml);
+```
+> API configuration will be released with 1.6.1
 
 ## Many to One
 Using the manyToOne method will indicate to the framework that the configured class is the destination class, while target classes become the sources.
@@ -39,7 +52,7 @@ Class1 class1 = new Class1("field1Class1","field2Class1","field3Class1");
 Class2 class2 = new Class2("field1Class2","field2Class2","field3Class2");
 Class3 class3 = new Class3("field1Class3","field2Class3","field3Class3");
 
-RelationalJMapper<AnnotatedClass> rm = new RelationalJMapper<AnnotatedClass>(AnnotatedClass.class);
+RelationalJMapper<AnnotatedClass> rm = new RelationalJMapper<>(AnnotatedClass.class);
 
 manyToOne = rm.manyToOne(class1);
 manyToOne = rm.manyToOne(class2);
