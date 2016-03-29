@@ -1,3 +1,6 @@
+#under construction
+> this page is in update phase, excuse us for the inconvenience
+
 Explicit conversion allows you to define your own control logic and / or processing data belonging to the source fields and assign them to the destination fields.<br>
 You can define conversions through the use of methods and you can do it in java, using the `@JMapConversion` annotation, in XML using the `<conversion>` node and in API through the `Conversion` class.<br>
 These give the same possibility and use the same parameters but in different format.
@@ -40,6 +43,15 @@ The conversion instead is defined for the relation:<br>
 <ul><li>Source.id <code>-></code> Destination.other</li></ul>
 
 So in this case the conversion will never be applied, the same happens also for the configuration in XML and API format.
+
+## Conversion Parameters
+After a short overview on conversion methods, we will see what are the parameters common to all types of configuration.<br>We discuss the parameters at a logical level, for use in detail see the section.<br>
+The following is a summary table:
+<table><thead><th>Field</th><th>Description</th><th>default value</th></thead><tbody>
+<tr><td><code>String</code> from</td><td>names of the source fields</td><td>ALL          </td></tr>
+<tr><td><code>String</code> to</td><td>names of the destination fields</td><td>ALL          </td></tr>
+<tr><td><code>Type</code> type</td><td>conversion type</td><td>STATIC       </td></tr>
+<tr><td><code>Boolean</code> avoidSet</td><td>avoid set method usage</td><td>false        </td></tr></tbody></table>
 
 
 The conversion method may have **one or two parameters**, depends on the logic that must be applied. A single input parameter indicates the source field, two parameters indicate the destination field and source field, this case comes in handy when you want to act on a destination field already defined.
