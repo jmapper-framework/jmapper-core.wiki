@@ -2,9 +2,10 @@ Explicit conversion allows you to define your own control logic and / or process
 You can define conversions through the use of methods and you can do it in java, using the `@JMapConversion` annotation, in XML using the `<conversion>` node and in API through the `Conversion` class.<br>
 These give the same possibility and use the same parameters but in different format.
 <br><br>
-<b>IMPORTANT!</b> <i>The XML and API conversions has greater visibility of the equivalent annotated. For a specific relation is found first in the XML/API conversion method, if not found, will be done a search of the annotated conversion method if exist.</i>
-<br><br>
-<b>IMPORTANT!</b> <i>The conversion, once satisfied the relationship, replaces the basis mapping of the framework</i>
+<b>IMPORTANT!</b>
+* The XML and API conversions has greater visibility of the equivalent annotated. For a specific relation is found first in the XML/API conversion method, if not found, will be done a search of the annotated conversion method if exist.
+* The conversion, once satisfied the relationship, replaces the basis mapping of the framework.
+* If there are more conversion methods satisfying the relationship, the first found will be considered.
 
 **The position of the conversion is independent from the configuration location**<br>
 the conversions can be written in the Destination or Source, regardless the configuration location.<br>
