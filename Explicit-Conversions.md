@@ -47,12 +47,16 @@ So in this case the conversion will never be applied, the same happens also for 
 ## Conversion Parameters
 After a short overview, we will see what are the parameters common to all types of configuration.<br>We discuss the parameters at a logical level, for use in detail see the section.<br>
 The following is a summary table:
-<table><thead><th>Field</th><th>Description</th><th>default value</th></thead><tbody>
-<tr><td><code>String</code> from</td><td>names of the source fields</td><td>ALL          </td></tr>
-<tr><td><code>String</code> to</td><td>names of the destination fields</td><td>ALL          </td></tr>
-<tr><td><code>Type</code> type</td><td>conversion type</td><td>STATIC       </td></tr>
-<tr><td><code>Boolean</code> avoidSet</td><td>avoid set method usage</td><td>false        </td></tr></tbody></table>
 
+|Parameter       |Description               |Default Value  |
+|:---------------|:-------------------------|:--------------|
+|from _(optional)_ |names of the source fields|ALL|
+|to _(optional)_|names of the destination fields|ALL|
+|type _(optional)_|conversion type|STATIC|
+|avoidSet _(optional)_|avoid set method usage|false|
+The parameters from and to indicate which fields will be part of the conversion.<br>
+The **from** indicates the source, the **to** indicates the recipients, the default value for each is `ALL` which mean that the conversion will be applied to all related fields.<br>
+The **Type** allows you to define the conversion modes and has only two values: `STATIC` and `DYNAMIC`, it will be explained later.<br>**avoidSet** avoids the call to the set method for the destination instance if it's set to `true`.<br>
 
 The conversion method may have **one or two parameters**, depends on the logic that must be applied. A single input parameter indicates the source field, two parameters indicate the destination field and source field, this case comes in handy when you want to act on a destination field already defined.
 
@@ -89,9 +93,9 @@ JMapConversion has three parameters: from, to and type.<br>
 <tr><td><code>Boolean</code> avoidSet (since <b>1.3.1</b>)</td><td>avoid set method usage</td><td>false        </td></tr></tbody></table>
 
 The parameters from and to indicate which fields will be part of the conversion.<br>
-The <b>from</b> indicates the source, the <b>to</b> indicates the recipient, the default value for each is ALL.<br>
+The **from** indicates the source, the **to** indicates the recipient, the default value for each is ALL.<br>
 ALL indicates that the conversion is to be applied to all related fields.<br>
-The <b>Type</b> is an enumeration of @JMapConversion that allows you to define the conversion modes and has only two values: STATIC and DYNAMIC, the default value of type is STATIC. <b>avoidSet</b> parameter set to true avoids the call to the set method.<br>
+The **Type** is an enumeration of @JMapConversion that allows you to define the conversion modes and has only two values: STATIC and DYNAMIC, the default value of type is STATIC. **avoidSet** parameter set to true avoids the call to the set method.<br>
 Conversion modes are detailed in the following paragraphs.<br>
 <br>
 <h2>XML's general instruction</h2>
