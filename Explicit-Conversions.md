@@ -1,8 +1,10 @@
 Explicit conversion allows you to define your own control logic and / or processing data belonging to the source fields and assign them to the destination fields.<br>
 You can define conversions through the use of methods and you can do it in java, using the `@JMapConversion` annotation, in XML using the `<conversion>` node and in API through the `Conversion` class.<br>
 These give the same possibility and use the same parameters but in different format.
-<br>
+<br><br>
 <b>IMPORTANT!</b> <i>The XML and API conversions has greater visibility of the equivalent annotated. For a specific relation is found first in the XML/API conversion method, if not found, will be done a search of the annotated conversion method if exist.</i>
+<br><br>
+<b>IMPORTANT!</b> <i>The conversion, once satisfied the relationship, replaces the basis mapping of the framework</i>
 
 **The position of the conversion is independent from the configuration location**<br>
 the conversions can be written in the Destination or Source, regardless the configuration location.<br>
@@ -58,8 +60,6 @@ XML example:
   </class>
 </jmapper>
 ```
-<b>IMPORTANT!</b> <i>The conversion, once satisfied the relationship, replaces the basis mapping of the framework</i>
-
 The generated code is surrounded by a Try-Catch inserted with the aim of managing all the errors generated at runtime, such as NullPointerException.<br>
 <br>
 The conversions can be of two types: <b>static</b> and <b>dynamic</b>.<br>
