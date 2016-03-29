@@ -1,45 +1,14 @@
 Explicit conversion allows you to define your own control logic and / or processing data belonging to the source fields and assign them to the destination fields.<br>
-You can define conversions through the use of methods and you can do it in java, using the annotation <b>@JMapConversion</b> and in xml format using the node <b><</b><b>conversion</b><b>></b>.<br>
+You can define conversions through the use of methods and you can do it in java, using the `@JMapConversion` annotation, in XML using the `<conversion>` node and in API through the `Conversion` class.<br>
+These give the same possibility and use the same parameters but in different format.
 <br>
-<b>IMPORTANT!</b> <i>the XML conversion has greater visibility of the equivalent in java and if no xml conversion was found, will be done a search by annotated conversion</i>
+<b>IMPORTANT!</b> <i>The XML and API conversions has greater visibility of the equivalent annotated. For a specific relation is found first in the XML/API conversion method, if not found, will be done a search of the annotated conversion method if exist.</i>
 
-Conversions can be written in the Destination or Source, regardless the configuration's location, follows an example of conversion in annotation:
-```java
-class Destination{                      class Source{
-    @JMap
-    private String id;                      private String id;
-    @JMap("sourceField")
-    private String destinationField;        private String sourceField;
-    private String other;                   private String other;
-
-                                            @JMapConversion
-                                            public String conversion(String str){
-                                                return str;
-                                            }
-
-   // getters and setters...                // getters and setters...
-}                                       }
-```
-And an example in XML:
-```xml
-<jmapper>
-  <class name="com.application.Destination">
-    <attribute name="id">
-      <value name="id"/>
-    </attribute>
-    <attribute name="destinationField">
-      <value name="sourceField"/>
-    </attribute>
-  </class>
-  <class name="com.application.Source">
-    <conversion name="conversion">
-		return ${source};
-    </conversion>
-  </class>
-</jmapper>
-```
-You can also do a combination of the two previous examples: configuration with annotations and conversions in xml format or vice versa.<br><br>
-The conversion between the two fields is applied only when there is a relationship between them, expressed with annotations or XML, follows an example of <b>not applied</b> conversion:
+**The position of the conversion is independent from the configuration location**<br>
+the conversions can be written in the Destination or Source, regardless the configuration location.<br>
+**different combinations of configuration**<br>
+You can also do a combination with all configuration format: configuration with annotations and conversions in xml or vice versa.<br><br>
+The conversion between two fields is applied only when there is a relationship between them, follows an example of **not applied** conversion:
 
 ```java
 class Destination{                  class Source{
@@ -67,10 +36,10 @@ relations expressed:
 The conversion instead is defined for the relation:<br>
 <ul><li>Source.id <code>-></code> Destination.other</li></ul>
 
-So in this case the conversion will never be applied, the same happens also for the configuration in XML format.
+So in this case the conversion will never be applied, the same happens also for the configuration in XML and API format.
 
 
-The conversion method may have <b>one or two parameters</b>, depends on the logic that must be applied. A single input parameter indicates the source field, two parameters indicate the destination field and source field, this case comes in handy when you want to act on a destination field already defined.
+The conversion method may have **one or two parameters**, depends on the logic that must be applied. A single input parameter indicates the source field, two parameters indicate the destination field and source field, this case comes in handy when you want to act on a destination field already defined.
 
 java example:
 ```java
