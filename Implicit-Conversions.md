@@ -32,7 +32,7 @@ JMapper converts the arrays, collections and maps including their objects, for e
 </li><li>conversion of mapped arrays<br>
 <code>TargetObj[] &lt;--&gt; ConfigObj[]</code></blockquote></li></ul>
 
-<ul><li>conversion between arrays and collections (since 1.1.1 version):<br>
+<ul><li>conversion between arrays and collections:<br>
 <ul><li>structural<br>
 <code>String[] &lt;--&gt; List&lt;String&gt;</code>
 </li><li>with different primitive/wrapper types<br>
