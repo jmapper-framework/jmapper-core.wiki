@@ -45,29 +45,39 @@ The conversion instead is defined for the relation:<br>
 So in this case the conversion will never be applied, the same happens also for the configuration in XML and API format.
 
 ## Conversion Parameters
-After a short overview, we will see what are the parameters common to all types of configuration.<br>We discuss the parameters at a logical level, for use in detail see the section.<br>
+After a short overview, we will see what are the configuration parameters common to all types of mapping.<br>We discuss them at a logical level, for use in detail see the relative section.<br>
 The following is a summary table:
 
-|Parameter       |Description               |Default Value  |
+|Configuration parameter|Description               |Default Value  |
 |:---------------|:-------------------------|:--------------|
+|name _(required)_ |name of the method|Undefined|
 |from _(optional)_ |names of the source fields|ALL|
 |to _(optional)_|names of the destination fields|ALL|
 |type _(optional)_|conversion type|STATIC|
 |avoidSet _(optional)_|avoid set method usage|false|
+The name is essential to distinguish the conversion methods between their.<br>
 The parameters from and to indicate which fields will be part of the conversion.<br>
 The **from** indicates the source, the **to** indicates the recipients, the default value for each is `ALL` which mean that the conversion will be applied to all related fields.<br>
 The **Type** allows you to define the conversion modes and has only two values: `STATIC` and `DYNAMIC`, it will be explained later.<br>**avoidSet** avoids the call to the set method for the destination instance if it's set to `true`.<br>
-
-The conversion method may have **one or two parameters**, depends on the logic that must be applied. A single input parameter indicates the source field, two parameters indicate the destination field and source field, this case comes in handy when you want to act on a destination field already defined.
-
-java example:
+These are the configuration parameters that can be used in all types of mapping, below we will see how to do for each type.
+#### Annotation
+#### XML
+#### API
+## Conversion Signatures
+The conversion methods may have **one** or **two** input parameters, depends on the logic that must be applied. 
+#### Annotation
+A single input parameter indicates the source field, two parameters indicate the destination field and source field, this case comes in handy when you want to act on a destination field already defined.
+<br>Example:
 ```java
 @JMapConversion(from={"sourceField"}, to={"destinationField"})
 public String conversion(String destinationField, String sourceField){
    return destinationField +" "+sourceField+" converted";
 }
 ```
-XML example:
+#### XML
+> placeholder definition here
+
+Example:
 ```xml
 <jmapper>
   <class name="com.application.Source">
@@ -77,6 +87,8 @@ XML example:
   </class>
 </jmapper>
 ```
+#### API
+
 The generated code is surrounded by a Try-Catch inserted with the aim of managing all the errors generated at runtime, such as NullPointerException.<br>
 <br>
 The conversions can be of two types: <b>static</b> and <b>dynamic</b>.<br>
