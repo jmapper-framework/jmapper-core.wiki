@@ -45,7 +45,7 @@ The conversion instead is defined for the relation:<br>
 So in this case the conversion will never be applied, the same happens also for the configuration in XML and API format.
 
 ## Conversion Parameters
-After a short overview on conversion methods, we will see what are the parameters common to all types of configuration.<br>We discuss the parameters at a logical level, for use in detail see the section.<br>
+After a short overview, we will see what are the parameters common to all types of configuration.<br>We discuss the parameters at a logical level, for use in detail see the section.<br>
 The following is a summary table:
 <table><thead><th>Field</th><th>Description</th><th>default value</th></thead><tbody>
 <tr><td><code>String</code> from</td><td>names of the source fields</td><td>ALL          </td></tr>
