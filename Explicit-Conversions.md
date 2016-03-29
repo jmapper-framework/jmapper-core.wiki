@@ -61,7 +61,16 @@ The **from** indicates the source, the **to** indicates the recipients, the defa
 The **Type** allows you to define the conversion modes and has only two values: `STATIC` and `DYNAMIC`, it will be explained later.<br>**avoidSet** avoids the call to the set method for the destination instance if it's set to `true`.<br>
 These are the configuration parameters that can be used in all types of mapping, below we will see how to do for each type.
 #### Annotation
+This is an example of configuration in annotation style:
+```java
+@JMapConversion (from = {"srcField1","srcField2"}, to={"destinationField"}, avoidSet=false, type=Type.STATIC)
+```
+The name is not required because is used the conversion method name.
 #### XML
+An example in xml format:
+```xml
+<conversion name="conversion" from="srcField1,srcField2" to="destinationField" avoidSet="false" type="STATIC">
+```
 #### API
 ## Conversion Signatures
 The conversion methods may have **one** or **two** input parameters, depends on the logic that must be applied. 
