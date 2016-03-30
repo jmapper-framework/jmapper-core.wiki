@@ -106,7 +106,7 @@ In case there are any static methods with the same name, will be considered only
 For dynamic conversion we means a method whose body is adapted to every relationship.<br>
 The conversion method defined is always one, but at runtime will be created a number of conversions equal to the number of relations.<br>
 **The dynamic conversion allows to pool the basic logic varying only some values.**<br>The placeholders that can be used in all configuration types are:<br>
-<br>
+
 |Placeholder|Description|
 |:----------|:----------|
 |${source}  |source reference|
