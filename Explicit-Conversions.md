@@ -83,26 +83,26 @@ conversion("conversionName")
 ```
 ## How conversion works
 The generated code is surrounded by a _Try-Catch_ inserted with the aim of managing all the errors generated at runtime, such as `NullPointerException`.<br>
-The conversion methods may have _ONE_ or _TWO_ input parameters, depends on the logic that must be applied.<br>
-They can be of two types: _STATIC_ and _DYNAMIC_, static when is used for a specific relationship, dynamic when the method's body change according the relationship that must be satisfied.<br>
-In other words, a static method it's a method shared by all relationships, example:
->Don't worry about syntax, it will be discussed in detail in the following paragraphs.
-
+The conversion methods can be of two types: _STATIC_ and _DYNAMIC_, static when is used for a specific relationship, dynamic when the method's body change according the relationship that must be satisfied.<br>
+####Static conversion
+A conversion is called static when its body does not change with the defined relations.<br>
+Suppose we have two classes: Destination and Source, both with 3 fields of type String: d1, d2 and d3 for Destination and s1, s2, and s3 for Source and that you have configured s1 with d1, d2 with s2 and d3 with s3.<br>
+We want to define a conversion to be applied to all relationships, then the method will be defined (eg in annotation):
 ```java
-@JMapConversion (from = {"s1","s2"}, to={"d1","d2"})
+@JMapConversion(from={"s1","s2","s3"}, to={"d1","d2","d3"})
 public String conversion(String source){
-   String destination = s + "edited";
-   return destination;
+   return source + " converted";
 }
 ```
-The generated code will look like this:
+Assuming that this method is defined in the Destination, the mapping generated at runtime will be as follows:
 ```java
-destination.setD1(conversion(source.getS1()));
-destination.setD2(conversion(source.getS2()));
+destination.setD1(destination.conversion(source.getS1()));
+destination.setD2(destination.conversion(source.getS2()));
+destination.setD3(destination.conversion(source.getS3()));
 ```
-This conversion method is called for each relationship.<br>
+This conversion is the most common and also the most useful, allows to pool a manipulation that can affect more data.<br>
+In case there are any static methods with the same name, will be considered only the first one that meets the requirements.<br>
 
----
 
 A dynamic method permits to define a code that adapts to any relationship, example:
 ```java
@@ -187,26 +187,7 @@ the <b>Type</b> is an attribute that allows you to define the conversion modes, 
 Conversion modes are detailed in the following paragraphs. <b>avoidSet</b> attribute set to true avoids the call to the set method.<br>
 <br>
 
-<h2>Static conversion</h2>
 
-A conversion is called static when its body does not change with the defined relations.<br>
-Suppose we have two classes: Destination and Source, both with 3 fields of type String: d1, d2 and d3 for Destination and s1, s2, and s3 for Source and that you have configured s1 with d1, d2 with s2 and d3 with s3.<br>
-We want to define a conversion to be applied to all relationships, then the method will be defined (eg in annotation):
-```java
-// you can obtain the same result writing @JMapConversion without parameters
-@JMapConversion(from={"s1,s2,s3"}, to={"d1,d2,d3"}, type=Type.STATIC)
-public String conversion(String source){
-   return source + " converted";
-}
-```
-Assuming that the method is defined in the Destination, the mapping generated at runtime will be as follows:
-```java
-destination.setD1(destination.conversion(source.getS1()));
-destination.setD2(destination.conversion(source.getS2()));
-destination.setD3(destination.conversion(source.getS3()));
-```
-This conversion is the most common and also the most useful, allows to pool a manipulation that can affect more data.<br>
-In case there are any static methods with the same name, will be considered only the first one that meets the requirements.<br>
 <h3>In annotation</h3>
 
 Consists in the definition of the conversion method using the following conventions:<br>
@@ -275,7 +256,6 @@ Mapping generated:
 destination.setAString(conversion(destination.getAString(),source.getAnInteger()));
 ```
 <h2>Dynamic conversion</h2>
-
 For dynamic conversion we means a method whose body is adapted to every relationship.<br>
 The conversion method defined, both in java that in xml, is always one, but at runtime will be created a number of conversions equal to the number of relations.<br>
 **The dynamic conversion allows to pool the basic logic varying only some values.**<br>The placeholders that can be used both in java that in xml are as follows:<br>
