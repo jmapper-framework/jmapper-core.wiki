@@ -84,8 +84,10 @@ conversion("conversionName")
 ## How conversion works
 The generated code is surrounded by a _Try-Catch_ inserted with the aim of managing all the errors generated at runtime, such as `NullPointerException`.<br>
 The conversion methods can be of two types: _STATIC_ and _DYNAMIC_, static when is used for a specific relationship, dynamic when the method's body change according the relationship that must be satisfied.<br>
+
 ####Static conversion
 A conversion is called static when its body does not change with the defined relations.<br>
+
 Suppose we have two classes: Destination and Source, both with 3 fields of type String: d1, d2 and d3 for Destination and s1, s2, and s3 for Source and that you have configured s1 with d1, d2 with s2 and d3 with s3.<br>
 We want to define a conversion to be applied to all relationships, then the method will be defined (e.g. in annotation):
 ```java
@@ -94,6 +96,17 @@ public String conversion(String source){
    return source + " converted";
 }
 ```
+There are some important requirements to respect in the implementation of the method:
+* the input field to the method must be the same type of the source fields
+* in case of definition of two input, the first from the left must be the same type of destination, the second the same type of source:
+```java
+@JMapConversion(from={"s1","s2","s3"}, to={"d1","d2","d3"})
+public String conversion(String destination, String source){
+   return destination + source + " converted";
+}
+```
+* the output field to the method must be the same type of destination fields
+
 Assuming that this method is defined in the Destination, the mapping generated at runtime will be as follows:
 ```java
 destination.setD1(destination.conversion(source.getS1()));
@@ -102,6 +115,7 @@ destination.setD3(destination.conversion(source.getS3()));
 ```
 This conversion is the most common and also the most useful, allows to pool a manipulation that can affect more data.<br>
 In case there are any static methods with the same name, will be considered only the first one that meets the requirements.<br>
+
 ##Dynamic conversion
 For dynamic conversion we means a method whose body is adapted to every relationship.<br>
 The conversion method defined is always one, but at runtime will be created a number of conversions equal to the number of relations.<br>
@@ -147,7 +161,11 @@ destination.setD1(fromS1toD1());
 destination.setD2(fromS2toD2());
 destination.setD3(fromS3toD3());
 ```
-As you can see, the methods do not take input data because destination and source are referenced with the placeholder `${source}` and `${destination}`.<br><br>
+As you can see, the methods do not take input data because destination and source aren't referenced with the placeholder `${source}` and `${destination}`.<br><br>
+
+> add an example with source and destination referenced 
+
+
 After this introduction we are going to see in detail how it works for every type of configuration and how to set one or more parameters for each of them.
 #### Annotation
 A single input parameter indicates the source field, two parameters indicate the destination field and source field, this case comes in handy when you want to act on a destination field already defined.
@@ -173,49 +191,9 @@ Example:
 ```
 #### API
 
-
-<h2>Annotation's general instruction</h2>
-
-The annotation that allows us to perform explicit conversion is the <b>@JMapConversion</b>.<br>
-JMapConversion has three parameters: from, to and type.<br>
-<table><thead><th>Field</th><th>Description</th><th>default value</th></thead><tbody>
-<tr><td><code>String</code> from</td><td>names of the source fields</td><td>ALL          </td></tr>
-<tr><td><code>String</code> to</td><td>names of the destination fields</td><td>ALL          </td></tr>
-<tr><td><code>Type</code> type</td><td>conversion type</td><td>STATIC       </td></tr>
-<tr><td><code>Boolean</code> avoidSet (since <b>1.3.1</b>)</td><td>avoid set method usage</td><td>false        </td></tr></tbody></table>
-
-The parameters from and to indicate which fields will be part of the conversion.<br>
-The **from** indicates the source, the **to** indicates the recipient, the default value for each is ALL.<br>
-ALL indicates that the conversion is to be applied to all related fields.<br>
-The **Type** is an enumeration of @JMapConversion that allows you to define the conversion modes and has only two values: STATIC and DYNAMIC, the default value of type is STATIC. **avoidSet** parameter set to true avoids the call to the set method.<br>
-Conversion modes are detailed in the following paragraphs.<br>
-<br>
-<h2>XML's general instruction</h2>
-
-In the xml definition the conversion is defined using the <b><</b><b>conversion</b><b>></b> node, whose attributes are: name, from, to and type.<br>
-<table><thead><th>Attribute</th><th>Description</th><th>default value</th></thead><tbody>
-<tr><td>name     </td><td>method name</td><td>undefined    </td></tr>
-<tr><td>from     </td><td>names of the source fields<br>(separated by commas:<code>field,field2</code>)</td><td>ALL          </td></tr>
-<tr><td>to       </td><td>names of the destination fields<br>(separated by commas:<code>field,field2</code>)</td><td>ALL          </td></tr>
-<tr><td>type     </td><td>conversion type</td><td>STATIC       </td></tr>
-<tr><td>avoidSet (since <b>1.3.1</b>)</td><td>avoid set method usage</td><td>false        </td></tr></tbody></table>
-
-The <b>name</b> attribute permits to define a name to the current conversion method, this attribute is <b>mandatory</b>.<br>
-<br>
-<b>IMPORTANT!</b> <i>make sure the name is unique for proper operation.</i>
-
-The parameters from and to indicate which fields will be part of the conversion, the <b>from</b> indicates the source, the <b>to</b> indicates the recipient, the default value for each is ALL, ALL indicates that the conversion is to be applied to all related fields.<br>
-the <b>Type</b> is an attribute that allows you to define the conversion modes, and has only two values: STATIC and DYNAMIC, the default value of type is STATIC.<br>
-Conversion modes are detailed in the following paragraphs. <b>avoidSet</b> attribute set to true avoids the call to the set method.<br>
-<br>
-
-
 <h3>In annotation</h3>
 
 Consists in the definition of the conversion method using the following conventions:<br>
-<ul><li>the input field to the method must be the same type of the source fields<br>
-</li><li>the output field to the method must be the same type of destination fields</li></ul>
-
 Example:
 ```java
 @JMapConversion(from={"anInteger"}, to={"aString"}, type=Type.STATIC)
