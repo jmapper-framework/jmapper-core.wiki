@@ -82,8 +82,8 @@ conversion("conversionName")
    .type(Type.STATIC)
 ```
 ## How conversion works
-The generated code is surrounded by a Try-Catch inserted with the aim of managing all the errors generated at runtime, such as NullPointerException.<br>
-The conversion methods may have **one** or **two** input parameters, depends on the logic that must be applied.<br>
+The generated code is surrounded by a _Try-Catch_ inserted with the aim of managing all the errors generated at runtime, such as `NullPointerException`.<br>
+The conversion methods may have _ONE_ or _TWO_ input parameters, depends on the logic that must be applied.<br>
 They can be of two types: _STATIC_ and _DYNAMIC_, static when is used for a specific relationship, dynamic when the method's body change according the relationship that must be satisfied.<br>
 #### Annotation
 A single input parameter indicates the source field, two parameters indicate the destination field and source field, this case comes in handy when you want to act on a destination field already defined.
