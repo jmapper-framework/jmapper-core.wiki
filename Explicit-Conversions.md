@@ -85,6 +85,48 @@ conversion("conversionName")
 The generated code is surrounded by a _Try-Catch_ inserted with the aim of managing all the errors generated at runtime, such as `NullPointerException`.<br>
 The conversion methods may have _ONE_ or _TWO_ input parameters, depends on the logic that must be applied.<br>
 They can be of two types: _STATIC_ and _DYNAMIC_, static when is used for a specific relationship, dynamic when the method's body change according the relationship that must be satisfied.<br>
+In other words, a static method it's a method shared by all relationships, example:
+>Don't worry about syntax, it will be discussed in detail in the following paragraphs.
+
+```java
+@JMapConversion (from = {"s1","s2"}, to={"d1","d2"})
+public String conversion(String source){
+   String destination = s + "edited";
+   return destination;
+}
+```
+The generated code will look like this:
+```java
+destination.setD1(conversion(source.getS1()));
+destination.setD2(conversion(source.getS2()));
+```
+This conversion method is called for each relationship.<br>
+
+---
+
+A dynamic method permits to define a code that adapts to any relationship, example:
+```java
+@JMapConversion(from={"s1","s2"}, to={"d1","d2"}, type=Type.DYNAMIC)
+public static String conversion(){
+   return "return \"${destination.name} ${source.name}\";";
+}
+```
+The generated code will look like this:
+```java
+destination.setD1(fromS1toD1());
+destination.setD2(fromS2toD2());
+```
+At runtime is created a method for each relationship, methods created:
+```java
+public String fromS1ToD1(){
+   return "d1 s1";
+}
+
+public String fromS2toD2(){
+   return "d2 s2";
+}
+```
+After this introduction we are going to see in detail how it works for every type of configuration and how to set one or more parameters.
 #### Annotation
 A single input parameter indicates the source field, two parameters indicate the destination field and source field, this case comes in handy when you want to act on a destination field already defined.
 <br>Example:
