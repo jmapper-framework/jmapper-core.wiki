@@ -9,6 +9,7 @@ These give the same possibility and use the same parameters but in different for
 * The XML and API conversions has greater visibility of the equivalent annotated. For a specific relation is found first in the XML/API conversion method, if not found, will be done a search of the annotated conversion method if exist.
 * The conversion, once satisfied the relationship, replaces the basis mapping of the framework.
 * If there are more conversion methods satisfying the relationship, the first found will be considered.
+* The code must be written according the [javassist specifications](http://jboss-javassist.github.io/javassist/tutorial/tutorial2.html#limit) (if you are using the default bytecode generator).
 
 **The position of the conversion is independent from the configuration location**<br>
 the conversions can be written in the Destination or Source, regardless the configuration location.<br>
@@ -80,8 +81,10 @@ conversion("conversionName")
    .avoidSet(false)
    .type(Type.STATIC)
 ```
-## Conversion Signatures
-The conversion methods may have **one** or **two** input parameters, depends on the logic that must be applied. 
+## How conversion works
+The generated code is surrounded by a Try-Catch inserted with the aim of managing all the errors generated at runtime, such as NullPointerException.<br>
+The conversion methods may have **one** or **two** input parameters, depends on the logic that must be applied.<br>
+They can be of two types: _STATIC_ and _DYNAMIC_, static when is used for a specific relationship, dynamic when the method's body change according the relationship that must be satisfied.<br>
 #### Annotation
 A single input parameter indicates the source field, two parameters indicate the destination field and source field, this case comes in handy when you want to act on a destination field already defined.
 <br>Example:
@@ -106,11 +109,7 @@ Example:
 ```
 #### API
 
-The generated code is surrounded by a Try-Catch inserted with the aim of managing all the errors generated at runtime, such as NullPointerException.<br>
-<br>
-The conversions can be of two types: <b>static</b> and <b>dynamic</b>.<br>
-the method is static when is used for a specific relationship, is dynamic when the method's body change according the relationship that must be satisfied.<br>
-<br>
+
 <h2>Annotation's general instruction</h2>
 
 The annotation that allows us to perform explicit conversion is the <b>@JMapConversion</b>.<br>
@@ -145,7 +144,6 @@ The parameters from and to indicate which fields will be part of the conversion,
 the <b>Type</b> is an attribute that allows you to define the conversion modes, and has only two values: STATIC and DYNAMIC, the default value of type is STATIC.<br>
 Conversion modes are detailed in the following paragraphs. <b>avoidSet</b> attribute set to true avoids the call to the set method.<br>
 <br>
-<b>IMPORTANT!</b> <i>The code must be written according the [javassist specifications](http://jboss-javassist.github.io/javassist/tutorial/tutorial2.html#limit) (if you are using the default bytecode generator).</i>
 
 <h2>Static conversion</h2>
 
