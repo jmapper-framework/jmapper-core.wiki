@@ -87,7 +87,7 @@ The conversion methods can be of two types: _STATIC_ and _DYNAMIC_, static when 
 ####Static conversion
 A conversion is called static when its body does not change with the defined relations.<br>
 Suppose we have two classes: Destination and Source, both with 3 fields of type String: d1, d2 and d3 for Destination and s1, s2, and s3 for Source and that you have configured s1 with d1, d2 with s2 and d3 with s3.<br>
-We want to define a conversion to be applied to all relationships, then the method will be defined (eg in annotation):
+We want to define a conversion to be applied to all relationships, then the method will be defined (e.g. in annotation):
 ```java
 @JMapConversion(from={"s1","s2","s3"}, to={"d1","d2","d3"})
 public String conversion(String source){
@@ -102,31 +102,53 @@ destination.setD3(destination.conversion(source.getS3()));
 ```
 This conversion is the most common and also the most useful, allows to pool a manipulation that can affect more data.<br>
 In case there are any static methods with the same name, will be considered only the first one that meets the requirements.<br>
+##Dynamic conversion
+For dynamic conversion we means a method whose body is adapted to every relationship.<br>
+The conversion method defined is always one, but at runtime will be created a number of conversions equal to the number of relations.<br>
+**The dynamic conversion allows to pool the basic logic varying only some values.**<br>The placeholders that can be used in all configuration types are:<br>
+<br>
+|Placeholder|Description|
+|:----------|:----------|
+|${source}  |source reference|
+|${destination}|destination reference|
+|${source.type}|source type|
+|${destination.type}|destination type|
+|${source.name}|source name|
+|${destination.name}|destination name|
+|${destination.get}|destination get method name|
+|${destination.set}|destination set method name|
+|${source.get}     |source get method name|
+|${source.set}     |source set method name|
 
-
-A dynamic method permits to define a code that adapts to any relationship, example:
+Example (in annotation):
 ```java
-@JMapConversion(from={"s1","s2"}, to={"d1","d2"}, type=Type.DYNAMIC)
+@JMapConversion(from={"s1,s2,s3"}, to={"d1,d2,d3"}, type=Type.DYNAMIC)
 public static String conversion(){
    return "return \"${destination.name} ${source.name}\";";
 }
 ```
-The generated code will look like this:
-```java
-destination.setD1(fromS1toD1());
-destination.setD2(fromS2toD2());
-```
-At runtime is created a method for each relationship, methods created:
+Method created at runtime:
 ```java
 public String fromS1ToD1(){
    return "d1 s1";
 }
 
-public String fromS2toD2(){
+public String fromS2ToD2(){
    return "d2 s2";
 }
+
+public String fromS3ToD3(){
+   return "d3 s3";
+}
 ```
-After this introduction we are going to see in detail how it works for every type of configuration and how to set one or more parameters.
+Generated mapping:
+```java
+destination.setD1(fromS1toD1());
+destination.setD2(fromS2toD2());
+destination.setD3(fromS3toD3());
+```
+As you can see, the methods do not take input data because destination and source are referenced with the placeholder `${source}` and `${destination}`.<br><br>
+After this introduction we are going to see in detail how it works for every type of configuration and how to set one or more parameters for each of them.
 #### Annotation
 A single input parameter indicates the source field, two parameters indicate the destination field and source field, this case comes in handy when you want to act on a destination field already defined.
 <br>Example:
@@ -255,54 +277,7 @@ Mapping generated:
 ```java
 destination.setAString(conversion(destination.getAString(),source.getAnInteger()));
 ```
-<h2>Dynamic conversion</h2>
-For dynamic conversion we means a method whose body is adapted to every relationship.<br>
-The conversion method defined, both in java that in xml, is always one, but at runtime will be created a number of conversions equal to the number of relations.<br>
-**The dynamic conversion allows to pool the basic logic varying only some values.**<br>The placeholders that can be used both in java that in xml are as follows:<br>
-<br>
-<table><thead><th>Placeholder</th><th>Description</th></thead><tbody>
-<tr><td>${source}  </td><td>source reference</td></tr>
-<tr><td>${destination}</td><td>destination reference</td></tr>
-<tr><td>${source.type}</td><td>source type</td></tr>
-<tr><td>${destination.type}</td><td>destination type</td></tr>
-<tr><td>${source.name}</td><td>source name</td></tr>
-<tr><td>${destination.name}</td><td>destination name</td></tr></tbody></table>
 
-<b>These placeholders were introduced with 1.3.2 version</b>
-
-<table><tr><td>${destination.get}</td><td>destination get method name</td></tr>
-<tr><td>${destination.set}</td><td>destination set method name</td></tr>
-<tr><td>${source.get}     </td><td>source get method name     </td></tr>
-<tr><td>${source.set}     </td><td>source set method name     </td></tr></table>
-
-annotation example:
-```java
-@JMapConversion(from={"s1,s2,s3"}, to={"d1,d2,d3"}, type=Type.DYNAMIC)
-public static String conversion(){
-   return "return \"${destination.name} ${source.name}\";";
-}
-```
-Method created at runtime:
-```java
-public String FROMs1TOd1(){
-   return "d1 s1";
-}
-
-public String FROMs2TOd2(){
-   return "d2 s2";
-}
-
-public String FROMs3TOd3(){
-   return "d3 s3";
-}
-```
-As you can see, the methods do not take input data because there is no reference to variables using the placeholder `${source}` and `${destination}`.<br>
-JMapper generate the following mapping:
-```java
-destination.setD1(fromS1toD1());
-destination.setD2(fromS2toD2());
-destination.setD3(fromS3toD3());
-```
 <h3>In annotation</h3>
 
 Consists in the definition of the conversion method using the following conventions:<br>
