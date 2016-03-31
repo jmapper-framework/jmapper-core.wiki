@@ -83,7 +83,20 @@ conversion("conversionName")
 ```
 ## How conversion works
 The generated code is surrounded by a _Try-Catch_ inserted with the aim of managing all the errors generated at runtime, such as `NullPointerException`.<br>
-The conversion methods can be of two types: _STATIC_ and _DYNAMIC_, static when is used for a specific relationship, dynamic when the method's body change according the relationship that must be satisfied.<br>
+The conversion methods can be of two types: _STATIC_ and _DYNAMIC_, static when is used for a specific relationship, dynamic when the method's body change according the relationship that must be satisfied.<br><br>
+The placeholders that can be used in all configuration types are:<br>
+|Placeholder|Description|
+|:----------|:----------|
+|${source}  |source reference|
+|${destination}|destination reference|
+|${source.type}|source type|
+|${destination.type}|destination type|
+|${source.name}|source name|
+|${destination.name}|destination name|
+|${destination.get}|destination get method name|
+|${destination.set}|destination set method name|
+|${source.get}     |source get method name|
+|${source.set}     |source set method name|
 
 ####Static conversion
 A conversion is called static when its body does not change with the defined relations.<br>
@@ -157,25 +170,12 @@ destination.setAString(conversion(destination.getAString(),source.getAnInteger()
 ##Dynamic conversion
 For dynamic conversion we means a method whose body is adapted to every relationship.<br>
 The conversion method defined is always one, but at runtime will be created a number of conversions equal to the number of relations.<br>
-**The dynamic conversion allows to pool the basic logic varying only some values.**<br>The placeholders that can be used in all configuration types are:<br>
+**The dynamic conversion allows to pool the basic logic varying only some values.**<br>
 
 There are some important requirements to respect in the implementation of the method (_valid only for annotation_):<br>
 * The method must be public static
 * no input parameters
 * must return a string containing the dynamic mapping
-
-|Placeholder|Description|
-|:----------|:----------|
-|${source}  |source reference|
-|${destination}|destination reference|
-|${source.type}|source type|
-|${destination.type}|destination type|
-|${source.name}|source name|
-|${destination.name}|destination name|
-|${destination.get}|destination get method name|
-|${destination.set}|destination set method name|
-|${source.get}     |source get method name|
-|${source.set}     |source set method name|
 
 Example (in annotation):
 ```java
