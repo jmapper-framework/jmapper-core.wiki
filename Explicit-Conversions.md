@@ -214,7 +214,7 @@ destination.setD1(fromS1toD1());
 destination.setD2(fromS2toD2());
 destination.setD3(fromS3toD3());
 ```
-As you can see, the methods do not take input data because destination and source aren't referenced with the placeholder `${source}` and `${destination}`.<br><br>
+As you can see, the methods do not take input data because destination and source aren't referenced with the placeholder `${source}` and `${destination}`.<br>
 
 Below an example of the use of destination and source references:
 ```java
@@ -244,7 +244,7 @@ dest.setAString(fromAnIntegertoAString(dest.getAString(),source.getAnInteger()))
 
 #### XML
 
-The placeholders can also be used in xml, the above example is repeated in xml format:<br>
+Below is revived the latest example in XML format:
 ```xml
 <conversion name="conversion" from="anInteger" to="aString" type="DYNAMIC">
    ${destination.type} result = ${source} == 2?"${source.name}":"${destination.name}";
