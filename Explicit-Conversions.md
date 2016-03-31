@@ -85,6 +85,7 @@ conversion("conversionName")
 The generated code is surrounded by a _Try-Catch_ inserted with the aim of managing all the errors generated at runtime, such as `NullPointerException`.<br>
 The conversion methods can be of two types: _STATIC_ and _DYNAMIC_, static when is used for a specific relationship, dynamic when the method's body change according the relationship that must be satisfied.<br><br>
 The placeholders that can be used in all configuration types are:<br>
+
 |Placeholder|Description|
 |:----------|:----------|
 |${source}  |source reference|
