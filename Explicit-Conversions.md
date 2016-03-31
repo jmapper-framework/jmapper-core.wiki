@@ -236,29 +236,21 @@ Generated mapping:
 dest.setAString(fromAnIntegertoAString(dest.getAString(),source.getAnInteger()));
 ```
 
-#### API
-
-
-
-
-
-#### XML
-
-Below is revived the latest example in XML format:
+##### XML
+In XML format:
 ```xml
 <conversion name="conversion" from="anInteger" to="aString" type="DYNAMIC">
    ${destination.type} result = ${source} == 2?"${source.name}":"${destination.name}";
    return result + ${destination};
 </conversion>
 ```
-Method created at runtime:
+##### API
+API version:
 ```java
-public String FROManIntegerTOaString(String destination,Integer source){
-   String result = source == 2? "anInteger":"aString";
-   return result + destination;
-}
-```
-Mapping generated:
-```java
-dest.setAString(fromAnIntegertoAString(dest.getAString(),source.getAnInteger()));
+conversion("conversionName")
+   .from("anInteger")
+   .to("aString")
+   .type(Type.DYNAMIC)
+   .body("${destination.type} result = ${source} == 2?\"${source.name}\":\"${destination.name}\";"+
+         "return result + ${destination};");  
 ```
