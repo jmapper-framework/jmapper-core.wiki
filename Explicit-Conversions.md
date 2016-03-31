@@ -1,6 +1,3 @@
-#under construction
-> this page is in update phase, excuse us for the inconvenience
-
 Explicit conversion allows you to define your own control logic and / or processing data belonging to the source fields and assign them to the destination fields.<br>
 You can define conversions through the use of methods and you can do it in java, using the `@JMapConversion` annotation, in XML using the `<conversion>` node and in API through the `Conversion` class.<br>
 These give the same possibility and use the same parameters but in different format.
