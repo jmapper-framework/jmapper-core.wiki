@@ -3,7 +3,7 @@ You can define conversions through the use of methods and you can do it in java,
 These give the same possibility and use the same parameters but in different format.
 <br><br>
 <b>IMPORTANT!</b>
-* The XML and API conversions has greater visibility of the equivalent annotated. For a specific relation is found first in the XML/API conversion method, if not found, will be done a search of the annotated conversion method if exist.
+* The XML and API conversions have greater visibility of the equivalent annotated. For a specific relation is found first in the XML/API conversion method, if not found, will be done a search of the annotated conversion method if exist.
 * The conversion, once satisfied the relationship, replaces the basis mapping of the framework.
 * If there are more conversion methods satisfying the relationship, the first found will be considered.
 * The code must be written according the [javassist specifications](http://jboss-javassist.github.io/javassist/tutorial/tutorial2.html#limit) (if you are using the default bytecode generator).
