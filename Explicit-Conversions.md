@@ -130,7 +130,7 @@ destination.setD3(destination.conversion(source.getS3()));
 This conversion is the most common and also the most useful, allows to pool a manipulation that can affect more data.<br>
 In case there are any static methods with the same name, will be considered only the first one that meets the requirements.<br>
 
-#### XML
+##### XML
 Consists in the definition of the conversion node, whose value is the body of the method to create.<br>To refer to the source field and destination field you must use the following placeholders:<br>
 <ul><li>${source} to refer to the source field<br>
 </li><li>${destination} to refer to the destination field</li></ul>
@@ -167,7 +167,16 @@ Mapping generated:
 ```java
 destination.setAString(conversion(destination.getAString(),source.getAnInteger()));
 ```
+##### API
 
+The body definition in this case is equal to XML:
+```java
+conversion("conversionName")
+   .from("sourceField")
+   .to("destinationField")
+   .body("return ${source}.toString();");
+   
+```
 ##Dynamic conversion
 For dynamic conversion we means a method whose body is adapted to every relationship.<br>
 The conversion method defined is always one, but at runtime will be created a number of conversions equal to the number of relations.<br>
