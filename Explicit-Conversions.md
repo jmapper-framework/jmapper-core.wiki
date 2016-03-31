@@ -116,6 +116,44 @@ destination.setD3(destination.conversion(source.getS3()));
 This conversion is the most common and also the most useful, allows to pool a manipulation that can affect more data.<br>
 In case there are any static methods with the same name, will be considered only the first one that meets the requirements.<br>
 
+#### XML
+Consists in the definition of the conversion node, whose value is the body of the method to create.<br>To refer to the source field and destination field you must use the following placeholders:<br>
+<ul><li>${source} to refer to the source field<br>
+</li><li>${destination} to refer to the destination field</li></ul>
+
+Example:
+```xml
+<conversion name="conversion" from="anInteger" to="aString" type="STATIC">
+   return ${source}.toString();
+</conversion>
+```
+Method created at runtime:
+```java
+public String conversion(Integer source){
+   return source.toString();
+}
+```
+Mapping generated:
+```java
+destination.setAString(conversion(source.getAnInteger()));<br>
+```
+If you want to act even on the destination, just use the placeholder: `${destination}`.
+```xml
+<conversion name="conversion" from="sourceField" to="destinationField">
+   return ${destination}+" "+${source}+" converted";
+</conversion>
+```
+Method created at runtime:
+```java
+public String conversion(String destination, Integer source){
+   return destination +" "+ source +" converted";
+}
+```
+Mapping generated:
+```java
+destination.setAString(conversion(destination.getAString(),source.getAnInteger()));
+```
+
 ##Dynamic conversion
 For dynamic conversion we means a method whose body is adapted to every relationship.<br>
 The conversion method defined is always one, but at runtime will be created a number of conversions equal to the number of relations.<br>
@@ -168,74 +206,7 @@ destination.setD3(fromS3toD3());
 ```
 As you can see, the methods do not take input data because destination and source aren't referenced with the placeholder `${source}` and `${destination}`.<br><br>
 
-What happens if we using the destination and source reference ?
-
-> add an example with source and destination referenced 
-
-
-After this introduction we are going to see in detail how it works for every type of configuration and how to set one or more parameters for each of them.
-#### XML
-
-Example:
-```xml
-<jmapper>
-  <class name="com.application.Source">
-    <conversion name="conversion" from="sourceField" to="destinationField">
-	return ${destination}+" "+${source}+" converted";
-    </conversion>
-  </class>
-</jmapper>
-```
-#### API
-
-
-<h3>In XML</h3>
-
-Consists in the definition of the conversion node, whose value is the body of the method to create.<br>To refer to the source field and destination field you must use the following placeholders:<br>
-<ul><li>${source} to refer to the source field<br>
-</li><li>${destination} to refer to the destination field</li></ul>
-
-Example:
-```xml
-<conversion name="conversion" from="anInteger" to="aString" type="STATIC">
-   return ${source}.toString();
-</conversion>
-```
-Method created at runtime:
-```java
-public String conversion(Integer source){
-   return source.toString();
-}
-```
-Mapping generated:
-```java
-destination.setAString(conversion(source.getAnInteger()));<br>
-```
-If you want to act even on the destination, just use the placeholder: `${destination}`.
-```xml
-<conversion name="conversion" from="sourceField" to="destinationField">
-   return ${destination}+" "+${source}+" converted";
-</conversion>
-```
-Method created at runtime:
-```java
-public String conversion(String destination, Integer source){
-   return destination +" "+ source +" converted";
-}
-```
-Mapping generated:
-```java
-destination.setAString(conversion(destination.getAString(),source.getAnInteger()));
-```
-
-<h3>In annotation</h3>
-
-Consists in the definition of the conversion method using the following conventions:<br>
-<ul><li>the method must be: public static<br>
-</li><li>should not receive input parameters<br>
-</li><li>must return a string containing the dynamic mapping</li></ul>
-
-Example:
+Below an example of the use of destination and source references:
 ```java
 @JMapConversion(from={"anInteger"}, to={"aString"}, type=Type.DYNAMIC)
 Public static String conversion(){
@@ -245,16 +216,23 @@ Public static String conversion(){
 ```
 Method created at runtime:
 ```java
-public String FROManIntegerTOaString(String destination,Integer source){
+public String FROManIntegerTOaString(String destination, Integer source){
    String result = source == 2? "anInteger":"aString";
    return result + destination;
 }
 ```
-JMapper generate the following mapping:
+Generated mapping:
 ```java
 dest.setAString(fromAnIntegertoAString(dest.getAString(),source.getAnInteger()));
 ```
-<h3>In XML</h3>
+
+#### API
+
+
+
+
+
+#### XML
 
 The placeholders can also be used in xml, the above example is repeated in xml format:<br>
 ```xml
