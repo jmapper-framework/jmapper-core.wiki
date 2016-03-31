@@ -167,17 +167,7 @@ As you can see, the methods do not take input data because destination and sourc
 
 
 After this introduction we are going to see in detail how it works for every type of configuration and how to set one or more parameters for each of them.
-#### Annotation
-A single input parameter indicates the source field, two parameters indicate the destination field and source field, this case comes in handy when you want to act on a destination field already defined.
-<br>Example:
-```java
-@JMapConversion(from={"sourceField"}, to={"destinationField"})
-public String conversion(String destinationField, String sourceField){
-   return destinationField +" "+sourceField+" converted";
-}
-```
 #### XML
-> placeholder definition here
 
 Example:
 ```xml
@@ -191,32 +181,7 @@ Example:
 ```
 #### API
 
-<h3>In annotation</h3>
 
-Consists in the definition of the conversion method using the following conventions:<br>
-Example:
-```java
-@JMapConversion(from={"anInteger"}, to={"aString"}, type=Type.STATIC)
-public String conversion(Integer anInteger){
-   return anInteger.toString();
-}
-```
-Assuming that the method is defined in the Destination, JMapper generate the following mapping:
-```java
-destination.setAString(destination.conversion(source.getAnInteger()));
-```
-If you want act even on the present value of the destination field, just add an input parameter, keeping in mind that the first field on the left is the destination and the second is the source:
-```java
-@JMapConversion(from={"anInteger"}, to={"aString"}, type=Type.STATIC)
-public String conversion(String aString, Integer anInteger){
-   if(aString == null) aString = "initialized";
-   return aString + anInteger;
-}
-```
-The generated mapping will be as follows:
-```java
-destination.setAString(destination.conversion(destination.getAString(),source.getAnInteger()));
-```
 <h3>In XML</h3>
 
 Consists in the definition of the conversion node, whose value is the body of the method to create.<br>To refer to the source field and destination field you must use the following placeholders:<br>
