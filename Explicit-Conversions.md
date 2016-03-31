@@ -166,7 +166,7 @@ destination.setAString(conversion(destination.getAString(),source.getAnInteger()
 ```
 ##### API
 
-The body definition in this case is equal to XML:
+The body definition in this case is equal to XML format:
 ```java
 conversion("conversionName")
    .from("sourceField")
