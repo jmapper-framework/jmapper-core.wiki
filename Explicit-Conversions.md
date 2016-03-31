@@ -96,7 +96,7 @@ public String conversion(String source){
    return source + " converted";
 }
 ```
-There are some important requirements to respect in the implementation of the method:
+There are some important requirements to respect in the implementation of the method (_valid only for annotation_):
 * the input field to the method must be the same type of the source fields
 * in case of definition of two input, the first from the left must be the same type of destination, the second the same type of source:
 ```java
@@ -120,6 +120,11 @@ In case there are any static methods with the same name, will be considered only
 For dynamic conversion we means a method whose body is adapted to every relationship.<br>
 The conversion method defined is always one, but at runtime will be created a number of conversions equal to the number of relations.<br>
 **The dynamic conversion allows to pool the basic logic varying only some values.**<br>The placeholders that can be used in all configuration types are:<br>
+
+There are some important requirements to respect in the implementation of the method (_valid only for annotation_):<br>
+* The method must be public static
+* no input parameters
+* must return a string containing the dynamic mapping
 
 |Placeholder|Description|
 |:----------|:----------|
@@ -162,6 +167,8 @@ destination.setD2(fromS2toD2());
 destination.setD3(fromS3toD3());
 ```
 As you can see, the methods do not take input data because destination and source aren't referenced with the placeholder `${source}` and `${destination}`.<br><br>
+
+What happens if we using the destination and source reference ?
 
 > add an example with source and destination referenced 
 
