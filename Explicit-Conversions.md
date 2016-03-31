@@ -137,7 +137,7 @@ Consists in the definition of the conversion node, whose value is the body of th
 
 Example:
 ```xml
-<conversion name="conversion" from="anInteger" to="aString" type="STATIC">
+<conversion name="conversion" from="anInteger" to="aString">
    return ${source}.toString();
 </conversion>
 ```
