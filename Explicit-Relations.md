@@ -36,7 +36,7 @@ If for a field or class there isn't a configuration, RelationalJMapper will sear
 
 #### XML configuration as String
 ```java
-String xml = "<jmapper/>";
+String xml = "<jmapper> ... </jmapper>";
 
 new RelationalJMapper<>(AnnotatedClass.class, xml);
 ```
