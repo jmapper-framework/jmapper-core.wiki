@@ -20,10 +20,10 @@
  * XML
    * [Xml Schema](https://github.com/jmapper-framework/jmapper-core/wiki/XSD)
    * [Xml Handler](https://github.com/jmapper-framework/jmapper-core/wiki/Xml-Hander)
-* Annotation
+ * Annotation
    * [Overview](https://github.com/jmapper-framework/jmapper-core/wiki/Annotation-Overview)
    * [Details](https://github.com/jmapper-framework/jmapper-core/wiki/Annotation-Details)
-* API
+ * API
    * [Overview](https://github.com/jmapper-framework/jmapper-core/wiki/API-Overview)
    * [Details](https://github.com/jmapper-framework/jmapper-core/wiki/API-Details)
  * Configurations
