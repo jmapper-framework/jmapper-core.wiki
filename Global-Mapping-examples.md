@@ -19,7 +19,7 @@ class Destination {            class Source {
 ```
 ##### XML
 
-The namespace has not been added in order to improve readability, for more information see [XSD wiki page](https://github.com/jmapper-framework/jmapper-core/wiki/XSD).
+The XSD has not been added in order to improve readability, for more information see [XSD wiki page](https://github.com/jmapper-framework/jmapper-core/wiki/XSD).
 ```xml
 <jmapper>
    <class name="package.Destination">
