@@ -4,7 +4,7 @@ The global mapping permits to reduce the configuration in cases that  the fields
 
 We have two beans with some variables that have the same names.
 
-#### In Annotation
+##### Annotation
 ```java
 @JGlobalMap(excluded={"other"})
 class Destination {            class Source {
@@ -17,7 +17,9 @@ class Destination {            class Source {
     // getters and setters..       // getters and setters..
 }                              }
 ```
-#### In XML
+##### XML
+
+The namespace has not been added in order to improve readability, for more information see (XSD wiki page)[https://github.com/jmapper-framework/jmapper-core/wiki/XSD].
 ```xml
 <jmapper>
    <class name="package.Destination">
@@ -28,6 +30,19 @@ class Destination {            class Source {
       </global>
    </class>
 </jmapper>
+```
+
+##### API
+
+```java
+...
+import static com.googlecode.jmapper.api.JMapperAPI.*;
+...
+
+new JMapperAPI()
+   .add(mappedClass(Destination.class)
+      .add(global()
+             .excludedAttributes("other")));
 ```
 #### example code
 ```java
