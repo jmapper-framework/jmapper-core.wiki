@@ -19,7 +19,8 @@ class Destination {            class Source {
 ```
 ##### XML
 
-The XSD has not been added in order to improve readability, for more information see [XSD wiki page](https://github.com/jmapper-framework/jmapper-core/wiki/XSD).
+>The XSD has not been added in order to improve readability, for more information see [XSD wiki page](https://github.com/jmapper-framework/jmapper-core/wiki/XSD).
+
 ```xml
 <jmapper>
    <class name="package.Destination">
@@ -48,22 +49,21 @@ new JMapperAPI()
 ```java
 List<String> authors = new ArrayList<String>();
 authors.add("Alessandro Vurro");
-authors.add("Federico De Felici");
-Source source = new Source(authors, new GregorianCalendar(2013, 1, 16).getTime(), "1.4.0", "other");
+Source source = new Source(authors, new GregorianCalendar(2016, 3, 22).getTime(), "1.6.0", "other");
 
 JMapper<Destination, Source> mapper = new JMapper<>(Destination.class, Source.class);
 Destination destination = mapper.getDestination(source);
 ```
 output:
 ```java
-Destination [authors=[Alessandro Vurro, Federico De Felici], releaseDate=Sat Feb 16 00:00:00 CET 2013, releaseVersion=1.2.0, other=null]
+Destination [authors=[Alessandro Vurro], releaseDate=Mon Mar 22 00:00:00 CET 2016, releaseVersion=1.2.0, other=null]
 ```
 
 ## 2° Scenario
 
 We have one bean with some variables that point to a single field.
 
-#### In Annotation
+##### Annotation
 ```java
 class Destination {
 
@@ -90,7 +90,7 @@ class Source {
     // getters and setters..                                   
 }
 ```
-#### In XML
+##### XML
 ```xml
 <jmapper>
    <class name="package.Source">
@@ -99,6 +99,18 @@ class Source {
       </global>
    </class>
 </jmapper>
+```
+
+##### API
+```java
+...
+import static com.googlecode.jmapper.api.JMapperAPI.*;
+...
+
+new JMapperAPI()
+   .add(mappedClass(Source.class)
+      .add(global()
+             .value("overallCost")));
 ```
 #### example code
 ```java
