@@ -1,1 +1,12 @@
 > under construction
+
+The annotations are useful generally to write least possible, this type of configuration is base on **DRY principle**.
+
+> DRY = [Don't Repeat Yourself](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).
+
+This means that the existing code is used as much possible to avoid a repetition in the configuration.<br>
+This type of configuration is very useful in case of hierarchy of classes.<br>
+We will go to analyze this hierarchy:
+```java
+
+```
