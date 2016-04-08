@@ -1,4 +1,4 @@
-**Since the 1.5.0 version** is possible define the nested mapping following a syntax equal to JSP Expression Language and placeholders currently used to define static/dynamic conversions: ```${field.nestedField}```.<br>
+It's possible define the nested mapping following a syntax equal to JSP Expression Language and placeholders currently used to define static/dynamic conversions: ```${field.nestedField}```.<br>
 This allows to distinguish it from the normal mapping and regex usage.
 
 ### example
