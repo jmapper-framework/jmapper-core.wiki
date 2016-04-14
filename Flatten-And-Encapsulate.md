@@ -86,7 +86,7 @@ or in XML:
 </jmapper>
 ```
 This mapping suppose that:<br>
-* from Flatten to Encapsulate the set method name is the same for both<br>
-* from Encapsulate to Flatten the get method name is the same for both</blockquote>
+* from Flatten to Encapsulate the **set method name** is the same for both<br>
+* from Encapsulate to Flatten the **get method name** is the same for both</blockquote>
 
 *with these precautions you can add new fields without having to put hands to the configuration*.
