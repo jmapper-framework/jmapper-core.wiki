@@ -54,4 +54,4 @@ JMapperAPI jmapperAPI = new JMapperAPI()
              .add(attribute("ids")
                      .value(".*ids$")));
 ```
-You can see a complete example to the (Relational mapping)[https://github.com/jmapper-framework/jmapper-core/wiki/Relational-examples] wiki page
+You can see a complete example to the [Relational mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Relational-examples) wiki page.
