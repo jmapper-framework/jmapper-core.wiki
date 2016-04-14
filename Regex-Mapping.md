@@ -2,21 +2,21 @@
 
 
 ```java
-class Service1I{
+class Source1{
 
    List<String> customersIds;
 
    // getter and setter...
 }
 
-class Service2I{
+class Source2{
 
    Set<Integer> companyIds;
 
    // getter and setter...
 }
 
-class Service3I{
+class Source3{
 
    TreeSet<String> supplierIds;
 
@@ -26,7 +26,7 @@ class Service3I{
 
 As you can see the fields have different structures, JMapper handles all implicitly.
 ```java
-class CommonLogicI{
+class Destination{
 
    List<Integer> ids;
 
