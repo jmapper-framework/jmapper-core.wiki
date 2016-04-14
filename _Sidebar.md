@@ -5,6 +5,7 @@
    * [Basic Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Basic-Mapping)
    * [Global Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping)
    * [Nested Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Nested-Mapping)
+   * [Regex Mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Regex-Mapping)
    * [Custom accessor methods](https://github.com/jmapper-framework/jmapper-core/wiki/Custom-Accessor-methods)
  * Relations
    * [Implicit relations](https://github.com/jmapper-framework/jmapper-core/wiki/Implicit-Relations)
@@ -40,7 +41,6 @@
  * Articles
    * [Configuration/logic separation](http://alessandrovurro.blogspot.it/2016/04/what-makes-jmapper-unique.html)
    * [JMapper Philosophy](http://alessandrovurro.blogspot.it/2015/05/jmapper-framework-philosophy.html)
- * [Tip&Tricks](https://github.com/jmapper-framework/jmapper-core/wiki/Tip&tricks)
  * [More information](https://github.com/jmapper-framework/jmapper-core/wiki/More-Information)
  * [Performance tests](https://github.com/jmapper-framework/jmapper-core/wiki/Performance-Tests)
  * [Release Notes](https://github.com/jmapper-framework/jmapper-core/wiki/Release-Notes)
