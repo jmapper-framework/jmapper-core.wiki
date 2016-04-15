@@ -1,4 +1,4 @@
-The regex come in handy when we have to configure the fields with similar names, instead of defining relationship to relationship, using the regex we can dramatically reduce setup.<br>
+The regex come in handy when we have to configure the fields with similar names, instead of defining every relationship, using the regex we can dramatically reduce setup.<br>
 The following is a sample configuration with regex:
 ```java
 class Source1{
