@@ -40,8 +40,12 @@ String xml = "<jmapper> ... </jmapper>";
 
 new RelationalJMapper<>(AnnotatedClass.class, xml);
 ```
-> API configuration will be released with 1.6.1
+#### API configuration
+```java
+JMapperAPI api = new JMapperAPI().add( ... );
 
+new RelationalJMapper<>(AnnotatedClass.class, api);
+```
 ## Many to One
 Using the manyToOne method will indicate to the framework that the configured class is the destination class, while target classes become the sources.
 In `AnnotatedClass` eg the source classes are Class1, Class2 and Class3, then passing an instance belonging to one of them, the method returns an instance of `AnnotatedClass`.
