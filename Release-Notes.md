@@ -1,7 +1,7 @@
 ## 1.6.0.1 - 19 April 2016
- * issue [#27](https://github.com/jmapper-framework/jmapper-core/issues/27)
- * issue [#29](https://github.com/jmapper-framework/jmapper-core/issues/29)
- * issue [#30](https://github.com/jmapper-framework/jmapper-core/issues/30)
+ * Configuration via API for RelationalJMapper
+ * issue [#29](https://github.com/jmapper-framework/jmapper-core/issues/29) closed: multithreading work is safe now
+ * issue [#30](https://github.com/jmapper-framework/jmapper-core/issues/30) closed: is applied a cast from source to target when source is of Object type and the target primitive/wrapper
 
 ## 1.6.0 - 22 March 2016
  * Configuration via API
