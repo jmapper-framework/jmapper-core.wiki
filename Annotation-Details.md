@@ -1,1 +1,49 @@
 > under construction
+
+JMap:
+```java
+public @interface JMap {
+	String value() default Constants.DEFAULT_FIELD_VALUE;
+	String[] attributes() default {};
+	Class<?>[] classes() default {};
+}
+```
+
+JGlobalMap:
+```java
+public @interface JGlobalMap {
+	String value() default Constants.DEFAULT_FIELD_VALUE;
+	Class<?>[] classes() default {};
+	String[] attributes() default {};
+	String[] excluded() default {};
+}
+```
+
+JMapAccessor:
+```java
+public @interface JMapAccessor {
+	String name() default Constants.DEFAULT_FIELD_VALUE;
+	String get() default Constants.DEFAULT_ACCESSOR_VALUE;
+	String set() default Constants.DEFAULT_ACCESSOR_VALUE;
+	Class<?>[] classes() default {};
+}
+```
+JMapAccessors:
+```java
+public @interface JMapAccessors {
+	JMapAccessor[] value();
+}
+```
+JMapConversion:
+```java
+public @interface JMapConversion {
+
+	public static final String ALL = "all";
+	public static enum Type {DYNAMIC, STATIC};
+	
+	String[] from() default {ALL};
+	String[] to() default {ALL};
+	Type type() default Type.STATIC;
+	boolean avoidSet() default false;
+}
+```
