@@ -10,4 +10,4 @@ You can validate and use content assist for the XML configuration using this nam
 
 
 # XML Schema
-if you want to see the contents of the file click on this (link)[http://jmapper-framework.github.io/jmapper-core/jmapper-1.6.0.xsd]
+if you want to see the contents of the file click on this [link](http://jmapper-framework.github.io/jmapper-core/jmapper-1.6.0.xsd)
