@@ -13,7 +13,8 @@ public @interface JMap {
  * `value` represents the target field name
  * `attributes` allows the definition of more than one target field name
  * `classes` identifies the classes of the `attributes`
-<br>To know how this annotation works visit the wiki page: [basic mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Basic-Mapping).<br><br>
+
+To know how this annotation works visit the wiki page: [basic mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Basic-Mapping).<br><br>
 JGlobalMap:
 ```java
 public @interface JGlobalMap {
