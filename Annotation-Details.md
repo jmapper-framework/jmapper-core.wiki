@@ -2,7 +2,7 @@
 
 
 Below each annotation described in detail.<br>
-JMap structure:
+####JMap
 ```java
 public @interface JMap {
 	String value() default Constants.DEFAULT_FIELD_VALUE;
