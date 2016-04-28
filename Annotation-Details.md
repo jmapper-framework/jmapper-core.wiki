@@ -1,7 +1,7 @@
 > under construction
 
 
-Below each annotation described in detail.<br>
+Below each annotation described in detail.<br><br>
 ####JMap
 ```java
 public @interface JMap {
@@ -34,13 +34,13 @@ public @interface JMapAccessor {
 	Class<?>[] classes() default {};
 }
 ```
-####JMapAccessors
+<br><br>####JMapAccessors
 ```java
 public @interface JMapAccessors {
 	JMapAccessor[] value();
 }
 ```
-####JMapConversion
+<br><br>####JMapConversion
 ```java
 public @interface JMapConversion {
 
