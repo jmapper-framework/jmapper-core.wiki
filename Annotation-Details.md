@@ -24,7 +24,7 @@ public @interface JGlobalMap {
 	String[] excluded() default {};
 }
 ```
-
+<br><br>
 ####JMapAccessor
 ```java
 public @interface JMapAccessor {
@@ -34,13 +34,15 @@ public @interface JMapAccessor {
 	Class<?>[] classes() default {};
 }
 ```
-<br><br>####JMapAccessors
+<br><br>
+####JMapAccessors
 ```java
 public @interface JMapAccessors {
 	JMapAccessor[] value();
 }
 ```
-<br><br>####JMapConversion
+<br><br>
+####JMapConversion
 ```java
 public @interface JMapConversion {
 
