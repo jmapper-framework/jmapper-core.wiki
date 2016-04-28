@@ -15,7 +15,7 @@ public @interface JMap {
  * `classes` identifies the classes of the `attributes`. The relationship between the attribute and the class is given by the position.
 
 To know how this annotation works visit the wiki page: [basic mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Basic-Mapping).<br><br>
-JGlobalMap:
+####JGlobalMap
 ```java
 public @interface JGlobalMap {
 	String value() default Constants.DEFAULT_FIELD_VALUE;
@@ -25,7 +25,7 @@ public @interface JGlobalMap {
 }
 ```
 
-JMapAccessor:
+####JMapAccessor
 ```java
 public @interface JMapAccessor {
 	String name() default Constants.DEFAULT_FIELD_VALUE;
@@ -34,13 +34,13 @@ public @interface JMapAccessor {
 	Class<?>[] classes() default {};
 }
 ```
-JMapAccessors:
+####JMapAccessors
 ```java
 public @interface JMapAccessors {
 	JMapAccessor[] value();
 }
 ```
-JMapConversion:
+####JMapConversion
 ```java
 public @interface JMapConversion {
 
