@@ -10,8 +10,8 @@ public @interface JMap {
 	Class<?>[] classes() default {};
 }
 ```
- * `value` represents the target field name
- * `attributes` allows the definition of more than one target field name
+ * `value` represents the target field name.
+ * `attributes` allows the definition of more than one target field name.
  * `classes` identifies the classes of the `attributes`. The relationship between the attribute and the class is given by the position.
 
 To know how this annotation works visit the wiki page: [basic mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Basic-Mapping).<br><br>
@@ -24,7 +24,12 @@ public @interface JGlobalMap {
 	String[] excluded() default {};
 }
 ```
-<br><br>
+ * `value` represents the target field name.
+ * `classes` identifies the classes to which the target field belongs.
+ * `attributes` allows to define which fields of the current class must be part of the mapping.
+ * `excluded` allows to define which fields of the current class must be excluded from mapping.
+
+To know how this annotation works visit the wiki page: [basic mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping).<br><br>
 ####JMapAccessor
 ```java
 public @interface JMapAccessor {
