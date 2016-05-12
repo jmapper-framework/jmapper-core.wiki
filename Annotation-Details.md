@@ -29,7 +29,7 @@ public @interface JGlobalMap {
  * `attributes` allows to define which fields of the current class must be part of the mapping.
  * `excluded` allows to define which fields of the current class must be excluded from mapping.
 
-To know how this annotation works visit the wiki page: [basic mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping).<br><br>
+To know how this annotation works visit the wiki page: [global mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping).<br><br>
 ####JMapAccessor
 ```java
 public @interface JMapAccessor {
