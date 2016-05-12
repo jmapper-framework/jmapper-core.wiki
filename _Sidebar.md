@@ -41,6 +41,7 @@
  * Articles
    * [Configuration/logic separation](http://alessandrovurro.blogspot.it/2016/04/what-makes-jmapper-unique.html)
    * [JMapper Philosophy](http://alessandrovurro.blogspot.it/2015/05/jmapper-framework-philosophy.html)
+   * [mappers comparison](https://www.frank-rahn.de/java-bean-mapper/)
  * [More information](https://github.com/jmapper-framework/jmapper-core/wiki/More-Information)
  * [Performance tests](https://github.com/jmapper-framework/jmapper-core/wiki/Performance-Tests)
  * [Release Notes](https://github.com/jmapper-framework/jmapper-core/wiki/Release-Notes)
