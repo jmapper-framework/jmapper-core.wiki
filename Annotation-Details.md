@@ -39,7 +39,11 @@ public @interface JMapAccessor {
 	Class<?>[] classes() default {};
 }
 ```
-<br><br>
+ * `name` identifies the name of the field, if not defined refers to the field on which it is located.
+ * `get` get method name, if not defined refers to the standard get method name.
+ * `set` set method name, if not defined refers to the standard set method name.
+
+To know how this annotation works visit the wiki page: [custom accessors](https://github.com/jmapper-framework/jmapper-core/wiki/Custom-Accessor-methods).<br><br>
 ####JMapAccessors
 ```java
 public @interface JMapAccessors {
