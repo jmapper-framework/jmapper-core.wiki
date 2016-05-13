@@ -8,7 +8,7 @@ Take a look at this method:
 import static com.googlecode.jmapper.api.JMapperAPI.*;
 ...
 
-public IMapper<D, S> getMapper(Class<D> dClass, Class<S> sClass, boolean isDestMapped, Attribute... attributes){
+public <D,S> IMapper<D, S> getMapper(Class<D> dClass, Class<S> sClass, boolean isDestMapped, Attribute... attributes){
 
    Class<?> clazz = isDestMapped ? dClass: sClass;
 
@@ -21,6 +21,6 @@ public IMapper<D, S> getMapper(Class<D> dClass, Class<S> sClass, boolean isDestM
 
    JMapperAPI api= new JMapperAPI().add(mappedClass);
 
-   return new JMapper(dClass, sClass, api);
+   return new JMapper<D, S>(dClass, sClass, api);
 }
 ```
