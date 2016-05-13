@@ -16,6 +16,9 @@ public IMapper<D, S> getMapper(Class<D> dClass, Class<S> sClass, boolean isDestM
    for(Attribute attribute: attributes)
        mappedClass.add(attribute);
 
+   // or in java 8
+   // Stream.of(attributes).each(attribute -> mappedClass.add(attribute));
+
    JMapperAPI api= new JMapperAPI().add(mappedClass);
 
    return new JMapper(dClass, sClass, api);
