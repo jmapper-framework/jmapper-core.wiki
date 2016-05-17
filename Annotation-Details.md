@@ -1,6 +1,3 @@
-> under construction
-
-
 Below each annotation described in detail.<br><br>
 ####JMap
 ```java
