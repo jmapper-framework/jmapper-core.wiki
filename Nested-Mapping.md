@@ -67,4 +67,4 @@ try{
 }
 ...
 ```
-The exception thrown contains a detailed message that permits to find fast the field that was null.
+The exception thrown contains a detailed message that permits to find fast the field that is null.
