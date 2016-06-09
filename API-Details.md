@@ -12,7 +12,6 @@ import static com.googlecode.jmapper.api.JMapperAPI.*;
 The starting point is JMapperAPI, you need to create it to define a configuration:
 ```java
 JMapperAPI api = new JMapperAPI();
-...
 ```
 
 #### mapped Classes
