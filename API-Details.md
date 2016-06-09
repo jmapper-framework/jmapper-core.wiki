@@ -22,7 +22,7 @@ To define a mapped Class what you need is create an instance of `MappedClass`pas
 ```java
 MappedClass clazz = new MappedClass(aClass.class);
 //or
-//          clazz = new MappedClass("package.aClass");
+MappedClass clazz = new MappedClass("package.aClass");
 ```
 and after add it in api instance:
 ```java
