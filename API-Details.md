@@ -17,7 +17,7 @@ An instance of api permits to do two actions: add mapped classes and print the X
  * `add(..)` method takes as input an instance of MappedClass.<br>
  * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()`.
 
-#### mapped Classes
+#### Mapped Classes
 To define a mapped Class what you need is create an instance of `MappedClass`passing the class or a the literal name of that class:
 ```java
 MappedClass clazz = new MappedClass(aClass.class);
@@ -37,4 +37,6 @@ api.add(mappedClass("package.aClass"));
 as JMapperAPI MappedClass has only two methods: <br>
  * `add(..)` method takes as input an instance of Attribute.<br>
  * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()`.
+
+#### Attributes
 > under construction
