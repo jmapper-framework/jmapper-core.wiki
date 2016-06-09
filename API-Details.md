@@ -7,7 +7,14 @@ in order to improve readability and simplify the implementation it is strongly r
 import static com.googlecode.jmapper.api.JMapperAPI.*;
 ...
 ```
-#### In Details
+#### The root
 
+The starting point is JMapperAPI, you need to create it to define a configuration:
+```java
+JMapperAPI api = new JMapperAPI();
+...
+```
+
+#### mapped Classes
 
 > under construction
