@@ -39,4 +39,8 @@ as JMapperAPI MappedClass has only two methods: <br>
  * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()`.
 
 #### Attributes
+
+#### Global
+
+#### Conversion
 > under construction
