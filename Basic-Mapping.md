@@ -46,7 +46,7 @@ The equivalent configuration in xml is:
 The root node jmapper must contain one or more class nodes, the class node may contain one or more attribute nodes.
 #### API
 The configuration via API has the same structure of the configuration in XML.<br>
-It suggest to make the import of the static methods.
+It is suggested to make the import of the static methods.
 ```java
 ...
 import static com.googlecode.jmapper.api.JMapperAPI.*;
