@@ -1,5 +1,5 @@
 As mentioned in the overview, there are three types of configurations: Annotations, XML and API.<br>
-The basic mapping is represented in java with the annotation `@JMap`, in XML with the node `<attribute>` and in API with `Attribute` class.<br>These give the same possibility and use the same parameters but in different format.<br>
+The basic mapping is represented in Annotation with `@JMap`, in XML with the node `<attribute>` and in API with `Attribute` class.<br>These give the same possibility and use the same parameters but in different format.<br>
 Follows the explanation in detail of what the basic mapping offers.<br>
 
 The class used as an example is the following:
