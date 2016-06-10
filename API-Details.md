@@ -14,8 +14,8 @@ The starting point is JMapperAPI, you need to create it to define a configuratio
 JMapperAPI api = new JMapperAPI();
 ```
 An instance of api permits to do two actions: add mapped classes and print the XML as String format:<br>
- * `add(..)` method takes as input an instance of MappedClass.<br>
- * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()`.
+ * `add(..)` takes as input an instance of `MappedClass`.<br>
+ * `toXStream()` returns the bean xstream annotated, to print the xml just call the method `toString()` on it.
 
 #### Mapped Classes
 To define a mapped Class what you need is create an instance of `MappedClass`passing the class or a the literal name of that:
