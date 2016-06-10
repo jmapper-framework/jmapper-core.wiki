@@ -132,7 +132,7 @@ JMapperAPI jmapperAPI = new JMapperAPI()
 ```
 # Classes
 
-Classes is used when you want to limit the association to a defined set of classes, without value and attributes, you indicates to JMapper that the identifier of target field is the same of mapped field.<br>
+Classes is used to limit the association to a defined set of classes, without value and attributes, you indicates to JMapper that the identifier of target field is the same of mapped field.<br>
 <br>
 #### Annotation
 
