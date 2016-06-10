@@ -35,7 +35,7 @@ api.add(mappedClass(aClass.class));
 api.add(mappedClass("package.aClass"));
 ```
 as JMapperAPI MappedClass has only two methods: <br>
- * `add(..)` method takes as input an instance of Attribute, Global or Conversion.<br>
+ * `add(..)` method takes as input an instance of `Attribute`, `Global` or `Conversion`.<br>
  * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()`.
 
 #### Attributes
