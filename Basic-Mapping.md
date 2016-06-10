@@ -30,7 +30,7 @@ class MyClass {
 ```
 
 #### XML
->The XSD has not been added in order to improve readability, for more information see [XSD wiki page](https://github.com/jmapper-framework/jmapper-core/wiki/XSD).
+>The XSD has not been added in order to improve readability.<br>For more information see [XSD wiki page](https://github.com/jmapper-framework/jmapper-core/wiki/XSD).
 
 The equivalent configuration in xml is:
 ```xml
@@ -43,7 +43,7 @@ The equivalent configuration in xml is:
 </jmapper>
 ```
 
-The root node jmapper must contain one or more class nodes, the class node may contain one or more attribute nodes. For more information about the structure go to [xsd wiki page](https://github.com/jmapper-framework/jmapper-core/wiki/XSD).
+The root node jmapper must contain one or more class nodes, the class node may contain one or more attribute nodes.
 #### API
 The configuration via API has the same structure of the configuration in XML.<br>
 It suggest to make the import of the static methods.
