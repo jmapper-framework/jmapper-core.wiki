@@ -21,7 +21,7 @@ class AnnotatedClass{
 ##RelationalJMapper Constructors
 
 As for JMapper there are many signatures of the RelationalJMapper constructor, so as to allow the definition of only the necessary values.
-#### Annotation configuration
+#### Annotated configuration
 ```java
 new RelationalJMapper<>(AnnotatedClass.class);
 ```
