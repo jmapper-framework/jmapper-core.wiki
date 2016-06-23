@@ -1,5 +1,3 @@
-> Since 1.4.0 Version
-
 Javassist has known [limits](http://jboss-javassist.github.io/javassist/tutorial/tutorial2.html#limit).<br>
 With this feature you have the possibility to implement your own solution using the library that you prefer.
 
