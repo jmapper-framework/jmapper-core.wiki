@@ -15,6 +15,8 @@ Default parameters:
 |`MappingType` Destination|`ALL_FIELDS`|
 |`MappingType` Source|`ALL_FIELDS`|
 
+
+
 ```java
 jmapper.getDestinationWithoutControl(source);
 ```
@@ -26,6 +28,8 @@ Default parameters:
 |`MappingType` Destination|`ALL_FIELDS`|
 |`MappingType` Source|`ALL_FIELDS`|
 
+
+
 ```java
 jmapper.getDestination(source, mtSource);
 ```
@@ -36,6 +40,8 @@ Default parameters:
 |`NullPointerControl`|`SOURCE`|
 |`MappingType` Destination|`ALL_FIELDS`|
 |`MappingType` Source|`mtSource`|
+
+
 
 ```java
 jmapper.getDestination(source, nullPointerControl, mtSource);
@@ -65,6 +71,8 @@ Default parameters:
 |`MappingType` Destination|`ALL_FIELDS`|
 |`MappingType` Source|`ALL_FIELDS`|
 
+
+
 ```java
 jmapper.getDestinationWithoutControl(destination, source);
 ```
@@ -76,6 +84,8 @@ Default parameters:
 |`MappingType` Destination|`ALL_FIELDS`|
 |`MappingType` Source|`ALL_FIELDS`|
 
+
+
 ```java
 jmapper.getDestination(destination, source, mtDestination, mtSource);
 ```
@@ -86,6 +96,8 @@ Default parameters:
 |`NullPointerControl`|`ALL`|
 |`MappingType` Destination|`mtDestination`|
 |`MappingType` Source|`mtSource`|
+
+
 
 ```java
 jmapper.getDestination(destination, source, nullPointerControl, mtDestination, mtSource);
