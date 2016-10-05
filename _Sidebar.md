@@ -18,6 +18,7 @@
    * [GetDestination](https://github.com/jmapper-framework/jmapper-core/wiki/getDestination-method)
    * [ManyToOne](https://github.com/jmapper-framework/jmapper-core/wiki/Many-To-One)
    * [OneToMany](https://github.com/jmapper-framework/jmapper-core/wiki/One-To-Many)
+   * [Immutable objects](https://github.com/jmapper-framework/jmapper-core/wiki/Immutable-Objects)
  * XML
    * [Xml Schema](https://github.com/jmapper-framework/jmapper-core/wiki/XSD)
    * [Xml Handler](https://github.com/jmapper-framework/jmapper-core/wiki/Xml-Hander)
