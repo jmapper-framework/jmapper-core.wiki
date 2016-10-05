@@ -7,8 +7,8 @@
  * Added conversion String <-> Enum
  * Added conversion Date <-> Calendar
  * Added conversion Enum <-> Enum, when Enum classes are differents
-  * issue [#36](https://github.com/jmapper-framework/jmapper-core/issues/36) closed: CTclass defrost in finally block
- * issue [#39](https://github.com/jmapper-framework/jmapper-core/issues/39) closed: System.out.println in code
+ * issue [#36](https://github.com/jmapper-framework/jmapper-core/issues/36) closed: CTclass defrost in finally block
+* issue [#39](https://github.com/jmapper-framework/jmapper-core/issues/39) closed: System.out.println in code
 * issue [#50](https://github.com/jmapper-framework/jmapper-core/issues/50) closed: API conversion for multiple fields doesn't work
 
 ## 1.6.0.1 - 19 April 2016
