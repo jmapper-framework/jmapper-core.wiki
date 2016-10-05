@@ -1,5 +1,18 @@
+## 1.6.1.RC1 - 5 October 2016
+ * Added support for immutable objects!
+ * The destination Collections will be created with the size of those sources
+ * JMapperCache utility, permits to handle multiple instance of JMapper and RelationalJMapper
+ * Added conversion String <-> StringBuilder
+ * Added conversion String <-> StringBuffer
+ * Added conversion String <-> Enum
+ * Added conversion Date <-> Calendar
+ * Added conversion Enum <-> Enum, when Enum classes are differents
+  * issue [#36](https://github.com/jmapper-framework/jmapper-core/issues/36) closed: CTclass defrost in finally block
+ * issue [#39](https://github.com/jmapper-framework/jmapper-core/issues/39) closed: System.out.println in code
+* issue [#50](https://github.com/jmapper-framework/jmapper-core/issues/50) closed: API conversion for multiple fields doesn't work
+
 ## 1.6.0.1 - 19 April 2016
- * Configuration via API for RelationalJMapper
+ * issue [#27](https://github.com/jmapper-framework/jmapper-core/issues/27) closed:  it's possible use the API configuration with RelationalJMapper too
  * issue [#29](https://github.com/jmapper-framework/jmapper-core/issues/29) closed: multithreading work is safe now
  * issue [#30](https://github.com/jmapper-framework/jmapper-core/issues/30) closed: is applied a cast from source to target when source is of Object type and the target primitive/wrapper
 
