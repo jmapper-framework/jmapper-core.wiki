@@ -39,3 +39,9 @@ JMapper converts the arrays, collections and maps including their objects, for e
 <code>String[] &lt;--&gt; List&lt;Integer&gt;</code>
 </li><li>with configured items<br>
 <code>TargetObj[] &lt;--&gt; List&lt;ConfigObj&gt;</code></blockquote></li></ul></li></ul>
+
+Other conversions:
+ * `String <-> StringBuilder`
+ * `String <-> StringBuffer`
+ * `String <-> Enum`
+ * `Date <-> Calendar`
