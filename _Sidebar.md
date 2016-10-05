@@ -32,6 +32,8 @@
    * [Maven](https://github.com/jmapper-framework/jmapper-core/wiki/Maven-Configuration)
    * [Spring](https://github.com/jmapper-framework/jmapper-core/wiki/Spring-Configuration)
    * [Bytecode Generators](https://github.com/jmapper-framework/jmapper-core/wiki/Bytecode-Generator)
+* Utilities
+   * JMapperCache
  * Examples
    * [Enumerations usage](https://github.com/jmapper-framework/jmapper-core/wiki/Enumeration-examples)
    * [Global mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping-examples)
