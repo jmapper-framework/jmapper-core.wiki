@@ -10,3 +10,15 @@ obj = mapper.getDestination(obj, source);
 ```
 Nothing is changed from the developer's point of view, empty constructor is not longer mandatory.<br>
 In addition to this, there is the possibility to delegate the management to JMapper through `destinationFactory` method:
+```java
+mapper.destinationFactory(new DestinationFactory<NotEmptyConstructor>() {
+			
+	@Override
+	public NotEmptyConstructor make() {
+		return new NotEmptyConstructor("fields");
+	}
+
+// or in java 8+
+// mapper.destinationFactory(() -> new NotEmptyConstructor("fields"));
+});
+```
