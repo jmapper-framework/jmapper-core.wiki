@@ -1,5 +1,3 @@
->under construction
-
 What changes if you have a target object that is not instantiable? Nothing!<br>
 Since _1.6.1.RC1 version_ you can pass the immutable object to the [getDestination](https://github.com/jmapper-framework/jmapper-core/wiki/getDestination-method#enrichment-signatures) method using the enrichment signature:
 ```java
@@ -22,3 +20,4 @@ mapper.destinationFactory(new DestinationFactory<NotEmptyConstructor>() {
 // mapper.destinationFactory(() -> new NotEmptyConstructor("fields"));
 });
 ```
+This comes in handy when the mapper is used in several points, thus avoiding having to take the immutable object around.
