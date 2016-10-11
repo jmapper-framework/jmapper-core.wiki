@@ -39,6 +39,26 @@ as JMapperAPI MappedClass has only two methods: <br>
  * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
 
 ## Attributes
+To define an Attribute Class what you need is create an instance of [`Attribute`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/Attribute.java) passing the literal name of that:
+```java
+Attribute attribute = new Attribute("attributeName");
+//or name with custom methods
+Attribute attribute = new Attribute("attributeName","customGet","customSet");
+```
+and after add it in `MappedClass` instance:
+```java
+mappedClass.add(attribute);
+```
+for readability is recommended to use static methods provided by JMapperAPI (in this case `attribute` method):
+```java
+mappedClass.add(attribute("attributeName"));
+```
+Attribute has methods: <br>
+ * `value(..)` that takes as input an instance of `TargetAttribute` or the target name as String literal.<br>
+ * `targetAttributes(..)` that takes as input one or more instance of `TargetAttribute` or one or more target names as String literal.<br>
+ * `targetClasses(..)` that takes as input one or more classes.<br>
+ * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
+## Target Attributes
 
 ## Global
 
