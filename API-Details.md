@@ -58,6 +58,7 @@ Attribute has methods: <br>
  * `targetAttributes(..)` that takes as input one or more instance of `TargetAttribute` or one or more target names as String literal.<br>
  * `targetClasses(..)` that takes as input one or more classes.<br>
  * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
+
 ## Target Attributes
 
 ## Global
