@@ -20,4 +20,4 @@ mapper.destinationFactory(new DestinationFactory<NotEmptyConstructor>() {
 // or in java 8+
 // mapper.destinationFactory(() -> new NotEmptyConstructor("fields"));
 ```
-This comes in handy when the mapper is used in several points, thus avoiding having to take the immutable object around.
+This comes in handy when the mapper is used in several points, thus avoiding to take the immutable object around.
