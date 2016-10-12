@@ -57,10 +57,29 @@ Attribute has methods: <br>
  * `value(..)` that takes as input an instance of `TargetAttribute` or the target name as String literal.<br>
  * `targetAttributes(..)` that takes as input one or more instance of `TargetAttribute` or one or more target names as String literal.<br>
  * `targetClasses(..)` that takes as input one or more classes.<br>
+ * `customGet()` that takes as input the custom get method name.<br>
+ * `customSet()` that takes as input the custom set method name.<br>
  * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
 
 ## Target Attributes
-
+To define a Target Attribute Class what you need is create an instance of [`TargetAttribute`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/TargetAttribute.java) passing the literal name of that:
+```java
+TargetAttribute targetAttribute = new TargetAttribute("targetAttributeName");
+//or name with custom methods
+TargetAttribute targetAttribute = new TargetAttribute("targetAttributeName","customGet","customSet");
+```
+and after add it in `Attribute` instance:
+```java
+attribute.value(targetAttribute);
+```
+for readability is recommended to use static methods provided by JMapperAPI (in this case `targetAttribute` method):
+```java
+attribute.add(targetAttribute("targetAttributeName"));
+```
+Attribute has methods: <br>
+ * `customGet()` that takes as input the custom get method name.<br>
+ * `customSet()` that takes as input the custom set method name.<br>
+ * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
 ## Global
 
 ## Conversion
