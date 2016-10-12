@@ -76,11 +76,14 @@ for readability is recommended to use static methods provided by JMapperAPI (in 
 ```java
 attribute.add(targetAttribute("targetAttributeName"));
 ```
-Attribute has methods: <br>
+TargetAttribute has methods: <br>
  * `customGet()` that takes as input the custom get method name.<br>
  * `customSet()` that takes as input the custom set method name.<br>
  * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
+
 ## Global
 
 ## Conversion
+
+
 > under construction
