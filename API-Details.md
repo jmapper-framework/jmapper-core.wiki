@@ -18,7 +18,7 @@ An instance of api permits to do two actions: add mapped classes and print the X
  * `toXStream()` returns the bean xstream annotated, to print the xml just call the method `toString()` on it.
 
 ## Mapped Classes
-To define a mapped Class what you need is create an instance of [`MappedClass`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/MappedClass.java) passing the class or a the literal name of that:
+To define a Mapped Class what you need is create an instance of [`MappedClass`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/MappedClass.java) passing the class or a the literal name of that:
 ```java
 MappedClass clazz = new MappedClass(aClass.class);
 //or
@@ -39,7 +39,7 @@ as JMapperAPI MappedClass has only two methods: <br>
  * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
 
 ## Attributes
-To define an Attribute Class what you need is create an instance of [`Attribute`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/Attribute.java) passing the literal name of that:
+To define an Attribute what you need is create an instance of [`Attribute`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/Attribute.java) passing the literal name of that:
 ```java
 Attribute attribute = new Attribute("attributeName");
 //or name with custom methods
@@ -62,7 +62,7 @@ Attribute has methods: <br>
  * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
 
 ## Target Attributes
-To define a Target Attribute Class what you need is create an instance of [`TargetAttribute`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/TargetAttribute.java) passing the literal name of that:
+To define a Target Attribute what you need is create an instance of [`TargetAttribute`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/TargetAttribute.java) passing the literal name of that:
 ```java
 TargetAttribute targetAttribute = new TargetAttribute("targetAttributeName");
 //or name with custom methods
@@ -82,7 +82,7 @@ TargetAttribute has methods: <br>
  * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
 
 ## Global
-To define a Global Class what you need is create an instance of [`Global`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/Global.java) using the empty constructor:
+To define a Global what you need is create an instance of [`Global`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/Global.java) using the empty constructor:
 ```java
 Global global = new Global();
 ```
@@ -102,7 +102,7 @@ Global has methods: <br>
  * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
 
 ## Local Attributes
-To define a Local Attribute Class what you need is create an instance of [`LocalAttribute`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/LocalAttribute.java) passing the literal name of that:
+To define a Local Attribute what you need is create an instance of [`LocalAttribute`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/LocalAttribute.java) passing the literal name of that:
 ```java
 LocalAttribute localAttribute = new LocalAttribute ("localAttributeName");
 //or name with custom methods
@@ -123,6 +123,22 @@ LocalAttribute has methods: <br>
 
 
 ## Conversion
-
-
-> under construction
+To define a Conversion what you need is create an instance of [`Conversion`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/Conversion.java) passing the literal name of that:
+```java
+Conversion conversion = new Conversion("conversionName");
+```
+and after add it in `MappedClass` instance:
+```java
+mappedClass.add(conversion);
+```
+for readability is recommended to use static methods provided by JMapperAPI (in this case `conversion` method):
+```java
+mappedClass.add(conversion("conversionName"));
+```
+Conversion has methods: <br>
+ * `type(..)` that takes as input the enumeration `Type` (that can be `STATIC` or '`DYNAMIC`).<br>
+ * `from(..)` that takes as input one or more source fields.<br>
+ * `to(..)` that takes as input one or more destination fields.<br>
+ * `body(..)` that takes as input the body of the conversion.<br>
+ * `avoidSet(..)` that takes as input a boolean.<br>
+ * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
