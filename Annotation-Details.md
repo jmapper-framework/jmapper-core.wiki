@@ -1,5 +1,6 @@
 Below each annotation described in detail.<br><br>
-####JMap
+
+##JMap
 ```java
 public @interface JMap {
 	String value() default Constants.DEFAULT_FIELD_VALUE;
@@ -12,7 +13,8 @@ public @interface JMap {
  * `classes` identifies the classes of the `attributes`. The relationship between the attribute and the class is given by the position.
 
 To know how this annotation works visit the wiki page: [basic mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Basic-Mapping).<br><br>
-####JGlobalMap
+
+##JGlobalMap
 ```java
 public @interface JGlobalMap {
 	String value() default Constants.DEFAULT_FIELD_VALUE;
@@ -27,7 +29,8 @@ public @interface JGlobalMap {
  * `excluded` allows to define which fields of the current class must be excluded from mapping.
 
 To know how this annotation works visit the wiki page: [global mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping).<br><br>
-####JMapAccessor
+
+##JMapAccessor
 ```java
 public @interface JMapAccessor {
 	String name() default Constants.DEFAULT_FIELD_VALUE;
@@ -49,6 +52,7 @@ public @interface JMapAccessors {
 ```
 In case you should need to define more JMapAccessor, JMapAccessors comes in handy.
 <br><br>
+
 ####JMapConversion
 ```java
 public @interface JMapConversion {
