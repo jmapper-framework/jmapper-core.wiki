@@ -82,6 +82,45 @@ TargetAttribute has methods: <br>
  * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
 
 ## Global
+To define a Global Class what you need is create an instance of [`Global`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/Global.java) using the empty constructor:
+```java
+Global global = new Global();
+```
+and after add it in `MappedClass` instance:
+```java
+mappedClass.add(global);
+```
+for readability is recommended to use static methods provided by JMapperAPI (in this case `attribute` method):
+```java
+mappedClass.add(global());
+```
+Global has methods: <br>
+ * `value(..)` that takes as input an instance of `TargetAttribute` or the target name as String literal.<br>
+ * `includedAttributes(..)` that takes as input one or more instance of `LocalAttribute` or one or more target names as String literal.<br>
+ * `excludedAttributes(..)` that takes as input one or more attributes names as String literal.<br>
+ * `targetClasses(..)` that takes as input one or more classes, the defined classes are the classes of target fields, the relationship is defined by position.<br>
+ * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
+
+## Local Attributes
+To define a Local Attribute Class what you need is create an instance of [`LocalAttribute`](https://github.com/jmapper-framework/jmapper-core/blob/master/JMapper%20Framework/src/main/java/com/googlecode/jmapper/api/LocalAttribute.java) passing the literal name of that:
+```java
+LocalAttribute localAttribute = new LocalAttribute ("localAttributeName");
+//or name with custom methods
+LocalAttribute localAttribute = new LocalAttribute ("localAttributeName","customGet","customSet");
+```
+and after add it in `includedAttributes` method:
+```java
+includedAttributes.value(localAttribute);
+```
+for readability is recommended to use static methods provided by JMapperAPI (in this case `localAttribute` method):
+```java
+includedAttributes.add(localAttribute("localAttributeName","customGet","customSet"));
+```
+LocalAttribute has methods: <br>
+ * `customGet()` that takes as input the custom get method name.<br>
+ * `customSet()` that takes as input the custom set method name.<br>
+ * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
+
 
 ## Conversion
 
