@@ -1,5 +1,5 @@
 Since **1.3.2** release is possible to use get and set placeholders for destination and source, but what's the advantages of this new feature?<br>
-The following is a quick example:<br>
+The following is a quick example (this is a system to avoid an explicit nested mapping definition):<br>
 ```java
 public class Encapsulate {
 
