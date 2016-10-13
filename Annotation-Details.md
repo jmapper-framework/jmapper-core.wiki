@@ -1,5 +1,4 @@
-Below each annotation described in detail.<br><br>
-
+Below each annotation described in detail.<br>
 ##JMap
 ```java
 public @interface JMap {
@@ -12,8 +11,7 @@ public @interface JMap {
  * `attributes` allows the definition of more than one target field name.
  * `classes` identifies the classes of the `attributes`. The relationship between the attribute and the class is given by the position.
 
-To know how this annotation works visit the wiki page: [basic mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Basic-Mapping).<br><br>
-
+To know how this annotation works visit the wiki page: [basic mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Basic-Mapping).<br>
 ##JGlobalMap
 ```java
 public @interface JGlobalMap {
@@ -28,8 +26,7 @@ public @interface JGlobalMap {
  * `attributes` allows to define which fields of the current class must be part of the mapping.
  * `excluded` allows to define which fields of the current class must be excluded from mapping.
 
-To know how this annotation works visit the wiki page: [global mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping).<br><br>
-
+To know how this annotation works visit the wiki page: [global mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Global-Mapping).<br>
 ##JMapAccessor
 ```java
 public @interface JMapAccessor {
@@ -43,17 +40,16 @@ public @interface JMapAccessor {
  * `get` get method name, if not defined refers to the standard get method name.
  * `set` set method name, if not defined refers to the standard set method name.
 
-To know how this annotation works visit the wiki page: [custom accessors](https://github.com/jmapper-framework/jmapper-core/wiki/Custom-Accessor-methods).<br><br>
-####JMapAccessors
+To know how this annotation works visit the wiki page: [custom accessors](https://github.com/jmapper-framework/jmapper-core/wiki/Custom-Accessor-methods).<br>
+##JMapAccessors
 ```java
 public @interface JMapAccessors {
 	JMapAccessor[] value();
 }
 ```
 In case you should need to define more JMapAccessor, JMapAccessors comes in handy.
-<br><br>
-
-####JMapConversion
+<br>
+##JMapConversion
 ```java
 public @interface JMapConversion {
 
