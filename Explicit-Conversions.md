@@ -11,7 +11,9 @@ These give the same possibility and use the same parameters but in different for
 **The position of the conversion is independent from the configuration location**<br>
 the conversions can be written in the Destination or Source, regardless the configuration location.<br>
 **different combinations of configuration are permitted**<br>
-You can also do a combination with all configuration format, for example: configuration with annotations and conversions in xml or vice versa.<br><br>
+You can also do a combination with all configuration format, for example: configuration with annotations and conversions in xml or vice versa.<br>
+**you must always and only specify the names of the fields, also in case of nested mapping**<br>
+For example: if we have a field in Source mapped with `${destination.nestedDestination}` the _from_ and _to_ parameters will be respectively: "source" and "nestedDestination".<br><br>
 The conversion between two fields is applied only when there is a relationship between them, follows an example of **not applied** conversion:
 
 ```java
