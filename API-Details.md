@@ -57,8 +57,8 @@ Attribute has methods: <br>
  * `value(..)` that takes as input an instance of `TargetAttribute` or the target name as String literal.<br>
  * `targetAttributes(..)` that takes as input one or more instance of `TargetAttribute` or one or more target names as String literal.<br>
  * `targetClasses(..)` that takes as input one or more classes, the defined classes are the classes of target fields, the relationship is defined by position.<br>
- * `customGet()` that takes as input the custom get method name.<br>
- * `customSet()` that takes as input the custom set method name.<br>
+ * `customGet(..)` that takes as input the custom get method name.<br>
+ * `customSet(..)` that takes as input the custom set method name.<br>
  * `toXStream()` method returns the bean with xstream annotations, to print the xml just call the method `toString()` on it.
 
 ## Target Attributes
