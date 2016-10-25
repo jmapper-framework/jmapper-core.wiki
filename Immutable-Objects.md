@@ -21,3 +21,5 @@ mapper.destinationFactory(new DestinationFactory<NotEmptyConstructor>() {
 // mapper.destinationFactory(() -> new NotEmptyConstructor("fields"));
 ```
 This comes in handy when the mapper is used in several points, thus avoiding to take the immutable object around.
+
+**IMPORTANT!** for the moment It is not provided the management of the internal immutable objects.
