@@ -11,3 +11,20 @@ JMapper uses slf4j for logging, for the dependences resolution see [slf4j.org](h
   <version>1.7.12</version>
 </dependency>
 ```
+##SNAPSHOT repository
+```xml
+<profiles>
+  <profile>
+     <id>allow-snapshots</id>
+        <activation><activeByDefault>true</activeByDefault></activation>
+     <repositories>
+       <repository>
+         <id>snapshots-repo</id>
+         <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+         <releases><enabled>false</enabled></releases>
+         <snapshots><enabled>true</enabled></snapshots>
+       </repository>
+     </repositories>
+   </profile>
+</profiles>
+```
