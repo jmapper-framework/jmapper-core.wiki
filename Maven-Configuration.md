@@ -12,6 +12,7 @@ JMapper uses slf4j for logging, for the dependences resolution see [slf4j.org](h
 </dependency>
 ```
 ##SNAPSHOT repository
+Add this configuration on settings.xml:
 ```xml
 <profiles>
   <profile>
