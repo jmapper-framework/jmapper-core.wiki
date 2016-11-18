@@ -1,5 +1,6 @@
 ## 1.6.1.RC2-SNAPSHOT 18 November 2016
- * issue [#39](https://github.com/jmapper-framework/jmapper-core/issues/39) closed: System.out.println in code
+ * issue [#59](https://github.com/jmapper-framework/jmapper-core/issues/59) closed: convert primitiv to enum class
+ * issue [#56](https://github.com/jmapper-framework/jmapper-core/issues/56) closed: MappingType lost in recursive mapping
  
 
 ## 1.6.1.RC1 - 5 October 2016
