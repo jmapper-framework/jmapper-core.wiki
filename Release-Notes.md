@@ -1,6 +1,7 @@
 ## 1.6.1.RC2-SNAPSHOT 18 November 2016
  * issue [#59](https://github.com/jmapper-framework/jmapper-core/issues/59) closed: convert primitiv to enum class
- * issue [#56](https://github.com/jmapper-framework/jmapper-core/issues/56) closed: MappingType lost in recursive mapping
+ * issue [#56](https://github.com/jmapper-framework/jmapper-core/issues/56) closed: MappingType lost in recursive
+ * issue [#54](https://github.com/jmapper-framework/jmapper-core/issues/54) closed:adjustment of the targetClasses method of Global to that of the Attribute mapping
  
 
 ## 1.6.1.RC1 - 5 October 2016
