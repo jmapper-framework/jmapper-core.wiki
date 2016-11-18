@@ -1,3 +1,7 @@
+## 1.6.1.RC2-SNAPSHOT 18 November 2016
+ * issue [#39](https://github.com/jmapper-framework/jmapper-core/issues/39) closed: System.out.println in code
+ 
+
 ## 1.6.1.RC1 - 5 October 2016
  * Added support for immutable objects!
  * The destination Collections will be created with the size of those sources
