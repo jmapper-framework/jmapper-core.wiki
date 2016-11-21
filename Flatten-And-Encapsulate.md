@@ -1,3 +1,5 @@
+> **Important!** this is an example that shows how to apply a simple nested mapping without an explicit use of [nested mapping](https://github.com/jmapper-framework/jmapper-core/wiki/Nested-Mapping) configuration.
+
 Since **1.3.2** release is possible to use get and set placeholders for destination and source, but what's the advantages of this new feature?<br>
 The following is a quick example (this is a system to avoid an explicit nested mapping definition):<br>
 ```java
