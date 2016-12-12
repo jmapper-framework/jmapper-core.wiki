@@ -1,4 +1,4 @@
-## 1.6.1.RC2-SNAPSHOT 18 November 2016
+## 1.6.1.RC2 13 December 2016
  * issue [#60](https://github.com/jmapper-framework/jmapper-core/issues/60) closed: wrong classLoader usage
  * issue [#59](https://github.com/jmapper-framework/jmapper-core/issues/59) closed: convert primitiv to enum class
  * issue [#56](https://github.com/jmapper-framework/jmapper-core/issues/56) closed: MappingType lost in recursive
