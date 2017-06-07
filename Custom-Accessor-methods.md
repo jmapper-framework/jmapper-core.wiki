@@ -3,7 +3,7 @@ It is not always possible to comply with the get and set prefixes, for this reas
 * XML with `get` and `set` attributes in the `attribute` and `value` nodes,
 * API with `customGet` and `customSet` methods that belong to the `TargetAttribute` and `LocalAttribute` classes.
 
-##Annotation
+## Annotation
 
 It's possible to use `@JMapAccessor` on field and on class.<br>
 It containts three parameters:
@@ -13,6 +13,7 @@ It containts three parameters:
 </li><li><b>set</b>: (Optional) Permits to define a custom set method
 </li><li><b>classes</b>: (Optional) allows to limit the configuration to a range of classes
 </li></ul>
+
 ```java
 Class Bean {
 
@@ -177,7 +178,7 @@ public class Destination{
 ```
 <b>IMPORTANT!</b>   <i>@JMapAccessor on class has major visibility of @JMapAccessor on field.</i>
 
-##XML
+## XML
 
 In xml configuration you can add the get/set custom methods in the attribute node, both in the current attribute and in the target attribute:
 
