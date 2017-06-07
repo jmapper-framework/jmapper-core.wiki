@@ -215,7 +215,7 @@ You can do the same work with global node:
 
 <b>IMPORTANT!</b>   <i>The custom methods definition on global node has major visibility of it on attribute node.</i>
 
-##API
+## API
 The methods that permit to define custom get/set methods are `customGet` and `customSet` that belong to `Attribute`, `LocalAttribute` and `TargetAttribute` classes.<br>
 An example:
 ```java
