@@ -98,7 +98,7 @@ The placeholders that can be used in all configuration types are:<br>
 |${source.get}     |source get method name|
 |${source.set}     |source set method name|
 
-####Static conversion
+#### Static conversion
 A conversion is called static when its body does not change with the defined relations.<br>
 
 Suppose we have two classes: Destination and Source, both with 3 fields of type String: d1, d2 and d3 for Destination and s1, s2, and s3 for Source and that you have configured s1 with d1, d2 with s2 and d3 with s3.<br>
