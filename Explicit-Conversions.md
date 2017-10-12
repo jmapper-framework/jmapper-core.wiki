@@ -55,6 +55,7 @@ The following is a summary table:
 |to _(optional)_|names of the destination fields|ALL|
 |type _(optional)_|conversion type|STATIC|
 |avoidSet _(optional)_|avoid set method usage|false|
+
 The **name** is essential to distinguish the conversion methods between their.<br>
 The parameters from and to indicate which fields will be part of the conversion.<br>
 The **from** indicates the source, the **to** indicates the recipients, the default value for each is `ALL` which mean that the conversion will be applied to all related fields.<br>
